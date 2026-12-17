@@ -1,0 +1,325 @@
+#!/usr/bin/env python3
+"""Static & integrity verifier for the Atlet iOS repository (runs on Windows, macOS, and Linux)."""
+import json
+import os
+import plistlib
+import re
+import struct
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SEED_DIR = os.path.join(ROOT, "Atlet", "Resources", "SeedData")
+
+errors = []
+warnings = []
+
+
+def err(msg: str) -> None:
+    errors.append(msg)
+
+
+def warn(msg: str) -> None:
+    warnings.append(msg)
+
+
+def load_json(name: str):
+    path = os.path.join(SEED_DIR, name)
+    if not os.path.isfile(path):
+        err(f"Missing seed file: {path}")
+        return None
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def verify_seed_data():
+    exercises = load_json("exercises.json")
+    programs = load_json("programs.json")
+    foods = load_json("foods_ru.json")
+    recipes = load_json("recipes.json")
+    articles = load_json("articles.json")
+    if any(x is None for x in (exercises, programs, foods, recipes, articles)):
+        return
+
+    # 1. Counts
+    if len(exercises) < 200:
+        err(f"exercises.json has {len(exercises)} items; expected >= 200")
+    if len(programs) < 20:
+        err(f"programs.json has {len(programs)} items; expected >= 20")
+    if len(foods) < 150:
+        err(f"foods_ru.json has {len(foods)} items; expected >= 150")
+    if len(recipes) < 100:
+        err(f"recipes.json has {len(recipes)} items; expected >= 100")
+    if len(articles) < 15:
+        err(f"articles.json has {len(articles)} items; expected >= 15")
+
+    # 2. Exercises coverage & integrity
+    expected_muscles = {
+        "chest", "lats", "upperBack", "frontDelts", "sideDelts", "rearDelts",
+        "biceps", "triceps", "forearms", "quads", "hamstrings", "glutes",
+        "calves", "abs", "core",
+    }
+    expected_equipment = {
+        "barbell", "dumbbell", "machine", "cable",
+        "pullUpBar", "dipBars", "bodyweight", "resistanceBand",
+    }
+    ex_ids = set()
+    found_muscles = set()
+    found_equipment = set()
+
+    for ex in exercises:
+        if ex["id"] in ex_ids:
+            err(f"Duplicate exercise id: {ex['id']}")
+        ex_ids.add(ex["id"])
+        found_muscles.add(ex["primaryMuscle"])
+        found_equipment.add(ex["equipment"])
+        if len(ex["techniqueSteps"]) < 3 or len(ex["commonMistakes"]) < 2:
+            err(f"Incomplete technique/mistakes in exercise {ex['id']}")
+
+    for ex in exercises:
+        for alt in ex["alternativeIds"]:
+            if alt not in ex_ids:
+                err(f"Exercise {ex['id']} references unknown alternative {alt}")
+
+    if found_muscles != expected_muscles:
+        err(f"Missing muscle groups in exercises.json: {expected_muscles - found_muscles}")
+    if found_equipment != expected_equipment:
+        err(f"Missing equipment types in exercises.json: {expected_equipment - found_equipment}")
+
+    # 3. Programs integrity
+    durations = set()
+    for prog in programs:
+        durations.add(prog["durationWeeks"])
+        if len(prog["days"]) != prog["daysPerWeek"]:
+            err(f"Program {prog['id']} days count mismatch ({len(prog['days'])} vs {prog['daysPerWeek']})")
+        for day in prog["days"]:
+            for ex in day["exercises"]:
+                if ex["exerciseId"] not in ex_ids:
+                    err(f"Program {prog['id']} references unknown exerciseId {ex['exerciseId']}")
+
+    for req_dur in (4, 6, 8, 12):
+        if req_dur not in durations:
+            err(f"Missing program duration {req_dur} weeks")
+
+    # 4. Foods & Recipes integrity + exact macro verification
+    food_map = {}
+    for food in foods:
+        if food["id"] in food_map:
+            err(f"Duplicate food id: {food['id']}")
+        food_map[food["id"]] = food
+
+    expected_categories = {
+        "breakfast", "lunch", "dinner", "snack", "highProtein",
+        "simple", "budget", "mealPrep", "meatless", "dessert", "smoothie",
+    }
+    found_categories = set()
+
+    for rec in recipes:
+        for cat in rec["categories"]:
+            found_categories.add(cat)
+        servings = max(1, rec["servings"])
+        calc_kcal = 0.0
+        calc_p = 0.0
+        calc_f = 0.0
+        calc_c = 0.0
+        for ing in rec["ingredients"]:
+            fid = ing["foodId"]
+            if fid not in food_map:
+                err(f"Recipe {rec['id']} references unknown foodId {fid}")
+                continue
+            f = food_map[fid]
+            factor = ing["grams"] / 100.0
+            calc_kcal += f["kcalPer100g"] * factor
+            calc_p += f["proteinPer100g"] * factor
+            calc_f += f["fatPer100g"] * factor
+            calc_c += f["carbsPer100g"] * factor
+
+        if abs(rec["kcalPerServing"] - calc_kcal / servings) > 1.5:
+            err(f"Recipe {rec['id']} kcal mismatch: {rec['kcalPerServing']} vs {calc_kcal / servings:.1f}")
+        if abs(rec["proteinPerServing"] - calc_p / servings) > 0.2:
+            err(f"Recipe {rec['id']} protein mismatch")
+        if abs(rec["fatPerServing"] - calc_f / servings) > 0.2:
+            err(f"Recipe {rec['id']} fat mismatch")
+        if abs(rec["carbsPerServing"] - calc_c / servings) > 0.2:
+            err(f"Recipe {rec['id']} carbs mismatch")
+
+    if found_categories != expected_categories:
+        err(f"Missing recipe categories: {expected_categories - found_categories}")
+
+    # 5. Articles
+    for art in articles:
+        if not art.get("sources"):
+            err(f"Article {art['id']} missing sources")
+
+
+def strip_swift_strings_and_comments(text: str) -> str:
+    # Simple state machine for balanced delimiter checks without tripping on strings/comments
+    out = []
+    i = 0
+    n = len(text)
+    in_line_comment = False
+    in_block_comment = 0
+    in_string = False
+
+    while i < n:
+        ch = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+
+        if in_line_comment:
+            if ch == "\n":
+                in_line_comment = False
+                out.append(ch)
+            i += 1
+            continue
+
+        if in_block_comment > 0:
+            if ch == "/" and nxt == "*":
+                in_block_comment += 1
+                i += 2
+            elif ch == "*" and nxt == "/":
+                in_block_comment -= 1
+                i += 2
+            else:
+                i += 1
+            continue
+
+        if in_string:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == '"':
+                in_string = False
+            i += 1
+            continue
+
+        if ch == "/" and nxt == "/":
+            in_line_comment = True
+            i += 2
+            continue
+        if ch == "/" and nxt == "*":
+            in_block_comment += 1
+            i += 2
+            continue
+        if ch == '"':
+            in_string = True
+            i += 1
+            continue
+
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def verify_swift_files():
+    swift_files = []
+    for base in ("Atlet", "AtletWidgets", "AtletTests"):
+        base_dir = os.path.join(ROOT, base)
+        for root_dir, _, files in os.walk(base_dir):
+            for fn in files:
+                if fn.endswith(".swift"):
+                    swift_files.append(os.path.join(root_dir, fn))
+
+    if len(swift_files) < 35:
+        err(f"Expected >= 35 Swift files, found {len(swift_files)}")
+
+    secret_patterns = [
+        re.compile(r"sk-[A-Za-z0-9]{20,}"),
+        re.compile(r"AIza[0-9A-Za-z\-_]{30,}"),
+    ]
+
+    for path in swift_files:
+        rel = os.path.relpath(path, ROOT)
+        with open(path, "r", encoding="utf-8") as f:
+            content = f.read()
+
+        if "@Attribute(.unique)" in content:
+            err(f"CloudKit-incompatible @Attribute(.unique) found in {rel}")
+        if ".foregroundColor(" in content:
+            err(f"Deprecated .foregroundColor found in {rel}; use .foregroundStyle")
+        if "NavigationView" in content:
+            err(f"Deprecated NavigationView found in {rel}; use NavigationStack")
+        if "fatalError(\"TODO" in content:
+            err(f"Placeholder fatalError found in {rel}")
+        for pat in secret_patterns:
+            if pat.search(content):
+                err(f"Potential hardcoded API secret found in {rel}")
+
+        stripped = strip_swift_strings_and_comments(content)
+        # Check brace balance per file
+        if stripped.count("{") != stripped.count("}"):
+            err(f"Unbalanced curly braces in {rel}: {{={stripped.count('{')} }}={stripped.count('}')}")
+        if stripped.count("(") != stripped.count(")"):
+            err(f"Unbalanced parentheses in {rel}: (={stripped.count('(')} )={stripped.count(')')}")
+
+
+def verify_project_and_plists():
+    project_yml = os.path.join(ROOT, "project.yml")
+    if not os.path.isfile(project_yml):
+        err("Missing project.yml")
+    else:
+        with open(project_yml, "r", encoding="utf-8") as f:
+            yml = f.read()
+        if 'SWIFT_VERSION: "5.0"' not in yml:
+            err('project.yml must set SWIFT_VERSION: "5.0"')
+        if "com.atlet.fitness" not in yml:
+            err("project.yml missing stable bundle identifier com.atlet.fitness")
+
+    # Plists
+    for plist_rel in ("Atlet/App/Info.plist", "AtletWidgets/Info.plist",
+                      "Atlet/Entitlements/Atlet.entitlements",
+                      "Atlet/Entitlements/AtletFull.entitlements",
+                      "Atlet/Entitlements/AtletWidgets.entitlements"):
+        p = os.path.join(ROOT, plist_rel)
+        if not os.path.isfile(p):
+            err(f"Missing plist/entitlements: {plist_rel}")
+            continue
+        with open(p, "rb") as f:
+            parsed = plistlib.load(f)
+        if plist_rel == "Atlet/Entitlements/Atlet.entitlements" and parsed:
+            err(f"Free sideload Atlet.entitlements must be empty, found keys: {list(parsed.keys())}")
+
+    # AppIcon PNG
+    icon_path = os.path.join(ROOT, "Atlet", "Resources", "Assets.xcassets", "AppIcon.appiconset", "AppIcon-1024.png")
+    if not os.path.isfile(icon_path):
+        err("Missing AppIcon-1024.png")
+    else:
+        with open(icon_path, "rb") as f:
+            head = f.read(24)
+        if not head.startswith(b"\x89PNG\r\n\x1a\n"):
+            err("AppIcon-1024.png is not a valid PNG")
+        else:
+            w, h = struct.unpack("!II", head[16:24])
+            if (w, h) != (1024, 1024):
+                err(f"AppIcon-1024.png has dimensions {w}x{h}, expected 1024x1024")
+
+    # GitHub Actions workflow
+    wf_path = os.path.join(ROOT, ".github", "workflows", "build-ios.yml")
+    if not os.path.isfile(wf_path):
+        err("Missing .github/workflows/build-ios.yml")
+    else:
+        with open(wf_path, "r", encoding="utf-8") as f:
+            wf = f.read()
+        for token in ("xcodegen generate", "ARCHS=arm64", "Atlet-iOS-ARM64.ipa", "actions/upload-artifact@v4"):
+            if token not in wf:
+                err(f"Workflow missing expected step/token: {token}")
+
+
+def main() -> int:
+    verify_seed_data()
+    verify_swift_files()
+    verify_project_and_plists()
+
+    for w in warnings:
+        print(f"[WARN] {w}")
+    for e in errors:
+        print(f"[ERROR] {e}")
+
+    if errors:
+        print(f"\nVerification FAILED with {len(errors)} error(s).")
+        return 1
+
+    print("Verification PASSED: all seed datasets, referential integrity, macro math, Swift hygiene, plists, and CI config are valid.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

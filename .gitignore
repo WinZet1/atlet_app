@@ -1,0 +1,28 @@
+# Xcode & macOS
+.DS_Store
+DerivedData/
+build/
+*.xcodeproj/
+!project.yml
+*.xcworkspace/
+*.xcuserdata
+xcuserdata/
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.mobileprovision
+*.p12
+*.cer
+
+# SwiftPM / Build
+.build/
+.swiftpm/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local Secrets
+*.env
+.secrets/

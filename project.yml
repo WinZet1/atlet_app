@@ -1,0 +1,103 @@
+name: Atlet
+options:
+  bundleIdPrefix: com.atlet
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  defaultConfig: Release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: NO
+    SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_LANGUAGE: ru
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+
+targets:
+  Atlet:
+    type: application
+    platform: iOS
+    sources:
+      - path: Atlet
+        excludes:
+          - "Entitlements/**"
+          - "App/Info.plist"
+          - "Resources/**"
+      - path: Atlet/Resources
+    settings:
+      base:
+        PRODUCT_NAME: Atlet
+        PRODUCT_BUNDLE_IDENTIFIER: com.atlet.fitness
+        INFOPLIST_FILE: Atlet/App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Atlet/Entitlements/Atlet.entitlements
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) FREE_SIDELOAD"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ARCHS: arm64
+    scheme:
+      testTargets:
+        - AtletTests
+
+  AtletFull:
+    type: application
+    platform: iOS
+    sources:
+      - path: Atlet
+        excludes:
+          - "Entitlements/**"
+          - "App/Info.plist"
+          - "Resources/**"
+      - path: Atlet/Resources
+    dependencies:
+      - target: AtletWidgetsExtension
+        embed: true
+    settings:
+      base:
+        PRODUCT_NAME: Atlet
+        PRODUCT_BUNDLE_IDENTIFIER: com.atlet.fitness
+        INFOPLIST_FILE: Atlet/App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Atlet/Entitlements/AtletFull.entitlements
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) FULL_CAPABILITIES"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ARCHS: arm64
+
+  AtletWidgetsExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: AtletWidgets
+        excludes:
+          - "Info.plist"
+      - path: Atlet/Modules/Widgets/AtletActivityAttributes.swift
+      - path: Atlet/Modules/Widgets/WidgetSnapshotStore.swift
+    settings:
+      base:
+        PRODUCT_NAME: AtletWidgetsExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.atlet.fitness.widgets
+        INFOPLIST_FILE: AtletWidgets/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Atlet/Entitlements/AtletWidgets.entitlements
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) FULL_CAPABILITIES"
+        SKIP_INSTALL: YES
+        ARCHS: arm64
+
+  AtletTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: AtletTests
+    dependencies:
+      - target: Atlet
+    settings:
+      base:
+        PRODUCT_NAME: AtletTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.atlet.fitness.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) FREE_SIDELOAD"
