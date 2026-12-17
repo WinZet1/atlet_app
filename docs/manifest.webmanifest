@@ -1,0 +1,26 @@
+{
+  "name": "Атлет — Тренировки и Питание",
+  "short_name": "Атлет",
+  "description": "Автономный тренажёрный дневник, умный конструктор программ и помощник по питанию для iPhone.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D0E10",
+  "theme_color": "#FF4F2B",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

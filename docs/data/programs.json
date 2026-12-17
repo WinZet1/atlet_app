@@ -1,0 +1,4770 @@
+[
+  {
+    "id": "prog_fullbody_2d",
+    "name": "Full Body: 2 дня в неделю",
+    "description": "Сбалансированная программа на всё тело для тех, кто тренируется дважды в неделю и ценит стабильный прогресс без переутомления.",
+    "rationale": "При двух тренировках в неделю проработка всего тела на каждом занятии даёт оптимальную частоту стимуляции каждой группы мышц (2 раза в неделю) и достаточное восстановление между сессиями.",
+    "difficulty": "beginner",
+    "goal": "generalFitness",
+    "splitType": "fullBody",
+    "periodizationType": "linear",
+    "durationWeeks": 8,
+    "daysPerWeek": 2,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Двойная прогрессия: дойдите до верхней границы повторений во всех рабочих подходах с запасом 2 RIR, затем увеличьте вес на минимальный шаг.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "День A — Всё тело (акцент на присед и жим)",
+        "exercises": [
+          {
+            "exerciseId": "goblet_squat_db",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "bench_press_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "romanian_deadlift_db",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "plank_forearm",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 30,
+            "repMax": 60,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День B — Всё тело (акцент на тяги и заднюю цепь)",
+        "exercises": [
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_tricep_pushdown_rope",
+            "warmupSets": 0,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2,
+            "supersetGroup": "A"
+          },
+          {
+            "exerciseId": "dumbbell_curl_standing",
+            "warmupSets": 0,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2,
+            "supersetGroup": "A"
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_fullbody.jpg"
+  },
+  {
+    "id": "prog_fullbody_3d",
+    "name": "Full Body: 3 дня в неделю",
+    "description": "Классический трёхдневный цикл на всё тело с чередованием тяжёлых и умеренных базовых движений.",
+    "rationale": "Три тренировки через день обеспечивают частоту нагрузки 3 раза в неделю при разумном недельном объёме, что идеально для устойчивого роста силы и мышечной массы.",
+    "difficulty": "intermediate",
+    "goal": "hypertrophy",
+    "splitType": "fullBody",
+    "periodizationType": "undulating",
+    "durationWeeks": 8,
+    "daysPerWeek": 3,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Волнообразная смена диапазона повторений (6–8, 8–10, 10–12) и постепенное повышение рабочего веса при сохранении 2 RIR.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "День 1 — База А",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "bench_press_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "one_arm_dumbbell_row",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "ez_bar_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 2 — База B",
+        "exercises": [
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "overhead_press_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lat_pulldown_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_tricep_pushdown_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Объём C",
+        "exercises": [
+          {
+            "exerciseId": "bulgarian_split_squat_db",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_wide",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_face_pull_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_crunch_kneeling",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_fullbody.jpg"
+  },
+  {
+    "id": "prog_fullbody_4d",
+    "name": "Full Body: 4 дня (высокая частота)",
+    "description": "Четырёхдневная программа на всё тело с распределением объёма так, чтобы не перегружать суставы и ЦНС.",
+    "rationale": "Высокочастотный Full Body (4 дня) позволяет поддерживать высокое качество каждого подхода за счёт меньшего числа упражнений на одну группу за день.",
+    "difficulty": "intermediate",
+    "goal": "hypertrophy",
+    "splitType": "fullBody",
+    "periodizationType": "undulating",
+    "durationWeeks": 6,
+    "daysPerWeek": 4,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Соблюдение 2–3 RIR на тяжёлых днях и добавление 1–2 повторений на объёмных днях перед увеличением веса.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "День 1 — Нижняя цепь + Жим",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 2 — Тяга + Дельты + Руки",
+        "exercises": [
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "machine_chest_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "chest_supported_db_row",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hammer_curl_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Квадрицепс + Вертикальный жим",
+        "exercises": [
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_tricep_pushdown_bar",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 4 — Ягодицы + Грудь + Спина",
+        "exercises": [
+          {
+            "exerciseId": "hip_thrust_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "bench_press_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lat_pulldown_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lying_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hanging_knee_raise",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_hypertrophy.jpg"
+  },
+  {
+    "id": "prog_upper_lower_3d",
+    "name": "Верх / Низ: 3 дня в неделю",
+    "description": "Чередование тренировок верхней и нижней части тела в трёхдневном цикле (A-B-A / B-A-B).",
+    "rationale": "Чередование Верх/Низ при 3 днях в неделю даёт высокую концентрацию работы на целевые мышцы и более длительное локальное восстановление между сессиями.",
+    "difficulty": "intermediate",
+    "goal": "hypertrophy",
+    "splitType": "upperLower",
+    "periodizationType": "linear",
+    "durationWeeks": 8,
+    "daysPerWeek": 3,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Двойная прогрессия в каждом упражнении с фиксированной схемой ротации дней Верх/Низ.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "Верх А (Сила и толщина)",
+        "exercises": [
+          {
+            "exerciseId": "bench_press_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "barbell_bent_over_row",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "ez_bar_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_tricep_pushdown_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "Низ (Ноги и кор)",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "standing_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hanging_knee_raise",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "Верх Б (Объём и ширина)",
+        "exercises": [
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "pec_deck_fly",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_face_pull_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_upper_lower.jpg"
+  },
+  {
+    "id": "prog_upper_lower_4d",
+    "name": "Верх / Низ: 4 дня (12 недель)",
+    "description": "Классический 4-дневный сплит Верх/Низ с двумя тренировками верха и двумя тренировками низа каждую неделю.",
+    "rationale": "Оптимальный баланс частоты (2 раза в неделю на каждую мышцу) и объёма, проверенный временем для набора мышечной массы и роста рабочих весов.",
+    "difficulty": "intermediate",
+    "goal": "hypertrophy",
+    "splitType": "upperLower",
+    "periodizationType": "block",
+    "durationWeeks": 12,
+    "daysPerWeek": 4,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Блочная периодизация на 12 недель: 4 недели накопления объёма, 4 недели интенсивности, 3 недели реализации + 1 разгрузочная неделя.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "Верх 1 — Силовой акцент",
+        "exercises": [
+          {
+            "exerciseId": "bench_press_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 5,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "barbell_bent_over_row",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "overhead_press_barbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "dumbbell_curl_standing",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "skull_crusher_ez",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "Низ 1 — Квадрицепс и сила",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 5,
+            "repMax": 8,
+            "restSeconds": 180,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "romanian_deadlift_db",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_extension_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lying_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "standing_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 10,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_crunch_kneeling",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "Верх 2 — Гипертрофия",
+        "exercises": [
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_wide",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_crossover_high",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_lateral_raise_single",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "reverse_pec_deck",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hammer_curl_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "Низ 2 — Задняя цепь и ягодицы",
+        "exercises": [
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "bulgarian_split_squat_db",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "plank_forearm",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 40,
+            "repMax": 60,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_upper_lower.jpg"
+  },
+  {
+    "id": "prog_ppl_3d",
+    "name": "Push / Pull / Legs: 3 дня",
+    "description": "Популярная схема разделения на жимовые движения, тяговые движения и ноги для трёх тренировок в неделю.",
+    "rationale": "Логичная группировка синергистов (грудь-плечи-трицепс, спина-задняя дельта-бицепс, ноги) минимизирует пересечение усталости между тренировочными днями.",
+    "difficulty": "intermediate",
+    "goal": "hypertrophy",
+    "splitType": "pushPullLegs",
+    "periodizationType": "linear",
+    "durationWeeks": 8,
+    "daysPerWeek": 3,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Двойная прогрессия: фиксация веса и поэтапный набор повторений с целевым запасом 1–2 RIR.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "Push — Грудь, передние/средние дельты, трицепс",
+        "exercises": [
+          {
+            "exerciseId": "bench_press_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_tricep_pushdown_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "overhead_db_tricep_ext",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "Pull — Спина, задние дельты, бицепс",
+        "exercises": [
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "chest_supported_db_row",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_face_pull_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "ez_bar_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hammer_curl_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "Legs — Ноги, ягодицы, пресс",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lying_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "standing_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hanging_leg_raise",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_ppl.jpg"
+  },
+  {
+    "id": "prog_ppl_6d_advanced",
+    "name": "Push / Pull / Legs: 6 дней (для опытных взрослых)",
+    "description": "Высокообъёмный 6-дневный цикл для подготовленных взрослых атлетов с высоким уровнем восстановления и сна.",
+    "rationale": "Двухкруговой PPL позволяет прорабатывать каждую мышечную группу 2 раза в неделю с 12–16 рабочими подходами при чётком контроле накопленной усталости.",
+    "difficulty": "advanced",
+    "goal": "hypertrophy",
+    "splitType": "pushPullLegs",
+    "periodizationType": "block",
+    "durationWeeks": 12,
+    "daysPerWeek": 6,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine",
+      "pullUpBar",
+      "dipBars"
+    ],
+    "progressionPrinciple": "Прогрессия в 1–2 RIR на протяжении 5 недель с обязательной разгрузочной неделей на 6-й и 12-й неделях.",
+    "adultOnly": true,
+    "days": [
+      {
+        "name": "Push 1 — Силовой",
+        "exercises": [
+          {
+            "exerciseId": "bench_press_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 5,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "dips_chest_lean",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_lateral_raise_single",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "skull_crusher_ez",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "Pull 1 — Силовой",
+        "exercises": [
+          {
+            "exerciseId": "pull_up_overhand",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "barbell_bent_over_row",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "reverse_pec_deck",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "barbell_curl_straight",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "Legs 1 — Квадрицепс",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 5,
+            "repMax": 8,
+            "restSeconds": 180,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hack_squat_machine",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "standing_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 10,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "Push 2 — Объёмный",
+        "exercises": [
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_crossover_high",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_overhead_tricep_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "Pull 2 — Объёмный",
+        "exercises": [
+          {
+            "exerciseId": "lat_pulldown_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_wide",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_face_pull_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "incline_dumbbell_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "Legs 2 — Задняя цепь и ягодицы",
+        "exercises": [
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hip_thrust_barbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "bulgarian_split_squat_db",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hanging_leg_raise",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_ppl.jpg"
+  },
+  {
+    "id": "prog_classic_split_3d",
+    "name": "Классический трёхдневный сплит",
+    "description": "Традиционное разделение: Грудь + Бицепс, Спина + Трицепс, Ноги + Плечи.",
+    "rationale": "Разделение мышц-антагонистов позволяет проработать руки свежими, не утомлёнными предварительным жимом или тягой.",
+    "difficulty": "intermediate",
+    "goal": "hypertrophy",
+    "splitType": "broSplit",
+    "periodizationType": "linear",
+    "durationWeeks": 8,
+    "daysPerWeek": 3,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Постепенный рост повторений внутри 8–12 диапазона и плавный шаг повышения веса.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "День 1 — Грудь и бицепс",
+        "exercises": [
+          {
+            "exerciseId": "bench_press_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "pec_deck_fly",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "ez_bar_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hammer_curl_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 2 — Спина и трицепс",
+        "exercises": [
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "one_arm_dumbbell_row",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "close_grip_bench_barbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_tricep_pushdown_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Ноги и плечи",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "romanian_deadlift_db",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_extension_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_crunch_kneeling",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_classic_split.jpg"
+  },
+  {
+    "id": "prog_beginner_foundation",
+    "name": "Фундамент для новичков",
+    "description": "Пошаговый старт в тренажёрном зале: освоение безопасной техники базовых движений без перегрузки.",
+    "rationale": "Умеренный объём (9 подходов на крупные группы в неделю) и понятные траектории в тренажёрах и с гантелями формируют крепкий двигательный навык и суставную адаптацию.",
+    "difficulty": "beginner",
+    "goal": "generalFitness",
+    "splitType": "fullBody",
+    "periodizationType": "linear",
+    "durationWeeks": 6,
+    "daysPerWeek": 3,
+    "requiredEquipment": [
+      "dumbbell",
+      "machine",
+      "cable",
+      "bodyweight"
+    ],
+    "progressionPrinciple": "Сначала чистое освоение техники (RIR 3), затем плавный набор повторений до 12 и осторожное добавление веса.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "Тренировка А",
+        "exercises": [
+          {
+            "exerciseId": "goblet_squat_db",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "machine_chest_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 2,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "plank_forearm",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 25,
+            "repMax": 45,
+            "restSeconds": 60,
+            "targetRIR": 3
+          }
+        ]
+      },
+      {
+        "name": "Тренировка Б",
+        "exercises": [
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "romanian_deadlift_db",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "bench_press_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "dead_bug_bodyweight",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 3
+          }
+        ]
+      },
+      {
+        "name": "Тренировка В",
+        "exercises": [
+          {
+            "exerciseId": "bodyweight_squat",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "chest_supported_db_row",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "seated_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "dumbbell_curl_standing",
+            "warmupSets": 0,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 3,
+            "supersetGroup": "A"
+          },
+          {
+            "exerciseId": "cable_tricep_pushdown_rope",
+            "warmupSets": 0,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 3,
+            "supersetGroup": "A"
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_beginner.jpg"
+  },
+  {
+    "id": "prog_intermediate_balanced",
+    "name": "Сбалансированный средний уровень",
+    "description": "Четырёхдневный тренировочный цикл для атлетов со стажем от 6 месяцев: сочетание свободных весов и точной изоляции.",
+    "rationale": "Четыре тренировки Верх/Низ с разными акцентами по углам и диапазонам повторений преодолевают плато первого года.",
+    "difficulty": "intermediate",
+    "goal": "hypertrophy",
+    "splitType": "upperLower",
+    "periodizationType": "undulating",
+    "durationWeeks": 8,
+    "daysPerWeek": 4,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Чередование умеренно-тяжёлой (6–8) и объёмной (10–14) зон с прогрессией по RIR 1–2.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "Верх А",
+        "exercises": [
+          {
+            "exerciseId": "incline_bench_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lat_pulldown_neutral",
+            "warmupSets": 1,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "machine_chest_press",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_lateral_raise_single",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "Низ А",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lying_leg_curl_machine",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "bulgarian_split_squat_db",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "standing_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_crunch_kneeling",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "Верх Б",
+        "exercises": [
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "chest_supported_db_row",
+            "warmupSets": 1,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "bench_press_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_face_pull_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "incline_dumbbell_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2,
+            "supersetGroup": "A"
+          },
+          {
+            "exerciseId": "cable_overhead_tricep_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2,
+            "supersetGroup": "A"
+          }
+        ]
+      },
+      {
+        "name": "Низ Б",
+        "exercises": [
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_extension_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hanging_knee_raise",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_upper_lower.jpg"
+  },
+  {
+    "id": "prog_advanced_periodized",
+    "name": "Продвинутый атлет: 12-недельная периодизация",
+    "description": "Пятидневный сплит Верх/Низ + специализированный день для отстающих звеньев с блочной периодизацией.",
+    "rationale": "Опытным атлетам требуется высокий качественный стимул и чёткое планирование пика и разгрузочных недель.",
+    "difficulty": "advanced",
+    "goal": "powerbuilding",
+    "splitType": "combined",
+    "periodizationType": "block",
+    "durationWeeks": 12,
+    "daysPerWeek": 5,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine",
+      "pullUpBar"
+    ],
+    "progressionPrinciple": "Волновая нагрузка с переходом от накопления объёма (недели 1–4) к росту интенсивности (недели 5–11) и разгрузкой.",
+    "adultOnly": true,
+    "days": [
+      {
+        "name": "День 1 — Верх (Сила)",
+        "exercises": [
+          {
+            "exerciseId": "bench_press_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 4,
+            "repMax": 6,
+            "restSeconds": 180,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "barbell_bent_over_row",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "overhead_press_barbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "pull_up_overhand",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 2 — Низ (Сила)",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 3,
+            "workingSets": 4,
+            "repMin": 4,
+            "repMax": 6,
+            "restSeconds": 180,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "standing_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Грудь и спина (Гипертрофия)",
+        "exercises": [
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "t_bar_row_chest_supported",
+            "warmupSets": 1,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "cable_crossover_high",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "lat_pulldown_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 1
+          }
+        ]
+      },
+      {
+        "name": "День 4 — Ноги (Объём и задняя цепь)",
+        "exercises": [
+          {
+            "exerciseId": "hack_squat_machine",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hip_thrust_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 90,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "seated_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "hanging_leg_raise",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          }
+        ]
+      },
+      {
+        "name": "День 5 — Дельты и руки",
+        "exercises": [
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_lateral_raise_single",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "reverse_pec_deck",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "bayesian_cable_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 1,
+            "supersetGroup": "A"
+          },
+          {
+            "exerciseId": "cable_overhead_tricep_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 1,
+            "supersetGroup": "A"
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_strength.jpg"
+  },
+  {
+    "id": "prog_strength_power",
+    "name": "Развитие максимальной силы (3–4 дня)",
+    "description": "Силовая программа с фокусом на базовых многосуставных движениях и длительным отдыхом для качественной нейромышечной адаптации.",
+    "rationale": "Работа в диапазоне 3–6 повторений с длительным отдыхом (2.5–3.5 мин) и запасом 2–3 RIR обеспечивает устойчивый рост силовых показателей без срыва техники.",
+    "difficulty": "intermediate",
+    "goal": "strength",
+    "splitType": "strengthFocus",
+    "periodizationType": "linear",
+    "durationWeeks": 12,
+    "daysPerWeek": 4,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "machine"
+    ],
+    "progressionPrinciple": "Линейное увеличение веса на 2.5 кг каждые 1–2 недели при сохранении технической скорости.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "День 1 — Приседания + Подсобка",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 3,
+            "workingSets": 4,
+            "repMin": 4,
+            "repMax": 6,
+            "restSeconds": 180,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "pause_squat_barbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 4,
+            "repMax": 5,
+            "restSeconds": 150,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "plank_forearm",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 40,
+            "repMax": 60,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 2 — Жим лёжа + Верх спины",
+        "exercises": [
+          {
+            "exerciseId": "bench_press_barbell",
+            "warmupSets": 3,
+            "workingSets": 4,
+            "repMin": 4,
+            "repMax": 6,
+            "restSeconds": 180,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "close_grip_bench_barbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "barbell_bent_over_row",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_face_pull_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Становая тяга + Задняя цепь",
+        "exercises": [
+          {
+            "exerciseId": "conventional_deadlift",
+            "warmupSets": 3,
+            "workingSets": 3,
+            "repMin": 3,
+            "repMax": 5,
+            "restSeconds": 210,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hanging_knee_raise",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 4 — Армейский жим + Гипертрофия верха",
+        "exercises": [
+          {
+            "exerciseId": "overhead_press_barbell",
+            "warmupSets": 3,
+            "workingSets": 4,
+            "repMin": 4,
+            "repMax": 6,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "one_arm_dumbbell_row",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "ez_bar_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_strength.jpg"
+  },
+  {
+    "id": "prog_hypertrophy_classic",
+    "name": "Классическая гипертрофия 4 дня",
+    "description": "Программа, оптимизированная для роста объёмов всех основных мышечных групп в диапазоне 8–15 повторений.",
+    "rationale": "Сочетание 12–16 подходов в неделю на крупные группы, контролируемой эксцентрики и умеренного отдыха даёт максимальный стимул гипертрофии.",
+    "difficulty": "intermediate",
+    "goal": "hypertrophy",
+    "splitType": "hypertrophyFocus",
+    "periodizationType": "undulating",
+    "durationWeeks": 8,
+    "daysPerWeek": 4,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Двойная прогрессия до верхней границы повторений с приближением к 1–2 RIR.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "День 1 — Грудь и спина (толщина)",
+        "exercises": [
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "chest_supported_db_row",
+            "warmupSets": 1,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "machine_chest_press",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "pec_deck_fly",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          }
+        ]
+      },
+      {
+        "name": "День 2 — Ноги и пресс",
+        "exercises": [
+          {
+            "exerciseId": "hack_squat_machine",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_extension_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "seated_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 90,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "standing_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "cable_crunch_kneeling",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Плечи, спина (ширина) и руки",
+        "exercises": [
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_lateral_raise_single",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "reverse_pec_deck",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "bayesian_cable_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 1,
+            "supersetGroup": "A"
+          },
+          {
+            "exerciseId": "cable_tricep_pushdown_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 1,
+            "supersetGroup": "A"
+          }
+        ]
+      },
+      {
+        "name": "День 4 — Верх/Низ микс",
+        "exercises": [
+          {
+            "exerciseId": "bench_press_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hip_thrust_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "bulgarian_split_squat_db",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "one_arm_dumbbell_row",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hammer_curl_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 1
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_hypertrophy.jpg"
+  },
+  {
+    "id": "prog_focus_chest",
+    "name": "Акцент на грудные мышцы",
+    "description": "Шестинедельная специализация на грудные мышцы с частотой проработки 2–3 раза в неделю и поддерживающим объёмом для остальных групп.",
+    "rationale": "Повышение объёма на грудные мышцы до 14–16 подходов при снижении объёма на ноги и руки позволяет сфокусировать ресурсы восстановления на целевой группе.",
+    "difficulty": "intermediate",
+    "goal": "hypertrophy",
+    "splitType": "combined",
+    "periodizationType": "linear",
+    "durationWeeks": 6,
+    "daysPerWeek": 4,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Приоритетное выполнение жимовых упражнений в начале тренировки с точной фиксацией прогрессии.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "День 1 — Грудь (горизонтальный акцент)",
+        "exercises": [
+          {
+            "exerciseId": "bench_press_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_crossover_high",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "cable_tricep_pushdown_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 2 — Спина и задние дельты",
+        "exercises": [
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_face_pull_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "ez_bar_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Ноги",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "romanian_deadlift_db",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "standing_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 4 — Грудь (верхний пучок) + Дельты",
+        "exercises": [
+          {
+            "exerciseId": "incline_bench_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "pec_deck_fly",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "cable_crossover_low",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_chest.jpg"
+  },
+  {
+    "id": "prog_focus_back",
+    "name": "Акцент на широчайшие и верх спины",
+    "description": "Специализированная программа для развития ширины и толщины спины с комбинацией вертикальных и горизонтальных тяг.",
+    "rationale": "Чередование вертикальных тяг (широчайшие) и горизонтальных тяг с разной шириной хвата (верх спины и ромбовидные) обеспечивает сбалансированное развитие.",
+    "difficulty": "intermediate",
+    "goal": "hypertrophy",
+    "splitType": "combined",
+    "periodizationType": "linear",
+    "durationWeeks": 6,
+    "daysPerWeek": 4,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine",
+      "pullUpBar"
+    ],
+    "progressionPrinciple": "Прогрессия в тяговых движениях с приоритетом техники сведения лопаток без рывков.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "День 1 — Спина (ширина)",
+        "exercises": [
+          {
+            "exerciseId": "pull_up_overhand",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "single_arm_lat_pulldown",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "straight_arm_pulldown",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "hammer_curl_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 2 — Грудь и передние дельты",
+        "exercises": [
+          {
+            "exerciseId": "bench_press_dumbbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_tricep_pushdown_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Ноги",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_extension_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_crunch_kneeling",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 4 — Спина (толщина и задние дельты)",
+        "exercises": [
+          {
+            "exerciseId": "barbell_bent_over_row",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "t_bar_row_chest_supported",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_wide",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "cable_face_pull_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_back.jpg"
+  },
+  {
+    "id": "prog_focus_shoulders",
+    "name": "Акцент на дельтовидные мышцы",
+    "description": "Программа для гармоничного развития всех трёх пучков дельт (переднего, среднего и заднего) без перегрузки суставов.",
+    "rationale": "Частая проработка средних и задних дельт в умеренно-высоких повторениях (12–16) формирует визуальную ширину плеч и стабильность лопаток.",
+    "difficulty": "intermediate",
+    "goal": "hypertrophy",
+    "splitType": "combined",
+    "periodizationType": "undulating",
+    "durationWeeks": 6,
+    "daysPerWeek": 4,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Плавная прогрессия в жимах и строгий контроль амплитуды в отведениях.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "День 1 — Плечи (сила) + Руки",
+        "exercises": [
+          {
+            "exerciseId": "overhead_press_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 8,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "reverse_pec_deck",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "ez_bar_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 2 — Ноги",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "romanian_deadlift_db",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "standing_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Грудь + Спина",
+        "exercises": [
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_tricep_pushdown_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 4 — Дельты (изоляция) + Спина",
+        "exercises": [
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_lateral_raise_single",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "cable_face_pull_rope",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "rear_delt_chest_supported",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "hanging_knee_raise",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_shoulders.jpg"
+  },
+  {
+    "id": "prog_focus_arms",
+    "name": "Акцент на мышцы рук (4 недели)",
+    "description": "Интенсивный 4-недельный микроцикл с приоритетом на бицепс, трицепс и предплечья.",
+    "rationale": "Короткий 4-недельный блок с увеличенным объёмом сгибаний/разгибаний в разных углах плечевого сустава (длинные и короткие головки).",
+    "difficulty": "intermediate",
+    "goal": "hypertrophy",
+    "splitType": "combined",
+    "periodizationType": "linear",
+    "durationWeeks": 4,
+    "daysPerWeek": 4,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Прогрессия в 10–15 повторениях без раскачки, с приоритетом чистой техники.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "День 1 — Руки (Приоритет) + Плечи",
+        "exercises": [
+          {
+            "exerciseId": "close_grip_bench_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "ez_bar_curl",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_overhead_tricep_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "incline_dumbbell_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 2 — Ноги",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lying_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "standing_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Грудь и спина (поддержка)",
+        "exercises": [
+          {
+            "exerciseId": "bench_press_dumbbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lat_pulldown_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "chest_supported_db_row",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "plank_forearm",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 35,
+            "repMax": 60,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 4 — Руки (Изоляция) + Предплечья",
+        "exercises": [
+          {
+            "exerciseId": "skull_crusher_ez",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "bayesian_cable_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "cable_tricep_pushdown_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "hammer_curl_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "barbell_wrist_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 15,
+            "repMax": 20,
+            "restSeconds": 45,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_arms.jpg"
+  },
+  {
+    "id": "prog_focus_legs",
+    "name": "Акцент на ноги и ягодицы",
+    "description": "Восьминедельный сплит с двумя полноценными тренировками низа тела для развития квадрицепсов, бицепса бедра, ягодиц и икроножных.",
+    "rationale": "Разделение фокуса между коленно-доминантным днём (квадрицепсы) и тазово-доминантным днём (бицепс бедра и ягодицы) максимизирует отдачу без перегрузки поясницы.",
+    "difficulty": "intermediate",
+    "goal": "hypertrophy",
+    "splitType": "upperLower",
+    "periodizationType": "undulating",
+    "durationWeeks": 8,
+    "daysPerWeek": 4,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Прогрессия в приседаниях и румынской тяге + высокий объём в унилатеральных движениях.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "День 1 — Ноги (Квадрицепсы)",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "bulgarian_split_squat_db",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_extension_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "standing_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 1
+          }
+        ]
+      },
+      {
+        "name": "День 2 — Верх (Баланс)",
+        "exercises": [
+          {
+            "exerciseId": "bench_press_dumbbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Ноги (Задняя цепь и ягодицы)",
+        "exercises": [
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hip_thrust_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 90,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "hip_abduction_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 15,
+            "repMax": 20,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "seated_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 1
+          }
+        ]
+      },
+      {
+        "name": "День 4 — Верх + Кор",
+        "exercises": [
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "one_arm_dumbbell_row",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hanging_leg_raise",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_legs.jpg"
+  },
+  {
+    "id": "prog_dumbbell_only",
+    "name": "Только гантели: дом или зал",
+    "description": "Полноценная программа тренировок, для которой требуются только разборные или наборные гантели и скамья.",
+    "rationale": "Свободная траектория гантелей отлично подходит для домашнего зала, симметричного развития сторон тела и бережной нагрузки на суставы.",
+    "difficulty": "beginner",
+    "goal": "hypertrophy",
+    "splitType": "fullBody",
+    "periodizationType": "linear",
+    "durationWeeks": 8,
+    "daysPerWeek": 3,
+    "requiredEquipment": [
+      "dumbbell"
+    ],
+    "progressionPrinciple": "При отсутствии мелкого шага гантелей сначала доходите до верхней границы (12–15 повторений), затем повышайте вес.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "День 1 — Гантели А",
+        "exercises": [
+          {
+            "exerciseId": "goblet_squat_db",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "bench_press_dumbbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "one_arm_dumbbell_row",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "dumbbell_curl_standing",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 2 — Гантели Б",
+        "exercises": [
+          {
+            "exerciseId": "romanian_deadlift_db",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "chest_supported_db_row",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "overhead_db_tricep_ext",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Гантели В",
+        "exercises": [
+          {
+            "exerciseId": "bulgarian_split_squat_db",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hip_thrust_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "dumbbell_fly_flat",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "rear_delt_fly_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hammer_curl_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_dumbbells.jpg"
+  },
+  {
+    "id": "prog_return_after_break",
+    "name": "Возвращение после перерыва (4 недели)",
+    "description": "Щадящая программа восстановления формы после паузы в тренировках от 1 месяца и более.",
+    "rationale": "Мягкий старт с 2–3 подходами и высоким запасом повторений (3–4 RIR) предотвращает сильную крепатуру и риск травм связок.",
+    "difficulty": "beginner",
+    "goal": "returnAfterBreak",
+    "splitType": "fullBody",
+    "periodizationType": "linear",
+    "durationWeeks": 4,
+    "daysPerWeek": 3,
+    "requiredEquipment": [
+      "dumbbell",
+      "machine",
+      "cable"
+    ],
+    "progressionPrinciple": "Первые 2 недели — комфортные веса с запасом 3–4 RIR, на 3–4 неделе — плавный возврат к рабочим нагрузкам.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "Адаптация А",
+        "exercises": [
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 1,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "machine_chest_press",
+            "warmupSets": 1,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 1,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 2,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "dead_bug_bodyweight",
+            "warmupSets": 0,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 3
+          }
+        ]
+      },
+      {
+        "name": "Адаптация Б",
+        "exercises": [
+          {
+            "exerciseId": "goblet_squat_db",
+            "warmupSets": 1,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "romanian_deadlift_db",
+            "warmupSets": 1,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "bench_press_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 1,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "plank_forearm",
+            "warmupSets": 0,
+            "workingSets": 2,
+            "repMin": 25,
+            "repMax": 40,
+            "restSeconds": 60,
+            "targetRIR": 3
+          }
+        ]
+      },
+      {
+        "name": "Адаптация В",
+        "exercises": [
+          {
+            "exerciseId": "reverse_lunge_db",
+            "warmupSets": 1,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "chest_supported_db_row",
+            "warmupSets": 1,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "seated_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 2,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 3
+          },
+          {
+            "exerciseId": "cable_face_pull_rope",
+            "warmupSets": 0,
+            "workingSets": 2,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 3
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_return.jpg"
+  },
+  {
+    "id": "prog_glutes_lower_shape",
+    "name": "Ягодицы и стройный баланс (3 дня)",
+    "description": "Сбалансированная программа с приоритетом на ягодичные мышцы, спину для осанки и общий тонус верха.",
+    "rationale": "Три тренировки в неделю включают тазовые мосты, румынскую тягу и односторонние приседания в сочетании с тягами для спины.",
+    "difficulty": "beginner",
+    "goal": "bodyRecomposition",
+    "splitType": "fullBody",
+    "periodizationType": "linear",
+    "durationWeeks": 8,
+    "daysPerWeek": 3,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Плавное повышение рабочих весов в ягодичном мосте и приседаниях с контролем техники.",
+    "adultOnly": true,
+    "days": [
+      {
+        "name": "День 1 — Ягодицы + Верх",
+        "exercises": [
+          {
+            "exerciseId": "hip_thrust_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "bulgarian_split_squat_db",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "plank_forearm",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 35,
+            "repMax": 60,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 2 — Задняя цепь + Грудь",
+        "exercises": [
+          {
+            "exerciseId": "romanian_deadlift_db",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hip_abduction_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 15,
+            "repMax": 20,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "dead_bug_bodyweight",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Ноги + Осанка",
+        "exercises": [
+          {
+            "exerciseId": "sumo_squat_dumbbell",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_glute_kickback",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "seated_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_face_pull_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_glutes.jpg"
+  },
+  {
+    "id": "prog_bodyweight_bar",
+    "name": "Турник, брусья и собственный вес",
+    "description": "Функциональная силовая программа на перекладине, брусьях и с весом собственного тела.",
+    "rationale": "Отличный вариант при отсутствии доступа к штангам и тренажёрам с прогрессией через темп, паузы и увеличение повторений.",
+    "difficulty": "intermediate",
+    "goal": "endurance",
+    "splitType": "fullBody",
+    "periodizationType": "linear",
+    "durationWeeks": 6,
+    "daysPerWeek": 3,
+    "requiredEquipment": [
+      "pullUpBar",
+      "dipBars",
+      "bodyweight"
+    ],
+    "progressionPrinciple": "Прогрессия повторений до целевого порога и усложнение рычага движений.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "День 1 — База с собственным весом",
+        "exercises": [
+          {
+            "exerciseId": "pull_up_overhand",
+            "warmupSets": 1,
+            "workingSets": 4,
+            "repMin": 5,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "dips_chest_lean",
+            "warmupSets": 1,
+            "workingSets": 4,
+            "repMin": 6,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "split_squat_bodyweight",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hanging_knee_raise",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 2 — Выносливость и кор",
+        "exercises": [
+          {
+            "exerciseId": "inverted_row_bar",
+            "warmupSets": 1,
+            "workingSets": 4,
+            "repMin": 10,
+            "repMax": 15,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "push_up_classic",
+            "warmupSets": 1,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 20,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "single_leg_glute_bridge",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "plank_forearm",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 40,
+            "repMax": 60,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Смешанный день",
+        "exercises": [
+          {
+            "exerciseId": "chin_up_underhand",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 6,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "pike_push_up",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "bodyweight_squat",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 15,
+            "repMax": 25,
+            "restSeconds": 60,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "hollow_body_hold",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 25,
+            "repMax": 45,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_bodyweight.jpg"
+  },
+  {
+    "id": "prog_powerbuilding_4d",
+    "name": "Силовой бодибилдинг (Powerbuilding 4 дня)",
+    "description": "Синтез силовых подходов в тройке базовых движений и гипертрофийного объёма в подсобке.",
+    "rationale": "Первое упражнение дня развивает силу (4–6 повторений), остальные формируют объём и детализацию мышц (8–15 повторений).",
+    "difficulty": "advanced",
+    "goal": "powerbuilding",
+    "splitType": "upperLower",
+    "periodizationType": "undulating",
+    "durationWeeks": 12,
+    "daysPerWeek": 4,
+    "requiredEquipment": [
+      "barbell",
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Линейно-волновой рост силового базового движения и двойная прогрессия в подсобных упражнениях.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "День 1 — Жим + Верх",
+        "exercises": [
+          {
+            "exerciseId": "bench_press_barbell",
+            "warmupSets": 3,
+            "workingSets": 4,
+            "repMin": 4,
+            "repMax": 6,
+            "restSeconds": 180,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "chest_supported_db_row",
+            "warmupSets": 1,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "cable_lateral_raise_single",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "cable_tricep_pushdown_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 1
+          }
+        ]
+      },
+      {
+        "name": "День 2 — Присед + Ноги",
+        "exercises": [
+          {
+            "exerciseId": "back_squat_barbell",
+            "warmupSets": 3,
+            "workingSets": 4,
+            "repMin": 4,
+            "repMax": 6,
+            "restSeconds": 180,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "romanian_deadlift_db",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 10,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_extension_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "standing_calf_raise_machine",
+            "warmupSets": 0,
+            "workingSets": 4,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 1
+          }
+        ]
+      },
+      {
+        "name": "День 3 — Армейский жим + Спина",
+        "exercises": [
+          {
+            "exerciseId": "overhead_press_barbell",
+            "warmupSets": 2,
+            "workingSets": 4,
+            "repMin": 5,
+            "repMax": 7,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 1,
+            "workingSets": 4,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "reverse_pec_deck",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 16,
+            "restSeconds": 60,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "ez_bar_curl",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 1
+          }
+        ]
+      },
+      {
+        "name": "День 4 — Тяга + Ноги",
+        "exercises": [
+          {
+            "exerciseId": "romanian_deadlift_barbell",
+            "warmupSets": 3,
+            "workingSets": 4,
+            "repMin": 5,
+            "repMax": 8,
+            "restSeconds": 150,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 120,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 90,
+            "targetRIR": 1
+          },
+          {
+            "exerciseId": "hanging_leg_raise",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 15,
+            "restSeconds": 60,
+            "targetRIR": 2
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_strength.jpg"
+  },
+  {
+    "id": "prog_express_45min",
+    "name": "Экспресс 45 минут (3 дня)",
+    "description": "Компактная программа с использованием антагонистических суперсетов для тех, у кого ограничено время в зале.",
+    "rationale": "Чередование антагонистов (например, жим и тяга) сокращает общее время занятия до 40–45 минут без потери качества подходов.",
+    "difficulty": "intermediate",
+    "goal": "maintenance",
+    "splitType": "fullBody",
+    "periodizationType": "linear",
+    "durationWeeks": 4,
+    "daysPerWeek": 3,
+    "requiredEquipment": [
+      "dumbbell",
+      "cable",
+      "machine"
+    ],
+    "progressionPrinciple": "Сохранение интенсивности 2 RIR при строгом соблюдении таймера отдыха.",
+    "adultOnly": false,
+    "days": [
+      {
+        "name": "Экспресс А",
+        "exercises": [
+          {
+            "exerciseId": "leg_press_45",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "bench_press_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2,
+            "supersetGroup": "A"
+          },
+          {
+            "exerciseId": "lat_pulldown_wide",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2,
+            "supersetGroup": "A"
+          },
+          {
+            "exerciseId": "lateral_raise_dumbbell",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 45,
+            "targetRIR": 2,
+            "supersetGroup": "B"
+          },
+          {
+            "exerciseId": "cable_crunch_kneeling",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 45,
+            "targetRIR": 2,
+            "supersetGroup": "B"
+          }
+        ]
+      },
+      {
+        "name": "Экспресс Б",
+        "exercises": [
+          {
+            "exerciseId": "romanian_deadlift_db",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "seated_dumbbell_press",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2,
+            "supersetGroup": "A"
+          },
+          {
+            "exerciseId": "seated_cable_row_neutral",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2,
+            "supersetGroup": "A"
+          },
+          {
+            "exerciseId": "dumbbell_curl_standing",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 45,
+            "targetRIR": 2,
+            "supersetGroup": "B"
+          },
+          {
+            "exerciseId": "cable_tricep_pushdown_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 45,
+            "targetRIR": 2,
+            "supersetGroup": "B"
+          }
+        ]
+      },
+      {
+        "name": "Экспресс В",
+        "exercises": [
+          {
+            "exerciseId": "goblet_squat_db",
+            "warmupSets": 2,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 12,
+            "restSeconds": 90,
+            "targetRIR": 2
+          },
+          {
+            "exerciseId": "incline_bench_dumbbell",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2,
+            "supersetGroup": "A"
+          },
+          {
+            "exerciseId": "chest_supported_db_row",
+            "warmupSets": 1,
+            "workingSets": 3,
+            "repMin": 8,
+            "repMax": 12,
+            "restSeconds": 60,
+            "targetRIR": 2,
+            "supersetGroup": "A"
+          },
+          {
+            "exerciseId": "seated_leg_curl_machine",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 10,
+            "repMax": 14,
+            "restSeconds": 60,
+            "targetRIR": 2,
+            "supersetGroup": "B"
+          },
+          {
+            "exerciseId": "cable_face_pull_rope",
+            "warmupSets": 0,
+            "workingSets": 3,
+            "repMin": 12,
+            "repMax": 15,
+            "restSeconds": 45,
+            "targetRIR": 2,
+            "supersetGroup": "B"
+          }
+        ]
+      }
+    ],
+    "coverImage": "./media/programs/cover_dumbbells.jpg"
+  }
+]

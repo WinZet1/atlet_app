@@ -1,0 +1,850 @@
+{
+  "bench_press_barbell": {
+    "startImage": "./media/exercises/Barbell_Bench_Press_-_Medium_Grip_0.jpg",
+    "endImage": "./media/exercises/Barbell_Bench_Press_-_Medium_Grip_1.jpg"
+  },
+  "incline_bench_barbell": {
+    "startImage": "./media/exercises/Barbell_Incline_Bench_Press_-_Medium_Grip_0.jpg",
+    "endImage": "./media/exercises/Barbell_Incline_Bench_Press_-_Medium_Grip_1.jpg"
+  },
+  "decline_bench_barbell": {
+    "startImage": "./media/exercises/Decline_Barbell_Bench_Press_0.jpg",
+    "endImage": "./media/exercises/Decline_Barbell_Bench_Press_1.jpg"
+  },
+  "bench_press_dumbbell": {
+    "startImage": "./media/exercises/Dumbbell_Bench_Press_0.jpg",
+    "endImage": "./media/exercises/Dumbbell_Bench_Press_1.jpg"
+  },
+  "incline_bench_dumbbell": {
+    "startImage": "./media/exercises/Incline_Dumbbell_Press_0.jpg",
+    "endImage": "./media/exercises/Incline_Dumbbell_Press_1.jpg"
+  },
+  "neutral_grip_db_press": {
+    "startImage": "./media/exercises/Dumbbell_Bench_Press_with_Neutral_Grip_0.jpg",
+    "endImage": "./media/exercises/Dumbbell_Bench_Press_with_Neutral_Grip_1.jpg"
+  },
+  "dumbbell_fly_flat": {
+    "startImage": "./media/exercises/Dumbbell_Flyes_0.jpg",
+    "endImage": "./media/exercises/Dumbbell_Flyes_1.jpg"
+  },
+  "dumbbell_fly_incline": {
+    "startImage": "./media/exercises/Incline_Dumbbell_Flyes_0.jpg",
+    "endImage": "./media/exercises/Incline_Dumbbell_Flyes_1.jpg"
+  },
+  "machine_chest_press": {
+    "startImage": "./media/exercises/Machine_Bench_Press_0.jpg",
+    "endImage": "./media/exercises/Machine_Bench_Press_1.jpg"
+  },
+  "incline_machine_chest_press": {
+    "startImage": "./media/exercises/Leverage_Incline_Chest_Press_0.jpg",
+    "endImage": "./media/exercises/Leverage_Incline_Chest_Press_1.jpg"
+  },
+  "pec_deck_fly": {
+    "startImage": "./media/exercises/Butterfly_0.jpg",
+    "endImage": "./media/exercises/Butterfly_1.jpg"
+  },
+  "cable_crossover_high": {
+    "startImage": "./media/exercises/Cable_Crossover_0.jpg",
+    "endImage": "./media/exercises/Cable_Crossover_1.jpg"
+  },
+  "cable_crossover_low": {
+    "startImage": "./media/exercises/Low_Cable_Crossover_0.jpg",
+    "endImage": "./media/exercises/Low_Cable_Crossover_1.jpg"
+  },
+  "cable_chest_press": {
+    "startImage": "./media/exercises/Standing_Cable_Chest_Press_0.jpg",
+    "endImage": "./media/exercises/Standing_Cable_Chest_Press_1.jpg"
+  },
+  "push_up_classic": {
+    "startImage": "./media/exercises/Pushups_0.jpg",
+    "endImage": "./media/exercises/Pushups_1.jpg"
+  },
+  "push_up_incline_hands": {
+    "startImage": "./media/exercises/Incline_Push-Up_0.jpg",
+    "endImage": "./media/exercises/Incline_Push-Up_1.jpg"
+  },
+  "push_up_decline_feet": {
+    "startImage": "./media/exercises/Decline_Push-Up_0.jpg",
+    "endImage": "./media/exercises/Decline_Push-Up_1.jpg"
+  },
+  "dips_chest_lean": {
+    "startImage": "./media/exercises/Dips_-_Chest_Version_0.jpg",
+    "endImage": "./media/exercises/Dips_-_Chest_Version_1.jpg"
+  },
+  "pull_up_overhand": {
+    "startImage": "./media/exercises/Pullups_0.jpg",
+    "endImage": "./media/exercises/Pullups_1.jpg"
+  },
+  "pull_up_neutral": {
+    "startImage": "./media/exercises/V-Bar_Pullup_0.jpg",
+    "endImage": "./media/exercises/V-Bar_Pullup_1.jpg"
+  },
+  "chin_up_underhand": {
+    "startImage": "./media/exercises/Chin-Up_0.jpg",
+    "endImage": "./media/exercises/Chin-Up_1.jpg"
+  },
+  "assisted_pull_up_band": {
+    "startImage": "./media/exercises/Band_Assisted_Pull-Up_0.jpg",
+    "endImage": "./media/exercises/Band_Assisted_Pull-Up_1.jpg"
+  },
+  "assisted_pull_up_machine": {
+    "startImage": "./media/exercises/Pullups_0.jpg",
+    "endImage": "./media/exercises/Pullups_1.jpg"
+  },
+  "lat_pulldown_wide": {
+    "startImage": "./media/exercises/Wide-Grip_Lat_Pulldown_0.jpg",
+    "endImage": "./media/exercises/Wide-Grip_Lat_Pulldown_1.jpg"
+  },
+  "lat_pulldown_neutral": {
+    "startImage": "./media/exercises/V-Bar_Pulldown_0.jpg",
+    "endImage": "./media/exercises/V-Bar_Pulldown_1.jpg"
+  },
+  "lat_pulldown_underhand": {
+    "startImage": "./media/exercises/Underhand_Cable_Pulldowns_0.jpg",
+    "endImage": "./media/exercises/Underhand_Cable_Pulldowns_1.jpg"
+  },
+  "single_arm_lat_pulldown": {
+    "startImage": "./media/exercises/One_Arm_Lat_Pulldown_0.jpg",
+    "endImage": "./media/exercises/One_Arm_Lat_Pulldown_1.jpg"
+  },
+  "straight_arm_pulldown": {
+    "startImage": "./media/exercises/Straight-Arm_Pulldown_0.jpg",
+    "endImage": "./media/exercises/Straight-Arm_Pulldown_1.jpg"
+  },
+  "dumbbell_pullover": {
+    "startImage": "./media/exercises/Bent-Arm_Dumbbell_Pullover_0.jpg",
+    "endImage": "./media/exercises/Bent-Arm_Dumbbell_Pullover_1.jpg"
+  },
+  "one_arm_dumbbell_row": {
+    "startImage": "./media/exercises/One-Arm_Dumbbell_Row_0.jpg",
+    "endImage": "./media/exercises/One-Arm_Dumbbell_Row_1.jpg"
+  },
+  "barbell_bent_over_row": {
+    "startImage": "./media/exercises/Bent_Over_Barbell_Row_0.jpg",
+    "endImage": "./media/exercises/Bent_Over_Barbell_Row_1.jpg"
+  },
+  "pendlay_row_barbell": {
+    "startImage": "./media/exercises/Reverse_Grip_Bent-Over_Rows_0.jpg",
+    "endImage": "./media/exercises/Reverse_Grip_Bent-Over_Rows_1.jpg"
+  },
+  "machine_high_row": {
+    "startImage": "./media/exercises/Leverage_High_Row_0.jpg",
+    "endImage": "./media/exercises/Leverage_High_Row_1.jpg"
+  },
+  "band_lat_pulldown": {
+    "startImage": "./media/exercises/Band_Assisted_Pull-Up_0.jpg",
+    "endImage": "./media/exercises/Band_Assisted_Pull-Up_1.jpg"
+  },
+  "seated_cable_row_neutral": {
+    "startImage": "./media/exercises/Seated_Cable_Rows_0.jpg",
+    "endImage": "./media/exercises/Seated_Cable_Rows_1.jpg"
+  },
+  "seated_cable_row_wide": {
+    "startImage": "./media/exercises/Elevated_Cable_Rows_0.jpg",
+    "endImage": "./media/exercises/Elevated_Cable_Rows_1.jpg"
+  },
+  "chest_supported_db_row": {
+    "startImage": "./media/exercises/Dumbbell_Incline_Row_0.jpg",
+    "endImage": "./media/exercises/Dumbbell_Incline_Row_1.jpg"
+  },
+  "t_bar_row_chest_supported": {
+    "startImage": "./media/exercises/Lying_T-Bar_Row_0.jpg",
+    "endImage": "./media/exercises/Lying_T-Bar_Row_1.jpg"
+  },
+  "t_bar_row_free": {
+    "startImage": "./media/exercises/T-Bar_Row_with_Handle_0.jpg",
+    "endImage": "./media/exercises/T-Bar_Row_with_Handle_1.jpg"
+  },
+  "machine_seated_row": {
+    "startImage": "./media/exercises/Leverage_Iso_Row_0.jpg",
+    "endImage": "./media/exercises/Leverage_Iso_Row_1.jpg"
+  },
+  "inverted_row_bar": {
+    "startImage": "./media/exercises/Inverted_Row_0.jpg",
+    "endImage": "./media/exercises/Inverted_Row_1.jpg"
+  },
+  "barbell_seal_row": {
+    "startImage": "./media/exercises/Lying_Cambered_Barbell_Row_0.jpg",
+    "endImage": "./media/exercises/Lying_Cambered_Barbell_Row_1.jpg"
+  },
+  "barbell_shrugs": {
+    "startImage": "./media/exercises/Barbell_Shrug_0.jpg",
+    "endImage": "./media/exercises/Barbell_Shrug_1.jpg"
+  },
+  "dumbbell_shrugs": {
+    "startImage": "./media/exercises/Dumbbell_Shrug_0.jpg",
+    "endImage": "./media/exercises/Dumbbell_Shrug_1.jpg"
+  },
+  "cable_face_pull_high_trap": {
+    "startImage": "./media/exercises/Face_Pull_0.jpg",
+    "endImage": "./media/exercises/Face_Pull_1.jpg"
+  },
+  "kelso_shrugs_db": {
+    "startImage": "./media/exercises/Middle_Back_Shrug_0.jpg",
+    "endImage": "./media/exercises/Middle_Back_Shrug_1.jpg"
+  },
+  "band_seated_row": {
+    "startImage": "./media/exercises/Seated_Cable_Rows_0.jpg",
+    "endImage": "./media/exercises/Seated_Cable_Rows_1.jpg"
+  },
+  "band_pull_apart": {
+    "startImage": "./media/exercises/Band_Pull_Apart_0.jpg",
+    "endImage": "./media/exercises/Band_Pull_Apart_1.jpg"
+  },
+  "rack_pull_mid_shin": {
+    "startImage": "./media/exercises/Rack_Pulls_0.jpg",
+    "endImage": "./media/exercises/Rack_Pulls_1.jpg"
+  },
+  "overhead_press_barbell": {
+    "startImage": "./media/exercises/Standing_Military_Press_0.jpg",
+    "endImage": "./media/exercises/Standing_Military_Press_1.jpg"
+  },
+  "seated_barbell_press": {
+    "startImage": "./media/exercises/Seated_Barbell_Military_Press_0.jpg",
+    "endImage": "./media/exercises/Seated_Barbell_Military_Press_1.jpg"
+  },
+  "seated_dumbbell_press": {
+    "startImage": "./media/exercises/Seated_Dumbbell_Press_0.jpg",
+    "endImage": "./media/exercises/Seated_Dumbbell_Press_1.jpg"
+  },
+  "standing_dumbbell_press": {
+    "startImage": "./media/exercises/Standing_Dumbbell_Press_0.jpg",
+    "endImage": "./media/exercises/Standing_Dumbbell_Press_1.jpg"
+  },
+  "arnold_press_dumbbell": {
+    "startImage": "./media/exercises/Arnold_Dumbbell_Press_0.jpg",
+    "endImage": "./media/exercises/Arnold_Dumbbell_Press_1.jpg"
+  },
+  "machine_shoulder_press": {
+    "startImage": "./media/exercises/Leverage_Shoulder_Press_0.jpg",
+    "endImage": "./media/exercises/Leverage_Shoulder_Press_1.jpg"
+  },
+  "landmine_press_single": {
+    "startImage": "./media/exercises/Single-Arm_Linear_Jammer_0.jpg",
+    "endImage": "./media/exercises/Single-Arm_Linear_Jammer_1.jpg"
+  },
+  "front_raise_dumbbell": {
+    "startImage": "./media/exercises/Front_Dumbbell_Raise_0.jpg",
+    "endImage": "./media/exercises/Front_Dumbbell_Raise_1.jpg"
+  },
+  "front_raise_cable": {
+    "startImage": "./media/exercises/Front_Cable_Raise_0.jpg",
+    "endImage": "./media/exercises/Front_Cable_Raise_1.jpg"
+  },
+  "front_raise_barbell": {
+    "startImage": "./media/exercises/Front_Plate_Raise_0.jpg",
+    "endImage": "./media/exercises/Front_Plate_Raise_1.jpg"
+  },
+  "pike_push_up": {
+    "startImage": "./media/exercises/Handstand_Push-Ups_0.jpg",
+    "endImage": "./media/exercises/Handstand_Push-Ups_1.jpg"
+  },
+  "band_overhead_press": {
+    "startImage": "./media/exercises/Shoulder_Press_-_With_Bands_0.jpg",
+    "endImage": "./media/exercises/Shoulder_Press_-_With_Bands_1.jpg"
+  },
+  "lateral_raise_dumbbell": {
+    "startImage": "./media/exercises/Side_Lateral_Raise_0.jpg",
+    "endImage": "./media/exercises/Side_Lateral_Raise_1.jpg"
+  },
+  "seated_lateral_raise_db": {
+    "startImage": "./media/exercises/Seated_Side_Lateral_Raise_0.jpg",
+    "endImage": "./media/exercises/Seated_Side_Lateral_Raise_1.jpg"
+  },
+  "leaning_db_lateral_raise": {
+    "startImage": "./media/exercises/One-Arm_Side_Laterals_0.jpg",
+    "endImage": "./media/exercises/One-Arm_Side_Laterals_1.jpg"
+  },
+  "cable_lateral_raise_single": {
+    "startImage": "./media/exercises/Standing_Low-Pulley_Deltoid_Raise_0.jpg",
+    "endImage": "./media/exercises/Standing_Low-Pulley_Deltoid_Raise_1.jpg"
+  },
+  "cable_lateral_raise_behind": {
+    "startImage": "./media/exercises/Bent_Over_Low-Pulley_Side_Lateral_0.jpg",
+    "endImage": "./media/exercises/Bent_Over_Low-Pulley_Side_Lateral_1.jpg"
+  },
+  "machine_lateral_raise": {
+    "startImage": "./media/exercises/Cable_Seated_Lateral_Raise_0.jpg",
+    "endImage": "./media/exercises/Cable_Seated_Lateral_Raise_1.jpg"
+  },
+  "upright_row_ez_wide": {
+    "startImage": "./media/exercises/Upright_Barbell_Row_0.jpg",
+    "endImage": "./media/exercises/Upright_Barbell_Row_1.jpg"
+  },
+  "upright_row_cable_rope": {
+    "startImage": "./media/exercises/Upright_Cable_Row_0.jpg",
+    "endImage": "./media/exercises/Upright_Cable_Row_1.jpg"
+  },
+  "upright_row_dumbbell": {
+    "startImage": "./media/exercises/Standing_Dumbbell_Upright_Row_0.jpg",
+    "endImage": "./media/exercises/Standing_Dumbbell_Upright_Row_1.jpg"
+  },
+  "lu_raises_dumbbell": {
+    "startImage": "./media/exercises/Side_Laterals_to_Front_Raise_0.jpg",
+    "endImage": "./media/exercises/Side_Laterals_to_Front_Raise_1.jpg"
+  },
+  "band_lateral_raise": {
+    "startImage": "./media/exercises/Lateral_Raise_-_With_Bands_0.jpg",
+    "endImage": "./media/exercises/Lateral_Raise_-_With_Bands_1.jpg"
+  },
+  "y_raise_incline_db": {
+    "startImage": "./media/exercises/Dumbbell_Scaption_0.jpg",
+    "endImage": "./media/exercises/Dumbbell_Scaption_1.jpg"
+  },
+  "rear_delt_fly_dumbbell": {
+    "startImage": "./media/exercises/Seated_Bent-Over_Rear_Delt_Raise_0.jpg",
+    "endImage": "./media/exercises/Seated_Bent-Over_Rear_Delt_Raise_1.jpg"
+  },
+  "rear_delt_chest_supported": {
+    "startImage": "./media/exercises/Dumbbell_Lying_Rear_Lateral_Raise_0.jpg",
+    "endImage": "./media/exercises/Dumbbell_Lying_Rear_Lateral_Raise_1.jpg"
+  },
+  "reverse_pec_deck": {
+    "startImage": "./media/exercises/Reverse_Machine_Flyes_0.jpg",
+    "endImage": "./media/exercises/Reverse_Machine_Flyes_1.jpg"
+  },
+  "cable_face_pull_rope": {
+    "startImage": "./media/exercises/Face_Pull_0.jpg",
+    "endImage": "./media/exercises/Face_Pull_1.jpg"
+  },
+  "cable_rear_delt_crossover": {
+    "startImage": "./media/exercises/Cable_Rear_Delt_Fly_0.jpg",
+    "endImage": "./media/exercises/Cable_Rear_Delt_Fly_1.jpg"
+  },
+  "single_arm_cable_rear_fly": {
+    "startImage": "./media/exercises/Cable_Rope_Rear-Delt_Rows_0.jpg",
+    "endImage": "./media/exercises/Cable_Rope_Rear-Delt_Rows_1.jpg"
+  },
+  "rear_delt_barbell_row": {
+    "startImage": "./media/exercises/Barbell_Rear_Delt_Row_0.jpg",
+    "endImage": "./media/exercises/Barbell_Rear_Delt_Row_1.jpg"
+  },
+  "rear_delt_machine_row": {
+    "startImage": "./media/exercises/Reverse_Flyes_0.jpg",
+    "endImage": "./media/exercises/Reverse_Flyes_1.jpg"
+  },
+  "band_face_pull": {
+    "startImage": "./media/exercises/Back_Flyes_-_With_Bands_0.jpg",
+    "endImage": "./media/exercises/Back_Flyes_-_With_Bands_1.jpg"
+  },
+  "band_reverse_fly": {
+    "startImage": "./media/exercises/Band_Pull_Apart_0.jpg",
+    "endImage": "./media/exercises/Band_Pull_Apart_1.jpg"
+  },
+  "prone_w_raise": {
+    "startImage": "./media/exercises/Lying_Rear_Delt_Raise_0.jpg",
+    "endImage": "./media/exercises/Lying_Rear_Delt_Raise_1.jpg"
+  },
+  "cable_external_rotation": {
+    "startImage": "./media/exercises/External_Rotation_with_Cable_0.jpg",
+    "endImage": "./media/exercises/External_Rotation_with_Cable_1.jpg"
+  },
+  "barbell_curl_straight": {
+    "startImage": "./media/exercises/Barbell_Curl_0.jpg",
+    "endImage": "./media/exercises/Barbell_Curl_1.jpg"
+  },
+  "ez_bar_curl": {
+    "startImage": "./media/exercises/EZ-Bar_Curl_0.jpg",
+    "endImage": "./media/exercises/EZ-Bar_Curl_1.jpg"
+  },
+  "preacher_curl_ez": {
+    "startImage": "./media/exercises/Preacher_Curl_0.jpg",
+    "endImage": "./media/exercises/Preacher_Curl_1.jpg"
+  },
+  "dumbbell_curl_standing": {
+    "startImage": "./media/exercises/Dumbbell_Alternate_Bicep_Curl_0.jpg",
+    "endImage": "./media/exercises/Dumbbell_Alternate_Bicep_Curl_1.jpg"
+  },
+  "incline_dumbbell_curl": {
+    "startImage": "./media/exercises/Incline_Dumbbell_Curl_0.jpg",
+    "endImage": "./media/exercises/Incline_Dumbbell_Curl_1.jpg"
+  },
+  "hammer_curl_dumbbell": {
+    "startImage": "./media/exercises/Hammer_Curls_0.jpg",
+    "endImage": "./media/exercises/Hammer_Curls_1.jpg"
+  },
+  "concentration_curl_db": {
+    "startImage": "./media/exercises/Concentration_Curls_0.jpg",
+    "endImage": "./media/exercises/Concentration_Curls_1.jpg"
+  },
+  "spider_curl_db": {
+    "startImage": "./media/exercises/Spider_Curl_0.jpg",
+    "endImage": "./media/exercises/Spider_Curl_1.jpg"
+  },
+  "cable_curl_straight": {
+    "startImage": "./media/exercises/Standing_Biceps_Cable_Curl_0.jpg",
+    "endImage": "./media/exercises/Standing_Biceps_Cable_Curl_1.jpg"
+  },
+  "cable_hammer_curl_rope": {
+    "startImage": "./media/exercises/Cable_Hammer_Curls_-_Rope_Attachment_0.jpg",
+    "endImage": "./media/exercises/Cable_Hammer_Curls_-_Rope_Attachment_1.jpg"
+  },
+  "bayesian_cable_curl": {
+    "startImage": "./media/exercises/Standing_One-Arm_Cable_Curl_0.jpg",
+    "endImage": "./media/exercises/Standing_One-Arm_Cable_Curl_1.jpg"
+  },
+  "machine_bicep_curl": {
+    "startImage": "./media/exercises/Machine_Bicep_Curl_0.jpg",
+    "endImage": "./media/exercises/Machine_Bicep_Curl_1.jpg"
+  },
+  "machine_preacher_curl": {
+    "startImage": "./media/exercises/Machine_Preacher_Curls_0.jpg",
+    "endImage": "./media/exercises/Machine_Preacher_Curls_1.jpg"
+  },
+  "pelican_curl_bodyweight": {
+    "startImage": "./media/exercises/Chin-Up_0.jpg",
+    "endImage": "./media/exercises/Chin-Up_1.jpg"
+  },
+  "band_bicep_curl": {
+    "startImage": "./media/exercises/Close-Grip_EZ-Bar_Curl_with_Band_0.jpg",
+    "endImage": "./media/exercises/Close-Grip_EZ-Bar_Curl_with_Band_1.jpg"
+  },
+  "close_grip_bench_barbell": {
+    "startImage": "./media/exercises/Close-Grip_Barbell_Bench_Press_0.jpg",
+    "endImage": "./media/exercises/Close-Grip_Barbell_Bench_Press_1.jpg"
+  },
+  "skull_crusher_ez": {
+    "startImage": "./media/exercises/EZ-Bar_Skullcrusher_0.jpg",
+    "endImage": "./media/exercises/EZ-Bar_Skullcrusher_1.jpg"
+  },
+  "jm_press_barbell": {
+    "startImage": "./media/exercises/JM_Press_0.jpg",
+    "endImage": "./media/exercises/JM_Press_1.jpg"
+  },
+  "overhead_db_tricep_ext": {
+    "startImage": "./media/exercises/Standing_Dumbbell_Triceps_Extension_0.jpg",
+    "endImage": "./media/exercises/Standing_Dumbbell_Triceps_Extension_1.jpg"
+  },
+  "dumbbell_skull_crusher": {
+    "startImage": "./media/exercises/Lying_Dumbbell_Tricep_Extension_0.jpg",
+    "endImage": "./media/exercises/Lying_Dumbbell_Tricep_Extension_1.jpg"
+  },
+  "dumbbell_tricep_kickback": {
+    "startImage": "./media/exercises/Tricep_Dumbbell_Kickback_0.jpg",
+    "endImage": "./media/exercises/Tricep_Dumbbell_Kickback_1.jpg"
+  },
+  "cable_tricep_pushdown_rope": {
+    "startImage": "./media/exercises/Triceps_Pushdown_-_Rope_Attachment_0.jpg",
+    "endImage": "./media/exercises/Triceps_Pushdown_-_Rope_Attachment_1.jpg"
+  },
+  "cable_tricep_pushdown_bar": {
+    "startImage": "./media/exercises/Triceps_Pushdown_0.jpg",
+    "endImage": "./media/exercises/Triceps_Pushdown_1.jpg"
+  },
+  "cable_overhead_tricep_rope": {
+    "startImage": "./media/exercises/Triceps_Overhead_Extension_with_Rope_0.jpg",
+    "endImage": "./media/exercises/Triceps_Overhead_Extension_with_Rope_1.jpg"
+  },
+  "single_arm_cable_pushdown": {
+    "startImage": "./media/exercises/Cable_One_Arm_Tricep_Extension_0.jpg",
+    "endImage": "./media/exercises/Cable_One_Arm_Tricep_Extension_1.jpg"
+  },
+  "dips_tricep_upright": {
+    "startImage": "./media/exercises/Dips_-_Triceps_Version_0.jpg",
+    "endImage": "./media/exercises/Dips_-_Triceps_Version_1.jpg"
+  },
+  "machine_tricep_dip": {
+    "startImage": "./media/exercises/Dip_Machine_0.jpg",
+    "endImage": "./media/exercises/Dip_Machine_1.jpg"
+  },
+  "machine_tricep_extension": {
+    "startImage": "./media/exercises/Machine_Triceps_Extension_0.jpg",
+    "endImage": "./media/exercises/Machine_Triceps_Extension_1.jpg"
+  },
+  "diamond_push_up": {
+    "startImage": "./media/exercises/Push-Ups_-_Close_Triceps_Position_0.jpg",
+    "endImage": "./media/exercises/Push-Ups_-_Close_Triceps_Position_1.jpg"
+  },
+  "band_tricep_pushdown": {
+    "startImage": "./media/exercises/Band_Skull_Crusher_0.jpg",
+    "endImage": "./media/exercises/Band_Skull_Crusher_1.jpg"
+  },
+  "barbell_wrist_curl": {
+    "startImage": "./media/exercises/Palms-Up_Barbell_Wrist_Curl_Over_A_Bench_0.jpg",
+    "endImage": "./media/exercises/Palms-Up_Barbell_Wrist_Curl_Over_A_Bench_1.jpg"
+  },
+  "barbell_reverse_wrist_curl": {
+    "startImage": "./media/exercises/Palms-Down_Wrist_Curl_Over_A_Bench_0.jpg",
+    "endImage": "./media/exercises/Palms-Down_Wrist_Curl_Over_A_Bench_1.jpg"
+  },
+  "reverse_barbell_curl": {
+    "startImage": "./media/exercises/Reverse_Barbell_Curl_0.jpg",
+    "endImage": "./media/exercises/Reverse_Barbell_Curl_1.jpg"
+  },
+  "dumbbell_wrist_curl": {
+    "startImage": "./media/exercises/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench_0.jpg",
+    "endImage": "./media/exercises/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench_1.jpg"
+  },
+  "zottman_curl_db": {
+    "startImage": "./media/exercises/Zottman_Curl_0.jpg",
+    "endImage": "./media/exercises/Zottman_Curl_1.jpg"
+  },
+  "farmers_walk_db": {
+    "startImage": "./media/exercises/Farmers_Walk_0.jpg",
+    "endImage": "./media/exercises/Farmers_Walk_1.jpg"
+  },
+  "dead_hang_bar": {
+    "startImage": "./media/exercises/One_Handed_Hang_0.jpg",
+    "endImage": "./media/exercises/One_Handed_Hang_1.jpg"
+  },
+  "cable_wrist_curl": {
+    "startImage": "./media/exercises/Cable_Wrist_Curl_0.jpg",
+    "endImage": "./media/exercises/Cable_Wrist_Curl_1.jpg"
+  },
+  "machine_grip_squeeze": {
+    "startImage": "./media/exercises/Standing_Olympic_Plate_Hand_Squeeze_0.jpg",
+    "endImage": "./media/exercises/Standing_Olympic_Plate_Hand_Squeeze_1.jpg"
+  },
+  "band_wrist_extension": {
+    "startImage": "./media/exercises/Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench_0.jpg",
+    "endImage": "./media/exercises/Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench_1.jpg"
+  },
+  "back_squat_barbell": {
+    "startImage": "./media/exercises/Barbell_Full_Squat_0.jpg",
+    "endImage": "./media/exercises/Barbell_Full_Squat_1.jpg"
+  },
+  "front_squat_barbell": {
+    "startImage": "./media/exercises/Front_Barbell_Squat_0.jpg",
+    "endImage": "./media/exercises/Front_Barbell_Squat_1.jpg"
+  },
+  "pause_squat_barbell": {
+    "startImage": "./media/exercises/Barbell_Squat_0.jpg",
+    "endImage": "./media/exercises/Barbell_Squat_1.jpg"
+  },
+  "goblet_squat_db": {
+    "startImage": "./media/exercises/Goblet_Squat_0.jpg",
+    "endImage": "./media/exercises/Goblet_Squat_1.jpg"
+  },
+  "bulgarian_split_squat_db": {
+    "startImage": "./media/exercises/Split_Squat_with_Dumbbells_0.jpg",
+    "endImage": "./media/exercises/Split_Squat_with_Dumbbells_1.jpg"
+  },
+  "walking_lunges_db": {
+    "startImage": "./media/exercises/Dumbbell_Lunges_0.jpg",
+    "endImage": "./media/exercises/Dumbbell_Lunges_1.jpg"
+  },
+  "reverse_lunge_db": {
+    "startImage": "./media/exercises/Dumbbell_Rear_Lunge_0.jpg",
+    "endImage": "./media/exercises/Dumbbell_Rear_Lunge_1.jpg"
+  },
+  "step_up_dumbbell": {
+    "startImage": "./media/exercises/Dumbbell_Step_Ups_0.jpg",
+    "endImage": "./media/exercises/Dumbbell_Step_Ups_1.jpg"
+  },
+  "leg_press_45": {
+    "startImage": "./media/exercises/Leg_Press_0.jpg",
+    "endImage": "./media/exercises/Leg_Press_1.jpg"
+  },
+  "hack_squat_machine": {
+    "startImage": "./media/exercises/Hack_Squat_0.jpg",
+    "endImage": "./media/exercises/Hack_Squat_1.jpg"
+  },
+  "pendulum_squat_machine": {
+    "startImage": "./media/exercises/Lying_Machine_Squat_0.jpg",
+    "endImage": "./media/exercises/Lying_Machine_Squat_1.jpg"
+  },
+  "leg_extension_machine": {
+    "startImage": "./media/exercises/Leg_Extensions_0.jpg",
+    "endImage": "./media/exercises/Leg_Extensions_1.jpg"
+  },
+  "smith_squat_quad": {
+    "startImage": "./media/exercises/Smith_Machine_Squat_0.jpg",
+    "endImage": "./media/exercises/Smith_Machine_Squat_1.jpg"
+  },
+  "cable_goblet_squat": {
+    "startImage": "./media/exercises/Goblet_Squat_0.jpg",
+    "endImage": "./media/exercises/Goblet_Squat_1.jpg"
+  },
+  "sissy_squat_bodyweight": {
+    "startImage": "./media/exercises/Weighted_Sissy_Squat_0.jpg",
+    "endImage": "./media/exercises/Weighted_Sissy_Squat_1.jpg"
+  },
+  "bodyweight_squat": {
+    "startImage": "./media/exercises/Bodyweight_Squat_0.jpg",
+    "endImage": "./media/exercises/Bodyweight_Squat_1.jpg"
+  },
+  "split_squat_bodyweight": {
+    "startImage": "./media/exercises/Split_Squats_0.jpg",
+    "endImage": "./media/exercises/Split_Squats_1.jpg"
+  },
+  "band_squat_high_rep": {
+    "startImage": "./media/exercises/Squats_-_With_Bands_0.jpg",
+    "endImage": "./media/exercises/Squats_-_With_Bands_1.jpg"
+  },
+  "romanian_deadlift_barbell": {
+    "startImage": "./media/exercises/Romanian_Deadlift_0.jpg",
+    "endImage": "./media/exercises/Romanian_Deadlift_1.jpg"
+  },
+  "stiff_leg_deadlift_barbell": {
+    "startImage": "./media/exercises/Stiff-Legged_Barbell_Deadlift_0.jpg",
+    "endImage": "./media/exercises/Stiff-Legged_Barbell_Deadlift_1.jpg"
+  },
+  "conventional_deadlift": {
+    "startImage": "./media/exercises/Barbell_Deadlift_0.jpg",
+    "endImage": "./media/exercises/Barbell_Deadlift_1.jpg"
+  },
+  "good_morning_barbell": {
+    "startImage": "./media/exercises/Good_Morning_0.jpg",
+    "endImage": "./media/exercises/Good_Morning_1.jpg"
+  },
+  "romanian_deadlift_db": {
+    "startImage": "./media/exercises/Stiff-Legged_Dumbbell_Deadlift_0.jpg",
+    "endImage": "./media/exercises/Stiff-Legged_Dumbbell_Deadlift_1.jpg"
+  },
+  "single_leg_rdl_db": {
+    "startImage": "./media/exercises/Kettlebell_One-Legged_Deadlift_0.jpg",
+    "endImage": "./media/exercises/Kettlebell_One-Legged_Deadlift_1.jpg"
+  },
+  "seated_leg_curl_machine": {
+    "startImage": "./media/exercises/Seated_Leg_Curl_0.jpg",
+    "endImage": "./media/exercises/Seated_Leg_Curl_1.jpg"
+  },
+  "lying_leg_curl_machine": {
+    "startImage": "./media/exercises/Lying_Leg_Curls_0.jpg",
+    "endImage": "./media/exercises/Lying_Leg_Curls_1.jpg"
+  },
+  "standing_leg_curl_machine": {
+    "startImage": "./media/exercises/Standing_Leg_Curl_0.jpg",
+    "endImage": "./media/exercises/Standing_Leg_Curl_1.jpg"
+  },
+  "back_extension_hamstring": {
+    "startImage": "./media/exercises/Hyperextensions_Back_Extensions_0.jpg",
+    "endImage": "./media/exercises/Hyperextensions_Back_Extensions_1.jpg"
+  },
+  "cable_pull_through_ham": {
+    "startImage": "./media/exercises/Pull_Through_0.jpg",
+    "endImage": "./media/exercises/Pull_Through_1.jpg"
+  },
+  "cable_standing_leg_curl": {
+    "startImage": "./media/exercises/Standing_Leg_Curl_0.jpg",
+    "endImage": "./media/exercises/Standing_Leg_Curl_1.jpg"
+  },
+  "nordic_hamstring_eccentric": {
+    "startImage": "./media/exercises/Natural_Glute_Ham_Raise_0.jpg",
+    "endImage": "./media/exercises/Natural_Glute_Ham_Raise_1.jpg"
+  },
+  "glute_ham_bridge_floor": {
+    "startImage": "./media/exercises/Floor_Glute-Ham_Raise_0.jpg",
+    "endImage": "./media/exercises/Floor_Glute-Ham_Raise_1.jpg"
+  },
+  "band_good_morning": {
+    "startImage": "./media/exercises/Band_Good_Morning_0.jpg",
+    "endImage": "./media/exercises/Band_Good_Morning_1.jpg"
+  },
+  "hip_thrust_barbell": {
+    "startImage": "./media/exercises/Barbell_Hip_Thrust_0.jpg",
+    "endImage": "./media/exercises/Barbell_Hip_Thrust_1.jpg"
+  },
+  "sumo_deadlift_barbell": {
+    "startImage": "./media/exercises/Sumo_Deadlift_0.jpg",
+    "endImage": "./media/exercises/Sumo_Deadlift_1.jpg"
+  },
+  "glute_bridge_barbell": {
+    "startImage": "./media/exercises/Barbell_Glute_Bridge_0.jpg",
+    "endImage": "./media/exercises/Barbell_Glute_Bridge_1.jpg"
+  },
+  "hip_thrust_dumbbell": {
+    "startImage": "./media/exercises/Barbell_Hip_Thrust_0.jpg",
+    "endImage": "./media/exercises/Barbell_Hip_Thrust_1.jpg"
+  },
+  "sumo_squat_dumbbell": {
+    "startImage": "./media/exercises/Plie_Dumbbell_Squat_0.jpg",
+    "endImage": "./media/exercises/Plie_Dumbbell_Squat_1.jpg"
+  },
+  "curtsy_lunge_db": {
+    "startImage": "./media/exercises/Crossover_Reverse_Lunge_0.jpg",
+    "endImage": "./media/exercises/Crossover_Reverse_Lunge_1.jpg"
+  },
+  "hip_thrust_machine": {
+    "startImage": "./media/exercises/Barbell_Hip_Thrust_0.jpg",
+    "endImage": "./media/exercises/Barbell_Hip_Thrust_1.jpg"
+  },
+  "hip_abduction_machine": {
+    "startImage": "./media/exercises/Thigh_Abductor_0.jpg",
+    "endImage": "./media/exercises/Thigh_Abductor_1.jpg"
+  },
+  "glute_kickback_machine": {
+    "startImage": "./media/exercises/Glute_Kickback_0.jpg",
+    "endImage": "./media/exercises/Glute_Kickback_1.jpg"
+  },
+  "cable_glute_kickback": {
+    "startImage": "./media/exercises/One-Legged_Cable_Kickback_0.jpg",
+    "endImage": "./media/exercises/One-Legged_Cable_Kickback_1.jpg"
+  },
+  "cable_hip_abduction": {
+    "startImage": "./media/exercises/Thigh_Abductor_0.jpg",
+    "endImage": "./media/exercises/Thigh_Abductor_1.jpg"
+  },
+  "cable_pull_through_glute": {
+    "startImage": "./media/exercises/Pull_Through_0.jpg",
+    "endImage": "./media/exercises/Pull_Through_1.jpg"
+  },
+  "single_leg_glute_bridge": {
+    "startImage": "./media/exercises/Single_Leg_Glute_Bridge_0.jpg",
+    "endImage": "./media/exercises/Single_Leg_Glute_Bridge_1.jpg"
+  },
+  "frog_pump_bodyweight": {
+    "startImage": "./media/exercises/Butt_Lift_Bridge_0.jpg",
+    "endImage": "./media/exercises/Butt_Lift_Bridge_1.jpg"
+  },
+  "band_clamshell_side": {
+    "startImage": "./media/exercises/Monster_Walk_0.jpg",
+    "endImage": "./media/exercises/Monster_Walk_1.jpg"
+  },
+  "standing_calf_raise_machine": {
+    "startImage": "./media/exercises/Standing_Calf_Raises_0.jpg",
+    "endImage": "./media/exercises/Standing_Calf_Raises_1.jpg"
+  },
+  "seated_calf_raise_machine": {
+    "startImage": "./media/exercises/Seated_Calf_Raise_0.jpg",
+    "endImage": "./media/exercises/Seated_Calf_Raise_1.jpg"
+  },
+  "leg_press_calf_raise": {
+    "startImage": "./media/exercises/Calf_Press_On_The_Leg_Press_Machine_0.jpg",
+    "endImage": "./media/exercises/Calf_Press_On_The_Leg_Press_Machine_1.jpg"
+  },
+  "smith_standing_calf_raise": {
+    "startImage": "./media/exercises/Smith_Machine_Calf_Raise_0.jpg",
+    "endImage": "./media/exercises/Smith_Machine_Calf_Raise_1.jpg"
+  },
+  "standing_calf_raise_barbell": {
+    "startImage": "./media/exercises/Standing_Barbell_Calf_Raise_0.jpg",
+    "endImage": "./media/exercises/Standing_Barbell_Calf_Raise_1.jpg"
+  },
+  "single_leg_calf_raise_db": {
+    "startImage": "./media/exercises/Calf_Raise_On_A_Dumbbell_0.jpg",
+    "endImage": "./media/exercises/Calf_Raise_On_A_Dumbbell_1.jpg"
+  },
+  "seated_calf_raise_db": {
+    "startImage": "./media/exercises/Dumbbell_Seated_One-Leg_Calf_Raise_0.jpg",
+    "endImage": "./media/exercises/Dumbbell_Seated_One-Leg_Calf_Raise_1.jpg"
+  },
+  "donkey_calf_raise_bw": {
+    "startImage": "./media/exercises/Donkey_Calf_Raises_0.jpg",
+    "endImage": "./media/exercises/Donkey_Calf_Raises_1.jpg"
+  },
+  "single_leg_calf_bw": {
+    "startImage": "./media/exercises/Standing_Dumbbell_Calf_Raise_0.jpg",
+    "endImage": "./media/exercises/Standing_Dumbbell_Calf_Raise_1.jpg"
+  },
+  "band_calf_press": {
+    "startImage": "./media/exercises/Calf_Raises_-_With_Bands_0.jpg",
+    "endImage": "./media/exercises/Calf_Raises_-_With_Bands_1.jpg"
+  },
+  "hanging_leg_raise": {
+    "startImage": "./media/exercises/Hanging_Leg_Raise_0.jpg",
+    "endImage": "./media/exercises/Hanging_Leg_Raise_1.jpg"
+  },
+  "hanging_knee_raise": {
+    "startImage": "./media/exercises/Bent-Knee_Hip_Raise_0.jpg",
+    "endImage": "./media/exercises/Bent-Knee_Hip_Raise_1.jpg"
+  },
+  "captains_chair_leg_raise": {
+    "startImage": "./media/exercises/Knee_Hip_Raise_On_Parallel_Bars_0.jpg",
+    "endImage": "./media/exercises/Knee_Hip_Raise_On_Parallel_Bars_1.jpg"
+  },
+  "cable_crunch_kneeling": {
+    "startImage": "./media/exercises/Cable_Crunch_0.jpg",
+    "endImage": "./media/exercises/Cable_Crunch_1.jpg"
+  },
+  "cable_woodchop_high_to_low": {
+    "startImage": "./media/exercises/Standing_Cable_Wood_Chop_0.jpg",
+    "endImage": "./media/exercises/Standing_Cable_Wood_Chop_1.jpg"
+  },
+  "machine_ab_crunch": {
+    "startImage": "./media/exercises/Ab_Crunch_Machine_0.jpg",
+    "endImage": "./media/exercises/Ab_Crunch_Machine_1.jpg"
+  },
+  "decline_bench_crunch": {
+    "startImage": "./media/exercises/Decline_Crunch_0.jpg",
+    "endImage": "./media/exercises/Decline_Crunch_1.jpg"
+  },
+  "weighted_decline_crunch": {
+    "startImage": "./media/exercises/Decline_Oblique_Crunch_0.jpg",
+    "endImage": "./media/exercises/Decline_Oblique_Crunch_1.jpg"
+  },
+  "floor_crunch_classic": {
+    "startImage": "./media/exercises/Crunches_0.jpg",
+    "endImage": "./media/exercises/Crunches_1.jpg"
+  },
+  "reverse_crunch_floor": {
+    "startImage": "./media/exercises/Reverse_Crunch_0.jpg",
+    "endImage": "./media/exercises/Reverse_Crunch_1.jpg"
+  },
+  "bicycle_crunch": {
+    "startImage": "./media/exercises/Air_Bike_0.jpg",
+    "endImage": "./media/exercises/Air_Bike_1.jpg"
+  },
+  "dead_bug_bodyweight": {
+    "startImage": "./media/exercises/Dead_Bug_0.jpg",
+    "endImage": "./media/exercises/Dead_Bug_1.jpg"
+  },
+  "russian_twist_db": {
+    "startImage": "./media/exercises/Russian_Twist_0.jpg",
+    "endImage": "./media/exercises/Russian_Twist_1.jpg"
+  },
+  "barbell_ab_rollout": {
+    "startImage": "./media/exercises/Barbell_Ab_Rollout_-_On_Knees_0.jpg",
+    "endImage": "./media/exercises/Barbell_Ab_Rollout_-_On_Knees_1.jpg"
+  },
+  "band_standing_crunch": {
+    "startImage": "./media/exercises/Standing_Rope_Crunch_0.jpg",
+    "endImage": "./media/exercises/Standing_Rope_Crunch_1.jpg"
+  },
+  "plank_forearm": {
+    "startImage": "./media/exercises/Plank_0.jpg",
+    "endImage": "./media/exercises/Plank_1.jpg"
+  },
+  "side_plank_forearm": {
+    "startImage": "./media/exercises/Side_Bridge_0.jpg",
+    "endImage": "./media/exercises/Side_Bridge_1.jpg"
+  },
+  "pallof_press_cable": {
+    "startImage": "./media/exercises/Pallof_Press_0.jpg",
+    "endImage": "./media/exercises/Pallof_Press_1.jpg"
+  },
+  "pallof_press_band": {
+    "startImage": "./media/exercises/Pallof_Press_With_Rotation_0.jpg",
+    "endImage": "./media/exercises/Pallof_Press_With_Rotation_1.jpg"
+  },
+  "suitcase_carry_db": {
+    "startImage": "./media/exercises/Farmers_Walk_0.jpg",
+    "endImage": "./media/exercises/Farmers_Walk_1.jpg"
+  },
+  "suitcase_carry_barbell": {
+    "startImage": "./media/exercises/Rickshaw_Carry_0.jpg",
+    "endImage": "./media/exercises/Rickshaw_Carry_1.jpg"
+  },
+  "bird_dog_bodyweight": {
+    "startImage": "./media/exercises/Superman_0.jpg",
+    "endImage": "./media/exercises/Superman_1.jpg"
+  },
+  "hollow_body_hold": {
+    "startImage": "./media/exercises/Jackknife_Sit-Up_0.jpg",
+    "endImage": "./media/exercises/Jackknife_Sit-Up_1.jpg"
+  },
+  "hyperextension_back": {
+    "startImage": "./media/exercises/Hyperextensions_Back_Extensions_0.jpg",
+    "endImage": "./media/exercises/Hyperextensions_Back_Extensions_1.jpg"
+  },
+  "weighted_hyperextension": {
+    "startImage": "./media/exercises/Hyperextensions_Back_Extensions_0.jpg",
+    "endImage": "./media/exercises/Hyperextensions_Back_Extensions_1.jpg"
+  },
+  "l_sit_dip_bars": {
+    "startImage": "./media/exercises/Knee_Hip_Raise_On_Parallel_Bars_0.jpg",
+    "endImage": "./media/exercises/Knee_Hip_Raise_On_Parallel_Bars_1.jpg"
+  },
+  "landmine_rotation_bar": {
+    "startImage": "./media/exercises/Landmine_180s_0.jpg",
+    "endImage": "./media/exercises/Landmine_180s_1.jpg"
+  },
+  "cable_anti_rotation_chop": {
+    "startImage": "./media/exercises/Standing_Cable_Lift_0.jpg",
+    "endImage": "./media/exercises/Standing_Cable_Lift_1.jpg"
+  },
+  "superman_hold_bw": {
+    "startImage": "./media/exercises/Superman_0.jpg",
+    "endImage": "./media/exercises/Superman_1.jpg"
+  }
+}

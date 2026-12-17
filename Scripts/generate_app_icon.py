@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates a crisp 1024x1024 minimalist athletic PNG icon using Python stdlib."""
+"""Generates crisp minimalist athletic PNG icons at 1024x1024 and PWA sizes (180, 192, 512) using Python stdlib."""
 import math
 import os
 import struct
@@ -31,56 +31,50 @@ def write_png(path: str, width: int, height: int, pixels: bytearray) -> None:
         f.write(chunk(b"IEND", b""))
 
 
-def generate_icon(out_path: str) -> None:
-    size = 1024
+def render_icon_pixels(size: int) -> bytearray:
     pixels = bytearray(size * size * 4)
-
-    # Precompute vertical gradient background (#121318 -> #1E2029)
-    # and draw a clean geometric barbell / "A" athletic emblem in #FF4F2B & #FFFFFF
-    cx, cy = size / 2.0, size / 2.0
+    cx = size / 2.0
+    cy = size / 2.0
+    scale = size / 1024.0
 
     for y in range(size):
-        t = y / (size - 1)
+        t = y / max(1, size - 1)
         bg_r = int(18 + 10 * t)
         bg_g = int(19 + 11 * t)
         bg_b = int(24 + 14 * t)
         row_offset = y * size * 4
+        sy = y / scale
 
         for x in range(size):
             idx = row_offset + x * 4
+            sx = x / scale
             r, g, b = bg_r, bg_g, bg_b
 
-            # Subtle radial glow behind center emblem
-            dx = x - cx
-            dy = y - cy
+            dx = sx - 512.0
+            dy = sy - 512.0
             dist = math.hypot(dx, dy)
-            if dist < 440:
+            if dist < 440.0:
                 glow = (1.0 - dist / 440.0) ** 2 * 0.22
                 r = min(255, int(r + 255 * glow))
                 g = min(255, int(g + 79 * glow))
                 b = min(255, int(b + 43 * glow))
 
-            # Minimalist rounded ring
-            if 345 <= dist <= 372:
+            if 345.0 <= dist <= 372.0:
                 r, g, b = 45, 48, 58
 
-            # Stylised geometric barbell bar (horizontal)
-            if 484 <= y <= 540 and 230 <= x <= 794:
+            if 484.0 <= sy <= 540.0 and 230.0 <= sx <= 794.0:
                 r, g, b = 245, 246, 250
 
-            # Left & right outer plates (accent red-orange #FF4F2B)
-            if 350 <= y <= 674 and ((258 <= x <= 316) or (708 <= x <= 766)):
+            if 350.0 <= sy <= 674.0 and ((258.0 <= sx <= 316.0) or (708.0 <= sx <= 766.0)):
                 r, g, b = 255, 79, 43
 
-            # Left & right inner plates (white)
-            if 392 <= y <= 632 and ((332 <= x <= 378) or (646 <= x <= 692)):
+            if 392.0 <= sy <= 632.0 and ((332.0 <= sx <= 378.0) or (646.0 <= sx <= 692.0)):
                 r, g, b = 245, 246, 250
 
-            # Center athletic chevron / peak above bar
-            if 285 <= y <= 465:
-                rel_y = (y - 285) / 180.0
+            if 285.0 <= sy <= 465.0:
+                rel_y = (sy - 285.0) / 180.0
                 half_w = rel_y * 125.0
-                adx = abs(x - cx)
+                adx = abs(sx - 512.0)
                 if half_w - 34.0 <= adx <= half_w:
                     r, g, b = 255, 79, 43
 
@@ -89,17 +83,22 @@ def generate_icon(out_path: str) -> None:
             pixels[idx + 2] = b
             pixels[idx + 3] = 255
 
+    return pixels
+
+
+def generate_icon(out_path: str, size: int = 1024) -> None:
+    pixels = render_icon_pixels(size)
     write_png(out_path, size, size, pixels)
 
 
 if __name__ == "__main__":
-    target = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-        "Atlet",
-        "Resources",
-        "Assets.xcassets",
-        "AppIcon.appiconset",
-        "AppIcon-1024.png",
-    )
-    generate_icon(target)
-    print(f"Generated AppIcon at {target}")
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    targets = [
+        (os.path.join(root, "Atlet", "Resources", "Assets.xcassets", "AppIcon.appiconset", "AppIcon-1024.png"), 1024),
+        (os.path.join(root, "docs", "icons", "apple-touch-icon.png"), 180),
+        (os.path.join(root, "docs", "icons", "icon-192.png"), 192),
+        (os.path.join(root, "docs", "icons", "icon-512.png"), 512),
+    ]
+    for path, sz in targets:
+        generate_icon(path, sz)
+        print(f"Generated {sz}x{sz} icon at {path}")

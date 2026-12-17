@@ -126,8 +126,22 @@ enum LocalFitnessAdvisor {
             """
         }
 
-        // 8. Nutrition / post-workout meal
-        if q.contains("обед") || q.contains("после трениров") || q.contains("питан") || q.contains("белок") || q.contains("рецепт") {
+        // 8. Protein & macros / post-workout meal
+        if q.contains("белок") || q.contains("белка") || q.contains("протеин") || q.contains("бжу") || q.contains("кбжу") {
+            if context.allowPersonalDataAnalysis, let prof = context.profile, !prof.isMinor {
+                let minP = Int((prof.weightKg * 1.6).rounded())
+                let maxP = Int((prof.weightKg * 2.2).rounded())
+                return """
+                При силовых тренировках научный ориентир по белку — 1.6–2.2 г на 1 кг массы тела.
+
+                Для вашего текущего веса (\(Int(prof.weightKg.rounded())) кг) это примерно \(minP)–\(maxP) г белка в сутки, распределённых на 3–5 приёмов пищи.
+                """
+            }
+            return "При силовых тренировках оптимальный ориентир по белку — 1.6–2.2 г на 1 кг массы тела в сутки, распределённых на 3–5 сбалансированных приёмов пищи."
+        }
+
+        // 9. Nutrition / post-workout meal
+        if q.contains("обед") || q.contains("после трениров") || q.contains("питан") || q.contains("рецепт") {
             let safeRecipes = context.recipes.filter { rec in
                 let allergies = Set(context.profile?.allergies ?? [])
                 return allergies.isDisjoint(with: Set(rec.allergens)) && rec.categories.contains(.highProtein)

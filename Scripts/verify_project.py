@@ -303,10 +303,98 @@ def verify_project_and_plists():
                 err(f"Workflow missing expected step/token: {token}")
 
 
+def verify_pwa_docs():
+    docs_dir = os.path.join(ROOT, "docs")
+    required_files = [
+        "index.html",
+        "manifest.webmanifest",
+        "sw.js",
+        "css/app.css",
+        "js/constants.js",
+        "js/storage.js",
+        "js/engines.js",
+        "js/charts.js",
+        "js/activeWorkout.js",
+        "js/views.js",
+        "js/app.js",
+    ]
+    for rel in required_files:
+        if not os.path.isfile(os.path.join(docs_dir, rel)):
+            err(f"Missing PWA file: docs/{rel}")
+
+    # Verify manifest JSON
+    manifest_path = os.path.join(docs_dir, "manifest.webmanifest")
+    if os.path.isfile(manifest_path):
+        with open(manifest_path, "r", encoding="utf-8") as f:
+            m = json.load(f)
+        if m.get("display") != "standalone":
+            err("manifest.webmanifest must set display: standalone")
+
+    # Verify PWA icons dimensions
+    for icon_rel, expected_sz in (
+        ("icons/apple-touch-icon.png", 180),
+        ("icons/icon-192.png", 192),
+        ("icons/icon-512.png", 512),
+    ):
+        p = os.path.join(docs_dir, icon_rel)
+        if not os.path.isfile(p):
+            err(f"Missing PWA icon: docs/{icon_rel}")
+        else:
+            with open(p, "rb") as f:
+                head = f.read(24)
+            w, h = struct.unpack("!II", head[16:24])
+            if (w, h) != (expected_sz, expected_sz):
+                err(f"docs/{icon_rel} dimensions {w}x{h}, expected {expected_sz}x{expected_sz}")
+
+    # Verify docs/data/*.json matches Atlet/Resources/SeedData/*.json
+    for fn in ("exercises.json", "programs.json", "foods_ru.json", "recipes.json", "articles.json"):
+        src = os.path.join(SEED_DIR, fn)
+        dst = os.path.join(docs_dir, "data", fn)
+        if not os.path.isfile(dst):
+            err(f"Missing synced PWA seed file: docs/data/{fn}")
+        elif os.path.isfile(src):
+            with open(src, "rb") as f1, open(dst, "rb") as f2:
+                if f1.read() != f2.read():
+                    err(f"docs/data/{fn} is out of sync with Atlet/Resources/SeedData/{fn}")
+
+    # Verify media paths in exercises, programs, and recipes exist and are non-empty under docs/
+    def check_media_ref(dataset_name: str, rel_path: str | None, label: str) -> None:
+        if not rel_path or not isinstance(rel_path, str):
+            err(f"{dataset_name} ({label}) is missing media path")
+            return
+        clean = rel_path[2:] if rel_path.startswith("./") else rel_path.lstrip("/")
+        full_path = os.path.join(docs_dir, clean.replace("/", os.sep))
+        if not os.path.isfile(full_path) or os.path.getsize(full_path) <= 0:
+            err(f"{dataset_name} ({label}) points to missing/empty media file: docs/{clean}")
+
+    ex_path = os.path.join(docs_dir, "data", "exercises.json")
+    if os.path.isfile(ex_path):
+        with open(ex_path, "r", encoding="utf-8") as f:
+            for ex in json.load(f):
+                eid = ex.get("id", "unknown")
+                check_media_ref("exercises.json", ex.get("startImage"), f"{eid}:startImage")
+                check_media_ref("exercises.json", ex.get("endImage"), f"{eid}:endImage")
+
+    prog_path = os.path.join(docs_dir, "data", "programs.json")
+    if os.path.isfile(prog_path):
+        with open(prog_path, "r", encoding="utf-8") as f:
+            for prog in json.load(f):
+                pid = prog.get("id", "unknown")
+                check_media_ref("programs.json", prog.get("coverImage"), f"{pid}:coverImage")
+
+    rec_path = os.path.join(docs_dir, "data", "recipes.json")
+    if os.path.isfile(rec_path):
+        with open(rec_path, "r", encoding="utf-8") as f:
+            for rec in json.load(f):
+                rid = rec.get("id", "unknown")
+                check_media_ref("recipes.json", rec.get("dishImage"), f"{rid}:dishImage")
+
+
 def main() -> int:
     verify_seed_data()
     verify_swift_files()
     verify_project_and_plists()
+    verify_pwa_docs()
 
     for w in warnings:
         print(f"[WARN] {w}")

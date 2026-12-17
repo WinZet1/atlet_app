@@ -1,0 +1,7627 @@
+[
+  {
+    "id": "rec_oatmeal_protein_banana",
+    "name": "Овсянка на молоке с протеином и бананом",
+    "categories": [
+      "breakfast",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 10,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "oats_rolled_dry",
+        "foodName": "Овсяные хлопья (Геркулес, сухие)",
+        "grams": 60.0
+      },
+      {
+        "foodId": "milk_2_5",
+        "foodName": "Молоко 2.5%",
+        "grams": 200.0
+      },
+      {
+        "foodId": "whey_protein",
+        "foodName": "Сывороточный протеин (порошок)",
+        "grams": 25.0
+      },
+      {
+        "foodId": "banana_peeled",
+        "foodName": "Банан (без кожуры)",
+        "grams": 100.0
+      },
+      {
+        "foodId": "walnuts",
+        "foodName": "Грецкий орех",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Залейте овсяные хлопья молоком и варите 5–6 минут на среднем огне.",
+      "Снимите с огня, дайте слегка остыть (1–2 минуты) и тщательно вмешайте протеин.",
+      "Выложите сверху кружочки банана и измельчённый грецкий орех."
+    ],
+    "substitutions": [
+      "Молоко 2.5% можно заменить овсяным напитком без сахара.",
+      "Вместо грецкого ореха подойдёт миндаль."
+    ],
+    "allergens": [
+      "dairy",
+      "gluten",
+      "treeNuts"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein"
+    ],
+    "kcalPerServing": 568.6,
+    "proteinPerServing": 35.3,
+    "fatPerServing": 16.7,
+    "carbsPerServing": 70.7,
+    "fiberPerServing": 8.1,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_oatmeal_berries.jpg"
+  },
+  {
+    "id": "rec_omelet_spinach_cheese",
+    "name": "Омлет с сыром и свежим шпинатом",
+    "categories": [
+      "breakfast",
+      "highProtein",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 10,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 180.0
+      },
+      {
+        "foodId": "milk_2_5",
+        "foodName": "Молоко 2.5%",
+        "grams": 50.0
+      },
+      {
+        "foodId": "spinach_fresh",
+        "foodName": "Шпинат свежий",
+        "grams": 50.0
+      },
+      {
+        "foodId": "cheese_mozzarella_light",
+        "foodName": "Моцарелла лёгкая",
+        "grams": 30.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 5.0
+      }
+    ],
+    "steps": [
+      "Взбейте яйца с молоком и щепоткой соли.",
+      "Слегка припустите шпинат на оливковом масле 1 минуту.",
+      "Влейте яичную смесь, добавьте натёртый сыр и готовьте под крышкой 4–5 минут."
+    ],
+    "substitutions": [
+      "Моцареллу можно заменить лёгким Российским сыром или брынзой."
+    ],
+    "allergens": [
+      "dairy",
+      "eggs"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 434.3,
+    "proteinPerServing": 33.0,
+    "fatPerServing": 31.3,
+    "carbsPerServing": 5.3,
+    "fiberPerServing": 1.1,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_omelet_spinach.jpg"
+  },
+  {
+    "id": "rec_syrniki_oven_tvorog",
+    "name": "Запечённые творожные сырники с ягодами",
+    "categories": [
+      "breakfast",
+      "highProtein",
+      "dessert",
+      "meatless",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 25,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "tvorog_5",
+        "foodName": "Творог 5%",
+        "grams": 360.0
+      },
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 60.0
+      },
+      {
+        "foodId": "oat_flour",
+        "foodName": "Овсяная мука",
+        "grams": 50.0
+      },
+      {
+        "foodId": "blueberries",
+        "foodName": "Черника / Голубика",
+        "grams": 80.0
+      },
+      {
+        "foodId": "honey",
+        "foodName": "Мёд натуральный",
+        "grams": 15.0
+      }
+    ],
+    "steps": [
+      "Смешайте творог, яйцо и овсяную муку до однородной пластичной массы.",
+      "Сформируйте 6–8 сырников и выложите на пергамент.",
+      "Выпекайте при 180°C около 18–20 минут, подавайте с ягодами и мёдом."
+    ],
+    "substitutions": [
+      "Овсяную муку можно заменить манной крупой.",
+      "Голубику замените вишней или малиной."
+    ],
+    "allergens": [
+      "dairy",
+      "eggs",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein"
+    ],
+    "kcalPerServing": 402.8,
+    "proteinPerServing": 38.3,
+    "fatPerServing": 14.3,
+    "carbsPerServing": 30.7,
+    "fiberPerServing": 2.6,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_syrniki_berries.jpg"
+  },
+  {
+    "id": "rec_scrambled_eggs_toast_avocado",
+    "name": "Скрэмбл с цельнозерновым тостом и авокадо",
+    "categories": [
+      "breakfast",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 10,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 120.0
+      },
+      {
+        "foodId": "egg_white",
+        "foodName": "Яичный белок",
+        "grams": 70.0
+      },
+      {
+        "foodId": "whole_grain_bread",
+        "foodName": "Хлеб цельнозерновой",
+        "grams": 80.0
+      },
+      {
+        "foodId": "avocado_fresh",
+        "foodName": "Авокадо (мякоть)",
+        "grams": 60.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 100.0
+      }
+    ],
+    "steps": [
+      "Подсушите тосты на сухой сковороде или в тостере.",
+      "Разомните авокадо вилкой с каплей лимонного сока и нанесите на хлеб.",
+      "Приготовьте мягкий скрэмбл на слабом огне и подавайте с нарезанным помидором."
+    ],
+    "substitutions": [
+      "Вместо авокадо можно использовать 20 г творожного сыра или хумуса."
+    ],
+    "allergens": [
+      "eggs",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 535.6,
+    "proteinPerServing": 33.6,
+    "fatPerServing": 25.7,
+    "carbsPerServing": 40.5,
+    "fiberPerServing": 10.9,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_avocado_egg_toast.jpg"
+  },
+  {
+    "id": "rec_lazy_overnight_oats_yogurt",
+    "name": "Ленивая овсянка с греческим йогуртом и чиа",
+    "categories": [
+      "breakfast",
+      "simple",
+      "mealPrep",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "oats_rolled_dry",
+        "foodName": "Овсяные хлопья (Геркулес, сухие)",
+        "grams": 55.0
+      },
+      {
+        "foodId": "greek_yogurt_2",
+        "foodName": "Греческий йогурт натуральный 2%",
+        "grams": 150.0
+      },
+      {
+        "foodId": "milk_1_5",
+        "foodName": "Молоко 1.5%",
+        "grams": 100.0
+      },
+      {
+        "foodId": "chia_seeds",
+        "foodName": "Семена чиа",
+        "grams": 12.0
+      },
+      {
+        "foodId": "strawberries",
+        "foodName": "Клубника",
+        "grams": 100.0
+      }
+    ],
+    "steps": [
+      "Соедините в банке овсянку, йогурт, молоко и семена чиа.",
+      "Тщательно перемешайте, закройте крышкой и оставьте в холодильнике на ночь.",
+      "Утром добавьте свежую нарезанную клубнику."
+    ],
+    "substitutions": [
+      "Клубнику легко заменить бананом или яблоком с корицей."
+    ],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein"
+    ],
+    "kcalPerServing": 427.9,
+    "proteinPerServing": 25.9,
+    "fatPerServing": 11.8,
+    "carbsPerServing": 50.7,
+    "fiberPerServing": 10.5,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_oatmeal_berries.jpg"
+  },
+  {
+    "id": "rec_buckwheat_milk_egg_breakfast",
+    "name": "Гречка с яйцом пашот и сыром",
+    "categories": [
+      "breakfast",
+      "budget",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 15,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "buckwheat_dry",
+        "foodName": "Гречневая крупа (сухая)",
+        "grams": 70.0
+      },
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 120.0
+      },
+      {
+        "foodId": "cheese_russian",
+        "foodName": "Сыр Российский / Тильзитер",
+        "grams": 25.0
+      },
+      {
+        "foodId": "cucumber_fresh",
+        "foodName": "Огурцы свежие",
+        "grams": 100.0
+      }
+    ],
+    "steps": [
+      "Отварите гречку до готовности (12–15 минут).",
+      "Приготовьте 2 яйца всмятку или пашот.",
+      "Посыпьте тёплую гречку тёртым сыром, выложите яйца и подавайте со свежим огурцом."
+    ],
+    "substitutions": [
+      "Российский сыр замените брынзой или сулугуни."
+    ],
+    "allergens": [
+      "dairy",
+      "eggs"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 512.5,
+    "proteinPerServing": 30.7,
+    "fatPerServing": 23.6,
+    "carbsPerServing": 46.8,
+    "fiberPerServing": 8.9,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
+  },
+  {
+    "id": "rec_tvorog_bowl_banana_peanut",
+    "name": "Творожная тарелка с арахисовой пастой и бананом",
+    "categories": [
+      "breakfast",
+      "highProtein",
+      "simple",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "tvorog_5",
+        "foodName": "Творог 5%",
+        "grams": 200.0
+      },
+      {
+        "foodId": "greek_yogurt_2",
+        "foodName": "Греческий йогурт натуральный 2%",
+        "grams": 60.0
+      },
+      {
+        "foodId": "banana_peeled",
+        "foodName": "Банан (без кожуры)",
+        "grams": 100.0
+      },
+      {
+        "foodId": "peanut_butter",
+        "foodName": "Арахисовая паста без сахара",
+        "grams": 15.0
+      }
+    ],
+    "steps": [
+      "Разомните творог с греческим йогуртом до кремовой текстуры.",
+      "Выложите сверху ломтики банана и полейте арахисовой пастой."
+    ],
+    "substitutions": [
+      "Арахисовую пасту можно заменить 15 г грецких орехов."
+    ],
+    "allergens": [
+      "dairy",
+      "peanuts"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 458.8,
+    "proteinPerServing": 44.6,
+    "fatPerServing": 19.0,
+    "carbsPerServing": 29.3,
+    "fiberPerServing": 3.5,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_tvorog_bowl.jpg"
+  },
+  {
+    "id": "rec_protein_pancakes_oat",
+    "name": "Овсяно-протеиновые панкейки",
+    "categories": [
+      "breakfast",
+      "highProtein",
+      "dessert",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 15,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "oats_rolled_dry",
+        "foodName": "Овсяные хлопья (Геркулес, сухие)",
+        "grams": 50.0
+      },
+      {
+        "foodId": "egg_white",
+        "foodName": "Яичный белок",
+        "grams": 120.0
+      },
+      {
+        "foodId": "milk_1_5",
+        "foodName": "Молоко 1.5%",
+        "grams": 70.0
+      },
+      {
+        "foodId": "whey_protein",
+        "foodName": "Сывороточный протеин (порошок)",
+        "grams": 25.0
+      },
+      {
+        "foodId": "raspberries",
+        "foodName": "Малина",
+        "grams": 80.0
+      }
+    ],
+    "steps": [
+      "Измельчите овсяные хлопья в блендере, добавьте белки, молоко и протеин.",
+      "Выпекайте небольшие панкейки на антипригарной сковороде по 1.5–2 минуты с каждой стороны.",
+      "Подавайте с малиной."
+    ],
+    "substitutions": [
+      "Белки можно заменить 2 цельными яйцами (калорийность увеличится за счёт желтков)."
+    ],
+    "allergens": [
+      "dairy",
+      "eggs",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein"
+    ],
+    "kcalPerServing": 396.2,
+    "proteinPerServing": 41.6,
+    "fatPerServing": 6.0,
+    "carbsPerServing": 43.2,
+    "fiberPerServing": 7.0,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_syrniki_berries.jpg"
+  },
+  {
+    "id": "rec_lavash_roll_turkey_cheese",
+    "name": "Завтрак-ролл в лаваше с индейкой и омлетом",
+    "categories": [
+      "breakfast",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 12,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "lavash_thin",
+        "foodName": "Лаваш тонкий армянский",
+        "grams": 60.0
+      },
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 120.0
+      },
+      {
+        "foodId": "turkey_breast",
+        "foodName": "Филе грудки индейки",
+        "grams": 80.0
+      },
+      {
+        "foodId": "cheese_mozzarella_light",
+        "foodName": "Моцарелла лёгкая",
+        "grams": 25.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 80.0
+      }
+    ],
+    "steps": [
+      "Обжарьте нарезанную индейку на сухой сковороде 3–4 минуты, залейте взбитыми яйцами.",
+      "Выложите омлет с индейкой, томатом и сыром на лист лаваша.",
+      "Сверните ролл и подрумяньте на сковороде-гриль по 1 минуте с каждой стороны."
+    ],
+    "substitutions": [
+      "Индейку можно заменить куриным филе."
+    ],
+    "allergens": [
+      "dairy",
+      "eggs",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "highProtein"
+    ],
+    "kcalPerServing": 486.7,
+    "proteinPerServing": 45.8,
+    "fatPerServing": 18.9,
+    "carbsPerServing": 33.6,
+    "fiberPerServing": 2.4,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_lavash_wrap.jpg"
+  },
+  {
+    "id": "rec_shakshuka_classic",
+    "name": "Шакшука с болгарским перцем и зеленью",
+    "categories": [
+      "breakfast",
+      "simple",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 15,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 180.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 200.0
+      },
+      {
+        "foodId": "bell_pepper",
+        "foodName": "Перец болгарский сладкий",
+        "grams": 100.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 50.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 7.0
+      },
+      {
+        "foodId": "whole_grain_bread",
+        "foodName": "Хлеб цельнозерновой",
+        "grams": 40.0
+      }
+    ],
+    "steps": [
+      "Потушите на оливковом масле лук и сладкий перец 4 минуты.",
+      "Добавьте нарезанные томаты и тушите до густого соуса.",
+      "Сделайте 3 углубления, вбейте яйца и доведите под крышкой до схватывания белка."
+    ],
+    "substitutions": [
+      "Свежие томаты можно дополнить ложкой томатной пасты с водой."
+    ],
+    "allergens": [
+      "eggs",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 530.8,
+    "proteinPerServing": 31.3,
+    "fatPerServing": 29.6,
+    "carbsPerServing": 35.3,
+    "fiberPerServing": 8.7,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_omelet_spinach.jpg"
+  },
+  {
+    "id": "rec_oat_pancake_cheese",
+    "name": "Сырный овсяноблин с овощами",
+    "categories": [
+      "breakfast",
+      "simple",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 10,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "oats_rolled_dry",
+        "foodName": "Овсяные хлопья (Геркулес, сухие)",
+        "grams": 45.0
+      },
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 120.0
+      },
+      {
+        "foodId": "milk_1_5",
+        "foodName": "Молоко 1.5%",
+        "grams": 40.0
+      },
+      {
+        "foodId": "cheese_russian",
+        "foodName": "Сыр Российский / Тильзитер",
+        "grams": 25.0
+      },
+      {
+        "foodId": "cucumber_fresh",
+        "foodName": "Огурцы свежие",
+        "grams": 100.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 100.0
+      }
+    ],
+    "steps": [
+      "Смешайте овсяные хлопья, яйца и молоко, дайте настояться 3 минуты.",
+      "Вылейте на разогретую антипригарную сковороду и поджарьте с обеих сторон.",
+      "На одну половину выложите тёртый сыр, накройте второй и подавайте с овощами."
+    ],
+    "substitutions": [
+      "Для большего белка используйте 1 цельное яйцо и 100 г белков."
+    ],
+    "allergens": [
+      "dairy",
+      "eggs",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein"
+    ],
+    "kcalPerServing": 489.4,
+    "proteinPerServing": 29.7,
+    "fatPerServing": 24.8,
+    "carbsPerServing": 36.8,
+    "fiberPerServing": 6.0,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_syrniki_berries.jpg"
+  },
+  {
+    "id": "rec_semolina_protein_berry",
+    "name": "Лёгкая манно-протеиновая каша с вишней",
+    "categories": [
+      "breakfast",
+      "simple",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 8,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "semolina_dry",
+        "foodName": "Манная крупа (сухая)",
+        "grams": 45.0
+      },
+      {
+        "foodId": "milk_1_5",
+        "foodName": "Молоко 1.5%",
+        "grams": 250.0
+      },
+      {
+        "foodId": "whey_protein",
+        "foodName": "Сывороточный протеин (порошок)",
+        "grams": 20.0
+      },
+      {
+        "foodId": "sour_cherry_frozen",
+        "foodName": "Вишня замороженная",
+        "grams": 80.0
+      }
+    ],
+    "steps": [
+      "Вскипятите молоко, тонкой струйкой всыпьте манку при постоянном помешивании и варите 3 минуты.",
+      "Слегка остудите кашу и вмешайте протеин.",
+      "Украсьте размороженной вишней."
+    ],
+    "substitutions": [
+      "Вишню можно заменить смородиной или малиной."
+    ],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein"
+    ],
+    "kcalPerServing": 373.6,
+    "proteinPerServing": 28.4,
+    "fatPerServing": 5.4,
+    "carbsPerServing": 52.1,
+    "fiberPerServing": 2.9,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_oatmeal_berries.jpg"
+  },
+  {
+    "id": "rec_corn_porridge_feta",
+    "name": "Кукурузная каша с брынзой и зеленью",
+    "categories": [
+      "breakfast",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 18,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "corn_grits_dry",
+        "foodName": "Кукурузная крупа (сухая)",
+        "grams": 60.0
+      },
+      {
+        "foodId": "milk_1_5",
+        "foodName": "Молоко 1.5%",
+        "grams": 120.0
+      },
+      {
+        "foodId": "water_drinking",
+        "foodName": "Вода питьевая",
+        "grams": 150.0
+      },
+      {
+        "foodId": "cheese_feta",
+        "foodName": "Сыр Фета / Брынза",
+        "grams": 40.0
+      },
+      {
+        "foodId": "green_onion",
+        "foodName": "Лук зелёный и зелень",
+        "grams": 20.0
+      }
+    ],
+    "steps": [
+      "Смешайте молоко с водой, доведите до кипения и всыпьте кукурузную крупу.",
+      "Варите на слабом огне 12–15 минут, периодически помешивая.",
+      "Подавайте с раскрошенной брынзой и свежим зелёным луком."
+    ],
+    "substitutions": [
+      "Брынзу можно заменить творогом или адыгейским сыром."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 364.6,
+    "proteinPerServing": 14.5,
+    "fatPerServing": 11.1,
+    "carbsPerServing": 50.9,
+    "fiberPerServing": 3.2,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_oatmeal_berries.jpg"
+  },
+  {
+    "id": "rec_tofu_scramble_peppers",
+    "name": "Скрэмбл из тофу с перцем и куркумой",
+    "categories": [
+      "breakfast",
+      "meatless",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 12,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "tofu_firm",
+        "foodName": "Тофу твёрдый",
+        "grams": 180.0
+      },
+      {
+        "foodId": "bell_pepper",
+        "foodName": "Перец болгарский сладкий",
+        "grams": 100.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 100.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 7.0
+      },
+      {
+        "foodId": "whole_grain_bread",
+        "foodName": "Хлеб цельнозерновой",
+        "grams": 40.0
+      }
+    ],
+    "steps": [
+      "Разомните тофу вилкой на крупные кусочки.",
+      "Обжарьте нарезанный перец на оливковом масле 3 минуты, добавьте тофу, томаты и специи.",
+      "Прогрейте 4–5 минут и подавайте с цельнозерновым хлебом."
+    ],
+    "substitutions": [
+      "По желанию добавьте горсть шпината в конце приготовления."
+    ],
+    "allergens": [
+      "gluten",
+      "soy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 423.7,
+    "proteinPerServing": 29.6,
+    "fatPerServing": 20.3,
+    "carbsPerServing": 30.2,
+    "fiberPerServing": 8.0,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_omelet_spinach.jpg"
+  },
+  {
+    "id": "rec_chicken_buckwheat_broccoli",
+    "name": "Куриное филе с гречкой и брокколи",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "budget",
+      "mealPrep",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 25,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chicken_breast_raw",
+        "foodName": "Куриная грудка (филе без кожи)",
+        "grams": 180.0
+      },
+      {
+        "foodId": "buckwheat_dry",
+        "foodName": "Гречневая крупа (сухая)",
+        "grams": 75.0
+      },
+      {
+        "foodId": "broccoli_fresh",
+        "foodName": "Брокколи",
+        "grams": 150.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 7.0
+      },
+      {
+        "foodId": "spices_mix",
+        "foodName": "Смесь специй и соли (универсальная)",
+        "grams": 3.0
+      }
+    ],
+    "steps": [
+      "Отварите гречку (15 минут). Брокколи приготовьте на пару или в кипящей воде 4 минуты.",
+      "Нарежьте куриную грудку кубиками и обжарьте на сковороде с маслом и специями до готовности.",
+      "Соберите порцию в тарелке или контейнере для обеда."
+    ],
+    "substitutions": [
+      "Куриную грудку можно заменить филе индейки или треской."
+    ],
+    "allergens": [],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 551.0,
+    "proteinPerServing": 56.1,
+    "fatPerServing": 13.5,
+    "carbsPerServing": 57.2,
+    "fiberPerServing": 12.4,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
+  },
+  {
+    "id": "rec_turkey_rice_vegetables",
+    "name": "Индейка тушёная с рисом басмати и овощами",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 30,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "turkey_breast",
+        "foodName": "Филе грудки индейки",
+        "grams": 340.0
+      },
+      {
+        "foodId": "rice_basmati_dry",
+        "foodName": "Рис Басмати (сухой)",
+        "grams": 140.0
+      },
+      {
+        "foodId": "bell_pepper",
+        "foodName": "Перец болгарский сладкий",
+        "grams": 160.0
+      },
+      {
+        "foodId": "carrot_fresh",
+        "foodName": "Морковь свежая",
+        "grams": 100.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 10.0
+      },
+      {
+        "foodId": "soy_sauce",
+        "foodName": "Соевый соус классический",
+        "grams": 15.0
+      }
+    ],
+    "steps": [
+      "Промойте и отварите рис басмати.",
+      "Нарежьте индейку полосками, обжарьте на масле с морковью и перцем, влейте соевый соус и тушите 10 минут.",
+      "Подавайте индейку поверх тёплого риса."
+    ],
+    "substitutions": [
+      "Басмати можно заменить бурым рисом или булгуром."
+    ],
+    "allergens": [
+      "gluten",
+      "soy"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 507.7,
+    "proteinPerServing": 47.8,
+    "fatPerServing": 7.2,
+    "carbsPerServing": 62.7,
+    "fiberPerServing": 3.7,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_turkey_rice_veg.jpg"
+  },
+  {
+    "id": "rec_beef_pasta_bolognese_light",
+    "name": "Паста из твёрдых сортов с постным говяжьим соусом",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 25,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "pasta_durum_dry",
+        "foodName": "Макароны из твёрдых сортов (сухие)",
+        "grams": 150.0
+      },
+      {
+        "foodId": "beef_mince_lean",
+        "foodName": "Говяжий фарш (постный 10%)",
+        "grams": 300.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 250.0
+      },
+      {
+        "foodId": "tomato_paste",
+        "foodName": "Томатная паста",
+        "grams": 30.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 80.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 8.0
+      }
+    ],
+    "steps": [
+      "Отварите макароны до состояния аль денте.",
+      "Обжарьте лук и постный говяжий фарш, добавьте нарезанные томаты и томатную пасту, тушите 12 минут.",
+      "Соедините соус с пастой и прогрейте 1 минуту."
+    ],
+    "substitutions": [
+      "Говяжий фарш можно заменить фаршем из индейки."
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 611.1,
+    "proteinPerServing": 42.0,
+    "fatPerServing": 20.4,
+    "carbsPerServing": 63.0,
+    "fiberPerServing": 6.0,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_beef_pasta.jpg"
+  },
+  {
+    "id": "rec_lentil_soup_chicken",
+    "name": "Густой суп из красной чечевицы с курицей",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "budget",
+      "mealPrep"
+    ],
+    "servings": 3,
+    "prepTimeMinutes": 35,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "lentils_red_dry",
+        "foodName": "Чечевица красная (сухая)",
+        "grams": 180.0
+      },
+      {
+        "foodId": "chicken_breast_raw",
+        "foodName": "Куриная грудка (филе без кожи)",
+        "grams": 300.0
+      },
+      {
+        "foodId": "carrot_fresh",
+        "foodName": "Морковь свежая",
+        "grams": 120.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 100.0
+      },
+      {
+        "foodId": "potato_raw",
+        "foodName": "Картофель свежий",
+        "grams": 200.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Отварите куриную грудку в 1.5 л воды и разберите на волокна.",
+      "Добавьте в бульон промытую чечевицу и нарезанный картофель.",
+      "Спассеруйте лук с морковью, добавьте в суп и варите ещё 15 минут до мягкости чечевицы."
+    ],
+    "substitutions": [
+      "Для вегетарианского варианта исключите курицу и добавьте ложку оливкового масла."
+    ],
+    "allergens": [],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 409.9,
+    "proteinPerServing": 40.3,
+    "fatPerServing": 6.5,
+    "carbsPerServing": 46.8,
+    "fiberPerServing": 9.8,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_lentil_soup.jpg"
+  },
+  {
+    "id": "rec_tuna_quinoa_bowl",
+    "name": "Боул с тунцом, киноа и свежими овощами",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 18,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "tuna_canned_water",
+        "foodName": "Тунец консервированный в собственном соку",
+        "grams": 130.0
+      },
+      {
+        "foodId": "quinoa_dry",
+        "foodName": "Киноа (сухая)",
+        "grams": 60.0
+      },
+      {
+        "foodId": "cucumber_fresh",
+        "foodName": "Огурцы свежие",
+        "grams": 100.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 100.0
+      },
+      {
+        "foodId": "corn_canned",
+        "foodName": "Кукуруза консервированная",
+        "grams": 60.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 8.0
+      }
+    ],
+    "steps": [
+      "Отварите киноа (15 минут) и слегка остудите.",
+      "Выложите в глубокую тарелку киноа, тунец, нарезанные овощи и кукурузу.",
+      "Заправьте оливковым маслом и лимонным соком."
+    ],
+    "substitutions": [
+      "Киноа можно заменить бурым рисом или булгуром."
+    ],
+    "allergens": [
+      "fish"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 501.9,
+    "proteinPerServing": 40.3,
+    "fatPerServing": 13.6,
+    "carbsPerServing": 54.6,
+    "fiberPerServing": 7.8,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_tuna_quinoa_bowl.jpg"
+  },
+  {
+    "id": "rec_chicken_thigh_bulgur_salad",
+    "name": "Запечённое куриное бедро с булгуром и овощами",
+    "categories": [
+      "lunch",
+      "budget",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 35,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chicken_thigh_skinless",
+        "foodName": "Бедро куриное без кожи",
+        "grams": 300.0
+      },
+      {
+        "foodId": "bulgur_dry",
+        "foodName": "Булгур (сухой)",
+        "grams": 140.0
+      },
+      {
+        "foodId": "zucchini_fresh",
+        "foodName": "Кабачки",
+        "grams": 200.0
+      },
+      {
+        "foodId": "bell_pepper",
+        "foodName": "Перец болгарский сладкий",
+        "grams": 140.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Замаринуйте куриные бёдра в специях и запеките при 190°C с кабачком и перцем 25–30 минут.",
+      "Параллельно отварите булгур в пропорции 1:2.",
+      "Разложите по двум порциям."
+    ],
+    "substitutions": [
+      "Булгур можно заменить перловкой или гречкой."
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 572.5,
+    "proteinPerServing": 39.7,
+    "fatPerServing": 20.1,
+    "carbsPerServing": 61.4,
+    "fiberPerServing": 10.9,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
+  },
+  {
+    "id": "rec_salmon_potato_green_beans",
+    "name": "Запечённая горбуша с картофелем и стручковой фасолью",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 35,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "pink_salmon",
+        "foodName": "Горбуша",
+        "grams": 320.0
+      },
+      {
+        "foodId": "potato_raw",
+        "foodName": "Картофель свежий",
+        "grams": 360.0
+      },
+      {
+        "foodId": "green_beans_frozen",
+        "foodName": "Стручковая фасоль",
+        "grams": 220.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 10.0
+      },
+      {
+        "foodId": "lemon_juice",
+        "foodName": "Лимонный сок",
+        "grams": 15.0
+      }
+    ],
+    "steps": [
+      "Нарежьте картофель дольками и запекайте 15 минут при 200°C.",
+      "Добавьте на противень филе горбуши с лимонным соком и стручковую фасоль.",
+      "Запекайте ещё 15–18 минут до готовности рыбы."
+    ],
+    "substitutions": [
+      "Горбушу можно заменить хеком, минтаем или треской."
+    ],
+    "allergens": [
+      "fish"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 442.6,
+    "proteinPerServing": 38.4,
+    "fatPerServing": 16.3,
+    "carbsPerServing": 35.1,
+    "fiberPerServing": 5.5,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_salmon_potato.jpg"
+  },
+  {
+    "id": "rec_chickpea_curry_rice",
+    "name": "Карри с нутом и томатами на кокосовом молоке",
+    "categories": [
+      "lunch",
+      "meatless",
+      "budget",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 25,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chickpeas_cooked",
+        "foodName": "Нут отварной",
+        "grams": 260.0
+      },
+      {
+        "foodId": "white_rice_dry",
+        "foodName": "Рис белый (сухой)",
+        "grams": 130.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 200.0
+      },
+      {
+        "foodId": "coconut_milk_canned",
+        "foodName": "Кокосовое молоко (кулинарное)",
+        "grams": 120.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 80.0
+      },
+      {
+        "foodId": "garlic_fresh",
+        "foodName": "Чеснок",
+        "grams": 5.0
+      }
+    ],
+    "steps": [
+      "Отварите рис. Обжарьте лук и чеснок с карри-специями.",
+      "Добавьте томаты, нут и кокосовое молоко, тушите 10–12 минут.",
+      "Подавайте горячее карри с рисом."
+    ],
+    "substitutions": [
+      "Нут можно заменить красной или белой фасолью."
+    ],
+    "allergens": [],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 587.9,
+    "proteinPerServing": 18.9,
+    "fatPerServing": 15.5,
+    "carbsPerServing": 96.1,
+    "fiberPerServing": 13.4,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chickpea_curry.jpg"
+  },
+  {
+    "id": "rec_turkey_meatballs_mashed_potato",
+    "name": "Тефтели из индейки с картофельным пюре",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 35,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "turkey_mince_lean",
+        "foodName": "Фарш из индейки нежирный",
+        "grams": 320.0
+      },
+      {
+        "foodId": "potato_raw",
+        "foodName": "Картофель свежий",
+        "grams": 400.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 70.0
+      },
+      {
+        "foodId": "milk_1_5",
+        "foodName": "Молоко 1.5%",
+        "grams": 80.0
+      },
+      {
+        "foodId": "tomato_paste",
+        "foodName": "Томатная паста",
+        "grams": 30.0
+      }
+    ],
+    "steps": [
+      "Смешайте фарш индейки с мелко натёртым луком, сформируйте тефтели и потушите в разведённой томатной пасте 20 минут.",
+      "Отварите картофель и разомните в пюре с тёплым молоком.",
+      "Подавайте со свежей зеленью."
+    ],
+    "substitutions": [
+      "Пюре можно заменить отварной гречкой."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 422.3,
+    "proteinPerServing": 39.9,
+    "fatPerServing": 11.1,
+    "carbsPerServing": 39.6,
+    "fiberPerServing": 4.5,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_meatballs_mash.jpg"
+  },
+  {
+    "id": "rec_soba_noodles_chicken_veg",
+    "name": "Гречневая лапша соба с курицей и овощами",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 20,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "buckwheat_noodles",
+        "foodName": "Лапша гречневая (соба, сухая)",
+        "grams": 140.0
+      },
+      {
+        "foodId": "chicken_breast_raw",
+        "foodName": "Куриная грудка (филе без кожи)",
+        "grams": 300.0
+      },
+      {
+        "foodId": "bell_pepper",
+        "foodName": "Перец болгарский сладкий",
+        "grams": 140.0
+      },
+      {
+        "foodId": "carrot_fresh",
+        "foodName": "Морковь свежая",
+        "grams": 100.0
+      },
+      {
+        "foodId": "soy_sauce",
+        "foodName": "Соевый соус классический",
+        "grams": 25.0
+      },
+      {
+        "foodId": "sesame_seeds",
+        "foodName": "Кунжут",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Отварите лапшу соба 5–6 минут, промойте тёплой водой.",
+      "Быстро обжарьте тонко нарезанную курицу и овощи на сильном огне 7 минут.",
+      "Добавьте лапшу, соевый соус, прогрейте 2 минуты и посыпьте кунжутом."
+    ],
+    "substitutions": [
+      "Курицу можно заменить тофу или креветками."
+    ],
+    "allergens": [
+      "gluten",
+      "sesame",
+      "soy"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 476.0,
+    "proteinPerServing": 48.7,
+    "fatPerServing": 6.0,
+    "carbsPerServing": 56.6,
+    "fiberPerServing": 5.4,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_soba_noodles.jpg"
+  },
+  {
+    "id": "rec_pork_tenderloin_pearl_barley",
+    "name": "Постная свиная вырезка с перловкой и шампиньонами",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "budget",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 40,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "pork_tenderloin",
+        "foodName": "Свиная вырезка нежирная",
+        "grams": 300.0
+      },
+      {
+        "foodId": "pearl_barley_dry",
+        "foodName": "Перловая крупа (сухая)",
+        "grams": 140.0
+      },
+      {
+        "foodId": "champignons",
+        "foodName": "Шампиньоны свежие",
+        "grams": 200.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 80.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Отварите предварительно замоченную перловую крупу до мягкости.",
+      "Обжарьте ломтики свиной вырезки с луком и шампиньонами 12–15 минут.",
+      "Соедините с перловкой и тушите под крышкой ещё 3 минуты."
+    ],
+    "substitutions": [
+      "Свиную вырезку легко заменить говядиной или куриным бедром."
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 526.1,
+    "proteinPerServing": 42.9,
+    "fatPerServing": 16.3,
+    "carbsPerServing": 50.2,
+    "fiberPerServing": 7.7,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
+  },
+  {
+    "id": "rec_beans_tofu_chili_vegan",
+    "name": "Пряное рагу с фасолью, тофу и кукурузой",
+    "categories": [
+      "lunch",
+      "meatless",
+      "highProtein",
+      "budget",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 25,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "red_beans_cooked",
+        "foodName": "Фасоль красная отварная / консерв.",
+        "grams": 250.0
+      },
+      {
+        "foodId": "tofu_firm",
+        "foodName": "Тофу твёрдый",
+        "grams": 200.0
+      },
+      {
+        "foodId": "corn_canned",
+        "foodName": "Кукуруза консервированная",
+        "grams": 120.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 200.0
+      },
+      {
+        "foodId": "tomato_paste",
+        "foodName": "Томатная паста",
+        "grams": 30.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 8.0
+      }
+    ],
+    "steps": [
+      "Нарежьте тофу кубиками и подрумяньте на масле 5 минут.",
+      "Добавьте фасоль, кукурузу, нарезанные томаты и томатную пасту.",
+      "Тушите под крышкой 12 минут до насыщенного соуса."
+    ],
+    "substitutions": [
+      "При желании подавайте с рисом или цельнозерновым хлебом."
+    ],
+    "allergens": [
+      "soy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 398.0,
+    "proteinPerServing": 27.0,
+    "fatPerServing": 12.0,
+    "carbsPerServing": 46.5,
+    "fiberPerServing": 12.4,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_tofu_stirfry.jpg"
+  },
+  {
+    "id": "rec_chicken_liver_buckwheat",
+    "name": "Куриная печень с луком, морковью и гречкой",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "budget",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 25,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chicken_liver",
+        "foodName": "Печень куриная",
+        "grams": 320.0
+      },
+      {
+        "foodId": "buckwheat_dry",
+        "foodName": "Гречневая крупа (сухая)",
+        "grams": 140.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 100.0
+      },
+      {
+        "foodId": "carrot_fresh",
+        "foodName": "Морковь свежая",
+        "grams": 100.0
+      },
+      {
+        "foodId": "smetana_15",
+        "foodName": "Сметана 15%",
+        "grams": 40.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 8.0
+      }
+    ],
+    "steps": [
+      "Отварите гречку. Обжарьте лук и морковь на масле.",
+      "Добавьте очищенную куриную печень, обжаривайте 6 минут, затем добавьте сметану и тушите 5 минут.",
+      "Подавайте печень с гречкой."
+    ],
+    "substitutions": [
+      "Сметану можно заменить греческим йогуртом."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 544.1,
+    "proteinPerServing": 43.3,
+    "fatPerServing": 18.9,
+    "carbsPerServing": 52.9,
+    "fiberPerServing": 10.6,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_meatballs_mash.jpg"
+  },
+  {
+    "id": "rec_couscous_chicken_feta",
+    "name": "Кускус с куриным филе, черри и брынзой",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 15,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "couscous_dry",
+        "foodName": "Кускус (сухой)",
+        "grams": 65.0
+      },
+      {
+        "foodId": "chicken_breast_raw",
+        "foodName": "Куриная грудка (филе без кожи)",
+        "grams": 160.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 120.0
+      },
+      {
+        "foodId": "cucumber_fresh",
+        "foodName": "Огурцы свежие",
+        "grams": 100.0
+      },
+      {
+        "foodId": "cheese_feta",
+        "foodName": "Сыр Фета / Брынза",
+        "grams": 35.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 7.0
+      }
+    ],
+    "steps": [
+      "Залейте кускус кипятком 1:1.5 и накройте крышкой на 5 минут.",
+      "Обжарьте нарезанную куриную грудку до румяной корочки.",
+      "Соедините кускус, курицу, овощи, раскрошенную фету и оливковое масло."
+    ],
+    "substitutions": [
+      "Кускус можно заменить булгуром."
+    ],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "highProtein"
+    ],
+    "kcalPerServing": 617.5,
+    "proteinPerServing": 53.2,
+    "fatPerServing": 18.2,
+    "carbsPerServing": 59.3,
+    "fiberPerServing": 5.9,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
+  },
+  {
+    "id": "rec_cod_oven_broccoli_sweet_potato",
+    "name": "Запечённая треска с бататом и брокколи",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "simple",
+      "mealPrep"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 25,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "cod_fillet",
+        "foodName": "Треска (филе)",
+        "grams": 200.0
+      },
+      {
+        "foodId": "sweet_potato_raw",
+        "foodName": "Батат (сладкий картофель)",
+        "grams": 180.0
+      },
+      {
+        "foodId": "broccoli_fresh",
+        "foodName": "Брокколи",
+        "grams": 150.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 8.0
+      },
+      {
+        "foodId": "lemon_juice",
+        "foodName": "Лимонный сок",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Нарежьте батат кубиками и запекайте 15 минут при 190°C.",
+      "Выложите филе трески и соцветия брокколи, сбрызните маслом и лимонным соком.",
+      "Запекайте ещё 12 минут до готовности рыбы."
+    ],
+    "substitutions": [
+      "Треску можно заменить минтаем или хеком, а батат — обычным картофелем."
+    ],
+    "allergens": [
+      "fish"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 434.7,
+    "proteinPerServing": 42.5,
+    "fatPerServing": 10.2,
+    "carbsPerServing": 46.4,
+    "fiberPerServing": 9.3,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_white_fish_broccoli.jpg"
+  },
+  {
+    "id": "rec_salmon_salad_avocado",
+    "name": "Тёплый салат с лососем, авокадо и шпинатом",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 15,
+    "budgetTier": "premium",
+    "ingredients": [
+      {
+        "foodId": "salmon_atlantic",
+        "foodName": "Лосось / Сёмга",
+        "grams": 150.0
+      },
+      {
+        "foodId": "spinach_fresh",
+        "foodName": "Шпинат свежий",
+        "grams": 60.0
+      },
+      {
+        "foodId": "avocado_fresh",
+        "foodName": "Авокадо (мякоть)",
+        "grams": 70.0
+      },
+      {
+        "foodId": "cucumber_fresh",
+        "foodName": "Огурцы свежие",
+        "grams": 120.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 120.0
+      },
+      {
+        "foodId": "lemon_juice",
+        "foodName": "Лимонный сок",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Приготовьте стейк лосося на гриле или пергаменте в духовке (10–12 минут).",
+      "Смешайте шпинат, огурцы, томаты и дольки авокадо.",
+      "Выложите тёплый лосось и сбрызните лимонным соком."
+    ],
+    "substitutions": [
+      "Лосось можно заменить форелью или горбушей."
+    ],
+    "allergens": [
+      "fish"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 480.8,
+    "proteinPerServing": 36.1,
+    "fatPerServing": 31.0,
+    "carbsPerServing": 10.2,
+    "fiberPerServing": 8.9,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_salmon_potato.jpg"
+  },
+  {
+    "id": "rec_pollock_cauliflower_steamed",
+    "name": "Минтай в сливочно-горчичном соусе с цветной капустой",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "budget",
+      "simple"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 25,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "pollock_fillet",
+        "foodName": "Минтай (филе)",
+        "grams": 360.0
+      },
+      {
+        "foodId": "cauliflower",
+        "foodName": "Цветная капуста",
+        "grams": 350.0
+      },
+      {
+        "foodId": "greek_yogurt_2",
+        "foodName": "Греческий йогурт натуральный 2%",
+        "grams": 120.0
+      },
+      {
+        "foodId": "mustard_russian",
+        "foodName": "Горчица столовая",
+        "grams": 15.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 8.0
+      }
+    ],
+    "steps": [
+      "Отварите или приготовьте на пару соцветия цветной капусты (7 минут).",
+      "Выложите филе минтая в форму, смажьте смесью йогурта и горчицы.",
+      "Запекайте 18 минут при 180°C и подавайте с цветной капустой."
+    ],
+    "substitutions": [
+      "Минтай можно заменить треской или тилапией."
+    ],
+    "allergens": [
+      "dairy",
+      "fish"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 260.5,
+    "proteinPerServing": 37.8,
+    "fatPerServing": 7.8,
+    "carbsPerServing": 12.4,
+    "fiberPerServing": 3.7,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_white_fish_broccoli.jpg"
+  },
+  {
+    "id": "rec_chicken_salad_greek_yogurt",
+    "name": "Белковый салат с курицей, яйцом и греческим йогуртом",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "simple",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 15,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chicken_breast_raw",
+        "foodName": "Куриная грудка (филе без кожи)",
+        "grams": 160.0
+      },
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 60.0
+      },
+      {
+        "foodId": "iceberg_lettuce",
+        "foodName": "Салат Айсберг / Листовой салат",
+        "grams": 120.0
+      },
+      {
+        "foodId": "cucumber_fresh",
+        "foodName": "Огурцы свежие",
+        "grams": 120.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 120.0
+      },
+      {
+        "foodId": "greek_yogurt_2",
+        "foodName": "Греческий йогурт натуральный 2%",
+        "grams": 60.0
+      }
+    ],
+    "steps": [
+      "Отварите или обжарьте без масла куриное филе, отварите яйцо вкрутую.",
+      "Нарежьте салат, огурец, помидоры, курицу и яйцо.",
+      "Заправьте греческим йогуртом с горчицей или специями."
+    ],
+    "substitutions": [
+      "Курицу можно заменить консервированным тунцом в собственном соку."
+    ],
+    "allergens": [
+      "dairy",
+      "eggs"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 372.2,
+    "proteinPerServing": 54.1,
+    "fatPerServing": 11.6,
+    "carbsPerServing": 13.0,
+    "fiberPerServing": 4.3,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_tvorog_bowl.jpg"
+  },
+  {
+    "id": "rec_squid_garlic_rice_salad",
+    "name": "Кальмары на сковороде со стручковой фасолью и чесноком",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "simple",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 12,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "squid_fillet",
+        "foodName": "Кальмар (филе)",
+        "grams": 200.0
+      },
+      {
+        "foodId": "green_beans_frozen",
+        "foodName": "Стручковая фасоль",
+        "grams": 200.0
+      },
+      {
+        "foodId": "garlic_fresh",
+        "foodName": "Чеснок",
+        "grams": 5.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 8.0
+      },
+      {
+        "foodId": "soy_sauce",
+        "foodName": "Соевый соус классический",
+        "grams": 15.0
+      }
+    ],
+    "steps": [
+      "Очистите и нарежьте кальмара кольцами.",
+      "Прогрейте стручковую фасоль на сковороде с маслом 5 минут.",
+      "Добавьте кальмара, чеснок и соевый соус, готовьте ровно 2–3 минуты на сильном огне."
+    ],
+    "substitutions": [
+      "Кальмара можно заменить креветками."
+    ],
+    "allergens": [
+      "gluten",
+      "shellfish",
+      "soy"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 344.1,
+    "proteinPerServing": 41.1,
+    "fatPerServing": 12.8,
+    "carbsPerServing": 15.2,
+    "fiberPerServing": 5.6,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_seafood_plate.jpg"
+  },
+  {
+    "id": "rec_stuffed_zucchini_turkey",
+    "name": "Запечённые лодочки из кабачков с индейкой",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 35,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "zucchini_fresh",
+        "foodName": "Кабачки",
+        "grams": 450.0
+      },
+      {
+        "foodId": "turkey_mince_lean",
+        "foodName": "Фарш из индейки нежирный",
+        "grams": 300.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 150.0
+      },
+      {
+        "foodId": "cheese_mozzarella_light",
+        "foodName": "Моцарелла лёгкая",
+        "grams": 50.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 70.0
+      }
+    ],
+    "steps": [
+      "Разрежьте кабачки вдоль и выберите ложкой часть мякоти.",
+      "Смешайте фарш индейки с луком, мякотью кабачка и томатами, наполните лодочки.",
+      "Запекайте 25 минут при 185°C, за 5 минут до конца посыпьте сыром."
+    ],
+    "substitutions": [
+      "Вместо кабачков подойдут половинки болгарского перца."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 350.9,
+    "proteinPerServing": 40.2,
+    "fatPerServing": 13.4,
+    "carbsPerServing": 16.5,
+    "fiberPerServing": 4.3,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_turkey_rice_veg.jpg"
+  },
+  {
+    "id": "rec_beef_stroganoff_light_mushroom",
+    "name": "Лёгкий бефстроганов из говядины с шампиньонами",
+    "categories": [
+      "dinner",
+      "highProtein"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 30,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "beef_lean_sirloin",
+        "foodName": "Говядина постная (вырезка)",
+        "grams": 320.0
+      },
+      {
+        "foodId": "champignons",
+        "foodName": "Шампиньоны свежие",
+        "grams": 220.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 80.0
+      },
+      {
+        "foodId": "smetana_15",
+        "foodName": "Сметана 15%",
+        "grams": 60.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 8.0
+      },
+      {
+        "foodId": "buckwheat_cooked",
+        "foodName": "Гречка отварная",
+        "grams": 300.0
+      }
+    ],
+    "steps": [
+      "Нарежьте говядину тонкими брусочками и быстро обжарьте 4 минуты.",
+      "Добавьте шампиньоны и лук, обжарьте ещё 5 минут.",
+      "Вмешайте сметану с 50 мл воды и протушите под крышкой 10 минут. Подавайте с гречкой."
+    ],
+    "substitutions": [
+      "Говядину можно заменить филе индейки для ускорения готовки."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 547.9,
+    "proteinPerServing": 47.9,
+    "fatPerServing": 22.7,
+    "carbsPerServing": 36.4,
+    "fiberPerServing": 7.9,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_meatballs_mash.jpg"
+  },
+  {
+    "id": "rec_mackerel_oven_cabbage",
+    "name": "Скумбрия в духовке с тушёной капустой",
+    "categories": [
+      "dinner",
+      "budget",
+      "highProtein"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 35,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "mackerel_raw",
+        "foodName": "Скумбрия атлантическая",
+        "grams": 300.0
+      },
+      {
+        "foodId": "white_cabbage",
+        "foodName": "Капуста белокочанная",
+        "grams": 400.0
+      },
+      {
+        "foodId": "carrot_fresh",
+        "foodName": "Морковь свежая",
+        "grams": 100.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 80.0
+      },
+      {
+        "foodId": "tomato_paste",
+        "foodName": "Томатная паста",
+        "grams": 30.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 8.0
+      }
+    ],
+    "steps": [
+      "Запеките филе скумбрии с лимоном и специями 20 минут при 190°C.",
+      "Параллельно потушите нашинкованную капусту с морковью, луком и томатной пастой 20 минут.",
+      "Подавайте вместе."
+    ],
+    "substitutions": [
+      "Вместо скумбрии используйте горбушу или сельдь для запекания."
+    ],
+    "allergens": [
+      "fish"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 422.1,
+    "proteinPerServing": 32.5,
+    "fatPerServing": 24.2,
+    "carbsPerServing": 18.4,
+    "fiberPerServing": 7.0,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_salmon_potato.jpg"
+  },
+  {
+    "id": "rec_shrimp_avocado_mango_salad",
+    "name": "Салат с креветками, авокадо и рукколой/листовым салатом",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 10,
+    "budgetTier": "premium",
+    "ingredients": [
+      {
+        "foodId": "shrimp_boiled",
+        "foodName": "Креветки отварные очищенные",
+        "grams": 160.0
+      },
+      {
+        "foodId": "avocado_fresh",
+        "foodName": "Авокадо (мякоть)",
+        "grams": 70.0
+      },
+      {
+        "foodId": "iceberg_lettuce",
+        "foodName": "Салат Айсберг / Листовой салат",
+        "grams": 100.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 120.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 7.0
+      },
+      {
+        "foodId": "lemon_juice",
+        "foodName": "Лимонный сок",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Очищенные креветки прогрейте на сковороде с чесноком 2 минуты.",
+      "Соедините листья салата, томаты, авокадо и креветки.",
+      "Заправьте оливковым маслом и лимонным соком."
+    ],
+    "substitutions": [
+      "Креветки можно заменить кальмарами или слабосолёной рыбой."
+    ],
+    "allergens": [
+      "shellfish"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 366.1,
+    "proteinPerServing": 36.5,
+    "fatPerServing": 19.9,
+    "carbsPerServing": 8.0,
+    "fiberPerServing": 7.6,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_seafood_plate.jpg"
+  },
+  {
+    "id": "rec_tofu_broccoli_stir_fry",
+    "name": "Стир-фрай с тофу, брокколи и кешью",
+    "categories": [
+      "dinner",
+      "meatless",
+      "highProtein"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 20,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "tofu_firm",
+        "foodName": "Тофу твёрдый",
+        "grams": 300.0
+      },
+      {
+        "foodId": "broccoli_fresh",
+        "foodName": "Брокколи",
+        "grams": 250.0
+      },
+      {
+        "foodId": "bell_pepper",
+        "foodName": "Перец болгарский сладкий",
+        "grams": 140.0
+      },
+      {
+        "foodId": "cashew_nuts",
+        "foodName": "Кешью",
+        "grams": 30.0
+      },
+      {
+        "foodId": "soy_sauce",
+        "foodName": "Соевый соус классический",
+        "grams": 25.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Обжарьте кубики тофу до золотистой корочки.",
+      "Добавьте брокколи и сладкий перец, обжаривайте 5–6 минут.",
+      "Влейте соевый соус, добавьте кешью и прогрейте ещё 2 минуты."
+    ],
+    "substitutions": [
+      "Кешью можно заменить арахисом или кунжутом."
+    ],
+    "allergens": [
+      "gluten",
+      "soy",
+      "treeNuts"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 375.2,
+    "proteinPerServing": 27.4,
+    "fatPerServing": 21.9,
+    "carbsPerServing": 19.9,
+    "fiberPerServing": 6.8,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_tofu_stirfry.jpg"
+  },
+  {
+    "id": "rec_rabbit_pumpkin_oven",
+    "name": "Тушёный кролик с тыквой и морковью",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 45,
+    "budgetTier": "premium",
+    "ingredients": [
+      {
+        "foodId": "rabbit_meat",
+        "foodName": "Кролик (филе)",
+        "grams": 320.0
+      },
+      {
+        "foodId": "pumpkin_fresh",
+        "foodName": "Тыква свежая",
+        "grams": 350.0
+      },
+      {
+        "foodId": "carrot_fresh",
+        "foodName": "Морковь свежая",
+        "grams": 120.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 80.0
+      },
+      {
+        "foodId": "smetana_15",
+        "foodName": "Сметана 15%",
+        "grams": 50.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 8.0
+      }
+    ],
+    "steps": [
+      "Подрумяньте кусочки кролика в глубоком сотейнике.",
+      "Добавьте нарезанные тыкву, морковь, лук и немного воды, тушите 30 минут.",
+      "В конце добавьте сметану и зелень."
+    ],
+    "substitutions": [
+      "Кролика можно заменить куриной грудкой или индейкой."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 401.4,
+    "proteinPerServing": 37.7,
+    "fatPerServing": 20.9,
+    "carbsPerServing": 16.0,
+    "fiberPerServing": 6.1,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chickpea_curry.jpg"
+  },
+  {
+    "id": "rec_hake_beetroot_salad_dinner",
+    "name": "Филе хека с салатом из отварной свёклы и грецкого ореха",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 20,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "hake_fillet",
+        "foodName": "Хек (филе)",
+        "grams": 190.0
+      },
+      {
+        "foodId": "beetroot_boiled",
+        "foodName": "Свёкла отварная",
+        "grams": 180.0
+      },
+      {
+        "foodId": "walnuts",
+        "foodName": "Грецкий орех",
+        "grams": 15.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 8.0
+      },
+      {
+        "foodId": "garlic_fresh",
+        "foodName": "Чеснок",
+        "grams": 5.0
+      }
+    ],
+    "steps": [
+      "Приготовьте филе хека на сковороде под крышкой или на пару 12 минут.",
+      "Натрите отварную свёклу, добавьте измельчённый чеснок, орехи и масло.",
+      "Подавайте вместе."
+    ],
+    "substitutions": [
+      "Хек легко заменить треской или минтаем."
+    ],
+    "allergens": [
+      "fish",
+      "treeNuts"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 418.9,
+    "proteinPerServing": 37.2,
+    "fatPerServing": 22.3,
+    "carbsPerServing": 19.8,
+    "fiberPerServing": 4.7,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_white_fish_broccoli.jpg"
+  },
+  {
+    "id": "rec_omelet_mushrooms_eggplant",
+    "name": "Запечённые баклажаны с шампиньонами и моцареллой",
+    "categories": [
+      "dinner",
+      "meatless",
+      "simple"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 30,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "eggplant_fresh",
+        "foodName": "Баклажаны",
+        "grams": 360.0
+      },
+      {
+        "foodId": "champignons",
+        "foodName": "Шампиньоны свежие",
+        "grams": 220.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 180.0
+      },
+      {
+        "foodId": "cheese_mozzarella_light",
+        "foodName": "Моцарелла лёгкая",
+        "grams": 80.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Нарежьте баклажаны кружочками и запеките 12 минут при 190°C.",
+      "Обжарьте шампиньоны с томатами 6 минут.",
+      "Выложите грибы на баклажаны, посыпьте моцареллой и запеките ещё 7 минут."
+    ],
+    "substitutions": [
+      "Моцареллу можно заменить сыром Сулугуни."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 228.9,
+    "proteinPerServing": 17.5,
+    "fatPerServing": 12.1,
+    "carbsPerServing": 12.3,
+    "fiberPerServing": 6.9,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chickpea_curry.jpg"
+  },
+  {
+    "id": "rec_mussels_rice_noodles",
+    "name": "Мидии в томатном соусе с рисовой лапшой",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 15,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "mussels_boiled",
+        "foodName": "Мидии отварные",
+        "grams": 160.0
+      },
+      {
+        "foodId": "rice_noodles_dry",
+        "foodName": "Рисовая лапша (сухая)",
+        "grams": 65.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 140.0
+      },
+      {
+        "foodId": "garlic_fresh",
+        "foodName": "Чеснок",
+        "grams": 5.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 7.0
+      }
+    ],
+    "steps": [
+      "Залейте рисовую лапшу кипятком согласно инструкции (5 минут).",
+      "Прогрейте томаты с чесноком 4 минуты, добавьте мидии и прогрейте ещё 3 минуты.",
+      "Соедините с лапшой."
+    ],
+    "substitutions": [
+      "Мидии можно заменить кальмарами или белой рыбой."
+    ],
+    "allergens": [
+      "shellfish"
+    ],
+    "dietaryTags": [
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 457.1,
+    "proteinPerServing": 24.1,
+    "fatPerServing": 10.9,
+    "carbsPerServing": 64.1,
+    "fiberPerServing": 3.1,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_soba_noodles.jpg"
+  },
+  {
+    "id": "rec_snack_kefir_bran_apple",
+    "name": "Кефир с овсяными отрубями и яблоком",
+    "categories": [
+      "snack",
+      "simple",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "kefir_2_5",
+        "foodName": "Кефир 2.5%",
+        "grams": 250.0
+      },
+      {
+        "foodId": "oat_bran",
+        "foodName": "Овсяные отруби",
+        "grams": 20.0
+      },
+      {
+        "foodId": "apple_fresh",
+        "foodName": "Яблоко свежее",
+        "grams": 150.0
+      },
+      {
+        "foodId": "cinnamon_ground",
+        "foodName": "Корица молотая",
+        "grams": 2.0
+      }
+    ],
+    "steps": [
+      "Всыпьте отруби и корицу в стакан кефира, дайте постоять 2 минуты.",
+      "Нарежьте яблоко дольками или добавьте прямо в кефир."
+    ],
+    "substitutions": [
+      "Кефир легко заменить ряженкой."
+    ],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian"
+    ],
+    "kcalPerServing": 257.1,
+    "proteinPerServing": 11.4,
+    "fatPerServing": 8.3,
+    "carbsPerServing": 35.4,
+    "fiberPerServing": 7.7,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
+  },
+  {
+    "id": "rec_snack_rice_cakes_tvorog",
+    "name": "Рисовые хлебцы с творогом, огурцом и зеленью",
+    "categories": [
+      "snack",
+      "simple",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "rice_cakes",
+        "foodName": "Хлебцы рисовые цельнозерновые",
+        "grams": 25.0
+      },
+      {
+        "foodId": "tvorog_5",
+        "foodName": "Творог 5%",
+        "grams": 100.0
+      },
+      {
+        "foodId": "cucumber_fresh",
+        "foodName": "Огурцы свежие",
+        "grams": 80.0
+      },
+      {
+        "foodId": "green_onion",
+        "foodName": "Лук зелёный и зелень",
+        "grams": 15.0
+      }
+    ],
+    "steps": [
+      "Смешайте творог с мелко нарезанной зеленью и щепоткой соли.",
+      "Намажьте на хлебцы и выложите сверху ломтики свежего огурца."
+    ],
+    "substitutions": [
+      "Творог можно заменить рикоттой или хумусом."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 231.9,
+    "proteinPerServing": 20.1,
+    "fatPerServing": 5.8,
+    "carbsPerServing": 24.9,
+    "fiberPerServing": 2.1,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
+  },
+  {
+    "id": "rec_snack_hummus_veggies",
+    "name": "Хрустящие овощные палочки с хумусом",
+    "categories": [
+      "snack",
+      "simple",
+      "meatless",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "hummus",
+        "foodName": "Хумус классический",
+        "grams": 80.0
+      },
+      {
+        "foodId": "carrot_fresh",
+        "foodName": "Морковь свежая",
+        "grams": 100.0
+      },
+      {
+        "foodId": "celery_stalk",
+        "foodName": "Сельдерей стебель",
+        "grams": 100.0
+      },
+      {
+        "foodId": "bell_pepper",
+        "foodName": "Перец болгарский сладкий",
+        "grams": 100.0
+      }
+    ],
+    "steps": [
+      "Нарежьте морковь, сельдерей и болгарский перец длинными брусочками.",
+      "Подавайте с порцией хумуса."
+    ],
+    "substitutions": [
+      "Хумус можно заменить соусом из греческого йогурта с зеленью."
+    ],
+    "allergens": [
+      "sesame"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 207.8,
+    "proteinPerServing": 9.8,
+    "fatPerServing": 8.0,
+    "carbsPerServing": 25.7,
+    "fiberPerServing": 10.7,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_hummus_veggies.jpg"
+  },
+  {
+    "id": "rec_snack_yogurt_nuts_berries",
+    "name": "Греческий йогурт с миндалём и голубикой",
+    "categories": [
+      "snack",
+      "highProtein",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "greek_yogurt_2",
+        "foodName": "Греческий йогурт натуральный 2%",
+        "grams": 180.0
+      },
+      {
+        "foodId": "blueberries",
+        "foodName": "Черника / Голубика",
+        "grams": 80.0
+      },
+      {
+        "foodId": "almonds",
+        "foodName": "Миндаль",
+        "grams": 15.0
+      }
+    ],
+    "steps": [
+      "Выложите греческий йогурт в пиалу.",
+      "Добавьте голубику и слегка порубленный миндаль."
+    ],
+    "substitutions": [
+      "Миндаль можно заменить грецким орехом или тыквенными семечками."
+    ],
+    "allergens": [
+      "dairy",
+      "treeNuts"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 251.2,
+    "proteinPerServing": 19.9,
+    "fatPerServing": 11.3,
+    "carbsPerServing": 17.3,
+    "fiberPerServing": 3.8,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
+  },
+  {
+    "id": "rec_snack_rye_sandwich_tuna",
+    "name": "Ржаной бутерброд с тунцом и яйцом",
+    "categories": [
+      "snack",
+      "highProtein",
+      "simple",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "rye_bread",
+        "foodName": "Хлеб ржаной",
+        "grams": 60.0
+      },
+      {
+        "foodId": "tuna_canned_water",
+        "foodName": "Тунец консервированный в собственном соку",
+        "grams": 90.0
+      },
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 60.0
+      },
+      {
+        "foodId": "cucumber_fresh",
+        "foodName": "Огурцы свежие",
+        "grams": 60.0
+      }
+    ],
+    "steps": [
+      "Разомните тунец вилкой с мелко нарезанным варёным яйцом.",
+      "Выложите на ржаной хлеб с ломтиками огурца."
+    ],
+    "substitutions": [
+      "Хлеб можно заменить лавашом."
+    ],
+    "allergens": [
+      "eggs",
+      "fish",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 317.4,
+    "proteinPerServing": 31.7,
+    "fatPerServing": 8.4,
+    "carbsPerServing": 28.0,
+    "fiberPerServing": 3.9,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_avocado_egg_toast.jpg"
+  },
+  {
+    "id": "rec_snack_apple_peanut_butter",
+    "name": "Яблочные дольки с арахисовой пастой",
+    "categories": [
+      "snack",
+      "simple",
+      "meatless",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "apple_fresh",
+        "foodName": "Яблоко свежее",
+        "grams": 180.0
+      },
+      {
+        "foodId": "peanut_butter",
+        "foodName": "Арахисовая паста без сахара",
+        "grams": 20.0
+      },
+      {
+        "foodId": "cinnamon_ground",
+        "foodName": "Корица молотая",
+        "grams": 1.0
+      }
+    ],
+    "steps": [
+      "Нарежьте яблоко дольками и удалите сердцевину.",
+      "Подавайте с арахисовой пастой и щепоткой корицы."
+    ],
+    "substitutions": [
+      "Яблоко можно заменить грушей или бананом."
+    ],
+    "allergens": [
+      "peanuts"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 204.7,
+    "proteinPerServing": 5.8,
+    "fatPerServing": 10.7,
+    "carbsPerServing": 20.3,
+    "fiberPerServing": 6.1,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
+  },
+  {
+    "id": "rec_snack_edamame_sea_salt",
+    "name": "Тёплые бобы эдамаме со специями",
+    "categories": [
+      "snack",
+      "meatless",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 6,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "edamame_shelled",
+        "foodName": "Бобы эдамаме очищенные",
+        "grams": 140.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 3.0
+      },
+      {
+        "foodId": "spices_mix",
+        "foodName": "Смесь специй и соли (универсальная)",
+        "grams": 2.0
+      }
+    ],
+    "steps": [
+      "Отварите или прогрейте бобы эдамаме 4 минуты.",
+      "Слейте воду, сбрызните каплей масла и посыпьте специями."
+    ],
+    "substitutions": [
+      "Можно заменить зелёным горошком или отварным нутом."
+    ],
+    "allergens": [
+      "soy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 195.9,
+    "proteinPerServing": 16.7,
+    "fatPerServing": 10.3,
+    "carbsPerServing": 12.5,
+    "fiberPerServing": 7.3,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
+  },
+  {
+    "id": "rec_snack_ricotta_pear_walnut",
+    "name": "Рикотта с грушей и грецким орехом",
+    "categories": [
+      "snack",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 4,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "cheese_ricotta",
+        "foodName": "Сыр Рикотта",
+        "grams": 100.0
+      },
+      {
+        "foodId": "pear_fresh",
+        "foodName": "Груша свежая",
+        "grams": 150.0
+      },
+      {
+        "foodId": "walnuts",
+        "foodName": "Грецкий орех",
+        "grams": 15.0
+      }
+    ],
+    "steps": [
+      "Выложите рикотту на тарелку или на тост.",
+      "Добавьте нарезанную грушу и грецкие орехи."
+    ],
+    "substitutions": [
+      "Рикотту легко заменить мягким 5% творогом."
+    ],
+    "allergens": [
+      "dairy",
+      "treeNuts"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 342.6,
+    "proteinPerServing": 14.2,
+    "fatPerServing": 23.2,
+    "carbsPerServing": 19.5,
+    "fiberPerServing": 5.2,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
+  },
+  {
+    "id": "rec_snack_pita_chicken_salad",
+    "name": "Мини-пита с курицей и овощами",
+    "categories": [
+      "snack",
+      "highProtein",
+      "simple",
+      "mealPrep"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 8,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "pita_bread",
+        "foodName": "Пита пшеничная",
+        "grams": 60.0
+      },
+      {
+        "foodId": "chicken_breast_raw",
+        "foodName": "Куриная грудка (филе без кожи)",
+        "grams": 100.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 70.0
+      },
+      {
+        "foodId": "cucumber_fresh",
+        "foodName": "Огурцы свежие",
+        "grams": 70.0
+      },
+      {
+        "foodId": "greek_yogurt_2",
+        "foodName": "Греческий йогурт натуральный 2%",
+        "grams": 30.0
+      }
+    ],
+    "steps": [
+      "Смешайте нарезанную готовую куриную грудку с огурцом, томатом и йогуртом.",
+      "Наполните подогретую питу."
+    ],
+    "substitutions": [
+      "Питу замените половиной листа лаваша."
+    ],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "highProtein"
+    ],
+    "kcalPerServing": 321.6,
+    "proteinPerServing": 33.1,
+    "fatPerServing": 3.4,
+    "carbsPerServing": 39.2,
+    "fiberPerServing": 3.0,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_lavash_wrap.jpg"
+  },
+  {
+    "id": "rec_snack_ryazhenka_flax_peach",
+    "name": "Ряженка со льном и персиком",
+    "categories": [
+      "snack",
+      "simple",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "ryazhenka_2_5",
+        "foodName": "Ряженка 2.5%",
+        "grams": 250.0
+      },
+      {
+        "foodId": "flax_seeds",
+        "foodName": "Семена льна",
+        "grams": 12.0
+      },
+      {
+        "foodId": "peach_fresh",
+        "foodName": "Персик",
+        "grams": 140.0
+      }
+    ],
+    "steps": [
+      "Смешайте ряженку с измельчёнными семенами льна.",
+      "Добавьте кубики свежего персика."
+    ],
+    "substitutions": [
+      "Персик можно заменить сливой или яблоком."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 262.1,
+    "proteinPerServing": 10.7,
+    "fatPerServing": 11.5,
+    "carbsPerServing": 24.0,
+    "fiberPerServing": 6.2,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
+  },
+  {
+    "id": "rec_snack_boiled_eggs_cheese_rye",
+    "name": "Варёные яйца с сыром и ржаным хлебом",
+    "categories": [
+      "snack",
+      "highProtein",
+      "simple",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 10,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 120.0
+      },
+      {
+        "foodId": "cheese_russian",
+        "foodName": "Сыр Российский / Тильзитер",
+        "grams": 25.0
+      },
+      {
+        "foodId": "rye_bread",
+        "foodName": "Хлеб ржаной",
+        "grams": 40.0
+      },
+      {
+        "foodId": "radish_fresh",
+        "foodName": "Редис свежий",
+        "grams": 80.0
+      }
+    ],
+    "steps": [
+      "Отварите 2 яйца 8 минут, остудите и очистите.",
+      "Подавайте с ломтиком сыра, ржаным хлебом и свежим редисом."
+    ],
+    "substitutions": [
+      "Редис можно заменить огурцом."
+    ],
+    "allergens": [
+      "dairy",
+      "eggs",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian"
+    ],
+    "kcalPerServing": 380.2,
+    "proteinPerServing": 24.6,
+    "fatPerServing": 21.7,
+    "carbsPerServing": 21.0,
+    "fiberPerServing": 3.5,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
+  },
+  {
+    "id": "rec_snack_roasted_chickpeas_spices",
+    "name": "Хрустящий запечённый нут со специями",
+    "categories": [
+      "snack",
+      "budget",
+      "meatless",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 30,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chickpeas_cooked",
+        "foodName": "Нут отварной",
+        "grams": 250.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 8.0
+      },
+      {
+        "foodId": "spices_mix",
+        "foodName": "Смесь специй и соли (универсальная)",
+        "grams": 4.0
+      }
+    ],
+    "steps": [
+      "Обсушите отварной нут бумажным полотенцем.",
+      "Смешайте с маслом и любимыми специями (паприка, чеснок, соль).",
+      "Запекайте 25 минут при 200°C до хруста."
+    ],
+    "substitutions": [
+      "Подавайте как добавку к салату или самостоятельный перекус."
+    ],
+    "allergens": [],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 240.4,
+    "proteinPerServing": 11.1,
+    "fatPerServing": 7.2,
+    "carbsPerServing": 34.2,
+    "fiberPerServing": 9.5,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_hummus_veggies.jpg"
+  },
+  {
+    "id": "rec_hp_turkey_quinoa_prep",
+    "name": "Мил-преп: индейка на гриле, киноа и зелёный горошек",
+    "categories": [
+      "highProtein",
+      "mealPrep",
+      "lunch"
+    ],
+    "servings": 3,
+    "prepTimeMinutes": 30,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "turkey_breast",
+        "foodName": "Филе грудки индейки",
+        "grams": 480.0
+      },
+      {
+        "foodId": "quinoa_dry",
+        "foodName": "Киноа (сухая)",
+        "grams": 180.0
+      },
+      {
+        "foodId": "green_peas_frozen",
+        "foodName": "Зелёный горошек",
+        "grams": 240.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 12.0
+      }
+    ],
+    "steps": [
+      "Отварите киноа, добавив зелёный горошек за 3 минуты до конца варки.",
+      "Обжарьте стейки из индейки на сковороде-гриль по 4 минуты с каждой стороны.",
+      "Разложите по 3 контейнерам."
+    ],
+    "substitutions": [
+      "Киноа легко заменить рисом или гречкой."
+    ],
+    "allergens": [],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 487.4,
+    "proteinPerServing": 50.7,
+    "fatPerServing": 9.6,
+    "carbsPerServing": 50.1,
+    "fiberPerServing": 8.3,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_turkey_rice_veg.jpg"
+  },
+  {
+    "id": "rec_hp_chicken_rice_prep_budget",
+    "name": "Классика мил-преп: куриная грудка, рис и морковь",
+    "categories": [
+      "highProtein",
+      "mealPrep",
+      "budget",
+      "lunch"
+    ],
+    "servings": 3,
+    "prepTimeMinutes": 30,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chicken_breast_raw",
+        "foodName": "Куриная грудка (филе без кожи)",
+        "grams": 540.0
+      },
+      {
+        "foodId": "white_rice_dry",
+        "foodName": "Рис белый (сухой)",
+        "grams": 210.0
+      },
+      {
+        "foodId": "carrot_fresh",
+        "foodName": "Морковь свежая",
+        "grams": 200.0
+      },
+      {
+        "foodId": "green_beans_frozen",
+        "foodName": "Стручковая фасоль",
+        "grams": 250.0
+      },
+      {
+        "foodId": "sunflower_oil",
+        "foodName": "Масло подсолнечное",
+        "grams": 12.0
+      }
+    ],
+    "steps": [
+      "Отварите рис. Приготовьте стручковую фасоль и тёртую морковь на сковороде.",
+      "Запеките куриную грудку в фольге или на пергаменте со специями 22 минуты при 190°C.",
+      "Распределите на 3 порции."
+    ],
+    "substitutions": [
+      "Белый рис можно заменить гречкой."
+    ],
+    "allergens": [],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 529.3,
+    "proteinPerServing": 49.5,
+    "fatPerServing": 8.1,
+    "carbsPerServing": 64.7,
+    "fiberPerServing": 4.8,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_hp_egg_white_chicken_omelet",
+    "name": "Высокобелковый омлет с куриным филе и брокколи",
+    "categories": [
+      "highProtein",
+      "breakfast",
+      "dinner",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 12,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 60.0
+      },
+      {
+        "foodId": "egg_white",
+        "foodName": "Яичный белок",
+        "grams": 180.0
+      },
+      {
+        "foodId": "chicken_breast_raw",
+        "foodName": "Куриная грудка (филе без кожи)",
+        "grams": 100.0
+      },
+      {
+        "foodId": "broccoli_fresh",
+        "foodName": "Брокколи",
+        "grams": 100.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 5.0
+      }
+    ],
+    "steps": [
+      "Обжарьте мелко нарезанную грудку с брокколи 5 минут.",
+      "Залейте смесью яйца и белков, готовьте под крышкой 5 минут."
+    ],
+    "substitutions": [
+      "Брокколи можно заменить цветной капустой или шпинатом."
+    ],
+    "allergens": [
+      "eggs"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 371.8,
+    "proteinPerServing": 53.8,
+    "fatPerServing": 14.6,
+    "carbsPerServing": 8.7,
+    "fiberPerServing": 2.6,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_omelet_spinach.jpg"
+  },
+  {
+    "id": "rec_hp_cottage_casein_bowl",
+    "name": "Вечерний белковый десерт: творог + казеин + ягоды",
+    "categories": [
+      "highProtein",
+      "dessert",
+      "snack",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 4,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "tvorog_2",
+        "foodName": "Творог 2%",
+        "grams": 180.0
+      },
+      {
+        "foodId": "casein_protein",
+        "foodName": "Мицеллярный казеин (порошок)",
+        "grams": 25.0
+      },
+      {
+        "foodId": "kefir_1",
+        "foodName": "Кефир 1%",
+        "grams": 80.0
+      },
+      {
+        "foodId": "raspberries",
+        "foodName": "Малина",
+        "grams": 70.0
+      }
+    ],
+    "steps": [
+      "Взбейте блендером или венчиком творог, кефир и казеин до нежного мусса.",
+      "Украсьте малиной."
+    ],
+    "substitutions": [
+      "Казеин можно заменить сывороточным протеином."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 340.8,
+    "proteinPerServing": 54.4,
+    "fatPerServing": 5.5,
+    "carbsPerServing": 17.0,
+    "fiberPerServing": 2.6,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
+  },
+  {
+    "id": "rec_hp_seitan_buckwheat_mushrooms",
+    "name": "Сейтан с гречкой и шампиньонами (веган-высокобелковое)",
+    "categories": [
+      "highProtein",
+      "meatless",
+      "lunch",
+      "dinner",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 20,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "seitan_cooked",
+        "foodName": "Сейтан (пшеничный белок)",
+        "grams": 150.0
+      },
+      {
+        "foodId": "buckwheat_dry",
+        "foodName": "Гречневая крупа (сухая)",
+        "grams": 65.0
+      },
+      {
+        "foodId": "champignons",
+        "foodName": "Шампиньоны свежие",
+        "grams": 150.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 60.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 7.0
+      },
+      {
+        "foodId": "soy_sauce",
+        "foodName": "Соевый соус классический",
+        "grams": 15.0
+      }
+    ],
+    "steps": [
+      "Отварите гречку.",
+      "Обжарьте ломтики сейтана с шампиньонами, луком и соевым соусом 8 минут.",
+      "Подавайте с гречкой."
+    ],
+    "substitutions": [
+      "Сейтан можно заменить твёрдым тофу."
+    ],
+    "allergens": [
+      "gluten",
+      "soy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 555.9,
+    "proteinPerServing": 54.2,
+    "fatPerServing": 13.6,
+    "carbsPerServing": 55.2,
+    "fiberPerServing": 12.6,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_tofu_stirfry.jpg"
+  },
+  {
+    "id": "rec_hp_beef_hearts_millet",
+    "name": "Куриные сердечки тушёные с пшеном и овощами",
+    "categories": [
+      "highProtein",
+      "budget",
+      "lunch",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 40,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chicken_hearts",
+        "foodName": "Сердечки куриные",
+        "grams": 360.0
+      },
+      {
+        "foodId": "millet_dry",
+        "foodName": "Пшено (сухое)",
+        "grams": 140.0
+      },
+      {
+        "foodId": "carrot_fresh",
+        "foodName": "Морковь свежая",
+        "grams": 120.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 80.0
+      },
+      {
+        "foodId": "smetana_15",
+        "foodName": "Сметана 15%",
+        "grams": 40.0
+      },
+      {
+        "foodId": "sunflower_oil",
+        "foodName": "Масло подсолнечное",
+        "grams": 8.0
+      }
+    ],
+    "steps": [
+      "Промойте пшено кипятком и отварите до рассыпчатости.",
+      "Обжарьте сердечки с луком и морковью, добавьте воду и тушите 25 минут, в конце добавив сметану.",
+      "Подавайте с пшённой кашей."
+    ],
+    "substitutions": [
+      "Пшено можно заменить перловой крупой."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 635.6,
+    "proteinPerServing": 38.4,
+    "fatPerServing": 28.0,
+    "carbsPerServing": 56.1,
+    "fiberPerServing": 5.2,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_turkey_rice_veg.jpg"
+  },
+  {
+    "id": "rec_budget_pea_soup_smoked_turkey",
+    "name": "Гороховый суп с индейкой",
+    "categories": [
+      "budget",
+      "mealPrep",
+      "lunch",
+      "highProtein"
+    ],
+    "servings": 3,
+    "prepTimeMinutes": 50,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "peas_split_dry",
+        "foodName": "Горох колотый (сухой)",
+        "grams": 180.0
+      },
+      {
+        "foodId": "turkey_breast",
+        "foodName": "Филе грудки индейки",
+        "grams": 300.0
+      },
+      {
+        "foodId": "potato_raw",
+        "foodName": "Картофель свежий",
+        "grams": 250.0
+      },
+      {
+        "foodId": "carrot_fresh",
+        "foodName": "Морковь свежая",
+        "grams": 120.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 80.0
+      }
+    ],
+    "steps": [
+      "Замочите колотый горох на 1–2 часа, затем отварите с нарезанной индейкой 35 минут.",
+      "Добавьте картофель, морковь и лук, варите ещё 15 минут."
+    ],
+    "substitutions": [
+      "Индейку можно заменить куриной грудкой."
+    ],
+    "allergens": [],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 371.9,
+    "proteinPerServing": 38.6,
+    "fatPerServing": 2.6,
+    "carbsPerServing": 48.2,
+    "fiberPerServing": 9.6,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_lentil_soup.jpg"
+  },
+  {
+    "id": "rec_budget_herring_potato_salad",
+    "name": "Традиционный отварной картофель с сельдью и зелёным луком",
+    "categories": [
+      "budget",
+      "simple",
+      "dinner"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 25,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "herring_fillet",
+        "foodName": "Сельдь слабосолёная (филе)",
+        "grams": 100.0
+      },
+      {
+        "foodId": "potato_raw",
+        "foodName": "Картофель свежий",
+        "grams": 220.0
+      },
+      {
+        "foodId": "green_onion",
+        "foodName": "Лук зелёный и зелень",
+        "grams": 25.0
+      },
+      {
+        "foodId": "sunflower_oil",
+        "foodName": "Масло подсолнечное",
+        "grams": 8.0
+      },
+      {
+        "foodId": "sauerkraut",
+        "foodName": "Капуста квашеная",
+        "grams": 120.0
+      }
+    ],
+    "steps": [
+      "Отварите картофель в мундире или очищенный, нарежьте крупно.",
+      "Подавайте с филе сельди, зелёным луком, ароматным маслом и квашеной капустой."
+    ],
+    "substitutions": [
+      "Сельдь можно заменить запечённой скумбрией."
+    ],
+    "allergens": [
+      "fish"
+    ],
+    "dietaryTags": [
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 486.1,
+    "proteinPerServing": 24.6,
+    "fatPerServing": 24.4,
+    "carbsPerServing": 39.7,
+    "fiberPerServing": 6.1,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_salmon_potato.jpg"
+  },
+  {
+    "id": "rec_budget_cabbage_mince_lazy_rolls",
+    "name": "Ленивые голубцы с фаршем индейки и рисом",
+    "categories": [
+      "budget",
+      "mealPrep",
+      "highProtein",
+      "lunch",
+      "dinner"
+    ],
+    "servings": 3,
+    "prepTimeMinutes": 40,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "turkey_mince_lean",
+        "foodName": "Фарш из индейки нежирный",
+        "grams": 400.0
+      },
+      {
+        "foodId": "white_cabbage",
+        "foodName": "Капуста белокочанная",
+        "grams": 400.0
+      },
+      {
+        "foodId": "white_rice_dry",
+        "foodName": "Рис белый (сухой)",
+        "grams": 100.0
+      },
+      {
+        "foodId": "carrot_fresh",
+        "foodName": "Морковь свежая",
+        "grams": 100.0
+      },
+      {
+        "foodId": "tomato_paste",
+        "foodName": "Томатная паста",
+        "grams": 45.0
+      },
+      {
+        "foodId": "smetana_15",
+        "foodName": "Сметана 15%",
+        "grams": 60.0
+      }
+    ],
+    "steps": [
+      "Отварите рис до полуготовности, мелко нашинкуйте капусту и смешайте с фаршем.",
+      "Сформируйте котлеты, выложите в форму и залейте соусом из томатной пасты, сметаны и воды.",
+      "Тушите в духовке 35 минут при 180°C."
+    ],
+    "substitutions": [
+      "Фарш индейки можно заменить куриным или постным говяжьим."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 393.7,
+    "proteinPerServing": 34.2,
+    "fatPerServing": 11.5,
+    "carbsPerServing": 37.8,
+    "fiberPerServing": 4.5,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_meatballs_mash.jpg"
+  },
+  {
+    "id": "rec_meatless_lentil_buckwheat_bowl",
+    "name": "Сытный боул с зелёной чечевицей, гречкой и авокадо",
+    "categories": [
+      "meatless",
+      "mealPrep",
+      "lunch",
+      "highProtein"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 25,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "lentils_green_dry",
+        "foodName": "Чечевица зелёная (сухая)",
+        "grams": 55.0
+      },
+      {
+        "foodId": "buckwheat_dry",
+        "foodName": "Гречневая крупа (сухая)",
+        "grams": 45.0
+      },
+      {
+        "foodId": "avocado_fresh",
+        "foodName": "Авокадо (мякоть)",
+        "grams": 60.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 120.0
+      },
+      {
+        "foodId": "spinach_fresh",
+        "foodName": "Шпинат свежий",
+        "grams": 50.0
+      },
+      {
+        "foodId": "pumpkin_seeds",
+        "foodName": "Тыквенные семечки",
+        "grams": 15.0
+      }
+    ],
+    "steps": [
+      "Отварите отдельно зелёную чечевицу и гречку.",
+      "Выложите в миску шпинат, тёплые крупы, нарезанные томаты и авокадо.",
+      "Посыпьте тыквенными семечками."
+    ],
+    "substitutions": [
+      "Тыквенные семечки легко заменить семечками подсолнечника."
+    ],
+    "allergens": [],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 518.5,
+    "proteinPerServing": 27.4,
+    "fatPerServing": 18.9,
+    "carbsPerServing": 60.6,
+    "fiberPerServing": 19.1,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_tuna_quinoa_bowl.jpg"
+  },
+  {
+    "id": "rec_meatless_pasta_white_beans",
+    "name": "Паста с белой фасолью, шпинатом и чесноком",
+    "categories": [
+      "meatless",
+      "budget",
+      "simple",
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 18,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "pasta_durum_dry",
+        "foodName": "Макароны из твёрдых сортов (сухие)",
+        "grams": 140.0
+      },
+      {
+        "foodId": "white_beans_cooked",
+        "foodName": "Фасоль белая отварная",
+        "grams": 240.0
+      },
+      {
+        "foodId": "spinach_fresh",
+        "foodName": "Шпинат свежий",
+        "grams": 80.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 180.0
+      },
+      {
+        "foodId": "garlic_fresh",
+        "foodName": "Чеснок",
+        "grams": 5.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Отварите пасту.",
+      "На сковороде с оливковым маслом прогрейте чеснок, томаты, белую фасоль и шпинат.",
+      "Смешайте с пастой и парой ложек воды от варки."
+    ],
+    "substitutions": [
+      "Белую фасоль можно заменить нутом или красной фасолью."
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 482.7,
+    "proteinPerServing": 22.7,
+    "fatPerServing": 6.7,
+    "carbsPerServing": 84.3,
+    "fiberPerServing": 12.0,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_beef_pasta.jpg"
+  },
+  {
+    "id": "rec_meatless_baked_pumpkin_chickpeas",
+    "name": "Запечённая тыква с нутом и сыром фета",
+    "categories": [
+      "meatless",
+      "dinner",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 35,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "pumpkin_fresh",
+        "foodName": "Тыква свежая",
+        "grams": 400.0
+      },
+      {
+        "foodId": "chickpeas_cooked",
+        "foodName": "Нут отварной",
+        "grams": 220.0
+      },
+      {
+        "foodId": "cheese_feta",
+        "foodName": "Сыр Фета / Брынза",
+        "grams": 60.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 10.0
+      },
+      {
+        "foodId": "pumpkin_seeds",
+        "foodName": "Тыквенные семечки",
+        "grams": 20.0
+      }
+    ],
+    "steps": [
+      "Нарежьте тыкву кубиками и запекайте с маслом 20 минут при 200°C.",
+      "Добавьте нут и запекайте ещё 10 минут.",
+      "Посыпьте раскрошенной фетой и тыквенными семечками."
+    ],
+    "substitutions": [
+      "Тыкву можно заменить бататом."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 403.7,
+    "proteinPerServing": 19.1,
+    "fatPerServing": 19.4,
+    "carbsPerServing": 40.6,
+    "fiberPerServing": 13.0,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_hummus_veggies.jpg"
+  },
+  {
+    "id": "rec_des_protein_mug_cake",
+    "name": "Шоколадный протеиновый кекс в кружке за 3 минуты",
+    "categories": [
+      "dessert",
+      "highProtein",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 4,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "whey_protein",
+        "foodName": "Сывороточный протеин (порошок)",
+        "grams": 30.0
+      },
+      {
+        "foodId": "oat_flour",
+        "foodName": "Овсяная мука",
+        "grams": 25.0
+      },
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 60.0
+      },
+      {
+        "foodId": "milk_1_5",
+        "foodName": "Молоко 1.5%",
+        "grams": 50.0
+      },
+      {
+        "foodId": "cocoa_powder",
+        "foodName": "Какао-порошок натуральный без сахара",
+        "grams": 8.0
+      }
+    ],
+    "steps": [
+      "Смешайте все ингредиенты вилкой прямо в большой кружке до однородного теста.",
+      "Готовьте в микроволновой печи 60–75 секунд при мощности 800 Вт."
+    ],
+    "substitutions": [
+      "Овсяную муку можно заменить измельчёнными хлопьями."
+    ],
+    "allergens": [
+      "dairy",
+      "eggs",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein"
+    ],
+    "kcalPerServing": 340.7,
+    "proteinPerServing": 37.3,
+    "fatPerServing": 11.9,
+    "carbsPerServing": 21.9,
+    "fiberPerServing": 4.3,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_chocolate_protein_dessert.jpg"
+  },
+  {
+    "id": "rec_des_tvorog_jelly_cherry",
+    "name": "Творожно-вишнёвое суфле без сахара",
+    "categories": [
+      "dessert",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 15,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "tvorog_2",
+        "foodName": "Творог 2%",
+        "grams": 300.0
+      },
+      {
+        "foodId": "milk_1_5",
+        "foodName": "Молоко 1.5%",
+        "grams": 150.0
+      },
+      {
+        "foodId": "sour_cherry_frozen",
+        "foodName": "Вишня замороженная",
+        "grams": 150.0
+      },
+      {
+        "foodId": "gelatin_dry",
+        "foodName": "Желатин пищевой",
+        "grams": 12.0
+      },
+      {
+        "foodId": "honey",
+        "foodName": "Мёд натуральный",
+        "grams": 20.0
+      }
+    ],
+    "steps": [
+      "Растворите желатин в тёплом молоке.",
+      "Взбейте блендером творог с молочно-желатиновой смесью и мёдом.",
+      "Разлейте по креманкам с вишней и уберите в холодильник на 2 часа."
+    ],
+    "substitutions": [
+      "Вишню можно заменить клубникой или малиной."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 276.7,
+    "proteinPerServing": 35.1,
+    "fatPerServing": 4.3,
+    "carbsPerServing": 24.8,
+    "fiberPerServing": 1.2,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_berry_parfait_dessert.jpg"
+  },
+  {
+    "id": "rec_des_banana_oat_cookies",
+    "name": "Мягкое овсяно-банановое печенье с тёмным шоколадом",
+    "categories": [
+      "dessert",
+      "simple",
+      "budget",
+      "meatless",
+      "mealPrep"
+    ],
+    "servings": 3,
+    "prepTimeMinutes": 20,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "banana_peeled",
+        "foodName": "Банан (без кожуры)",
+        "grams": 220.0
+      },
+      {
+        "foodId": "oats_rolled_dry",
+        "foodName": "Овсяные хлопья (Геркулес, сухие)",
+        "grams": 140.0
+      },
+      {
+        "foodId": "dark_chocolate_75",
+        "foodName": "Тёмный шоколад 75%",
+        "grams": 30.0
+      },
+      {
+        "foodId": "walnuts",
+        "foodName": "Грецкий орех",
+        "grams": 20.0
+      },
+      {
+        "foodId": "cinnamon_ground",
+        "foodName": "Корица молотая",
+        "grams": 2.0
+      }
+    ],
+    "steps": [
+      "Разомните спелые бананы вилкой в пюре, добавьте овсянку, корицу, рубленые орехи и шоколад.",
+      "Выложите ложкой на противень и выпекайте 15 минут при 180°C."
+    ],
+    "substitutions": [
+      "Шоколад можно заменить изюмом или клюквой."
+    ],
+    "allergens": [
+      "gluten",
+      "treeNuts"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 329.8,
+    "proteinPerServing": 8.4,
+    "fatPerServing": 11.4,
+    "carbsPerServing": 49.0,
+    "fiberPerServing": 7.3,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chocolate_protein_dessert.jpg"
+  },
+  {
+    "id": "rec_des_chia_pudding_mango",
+    "name": "Чиа-пудинг на кокосовом и обычном молоке с манго",
+    "categories": [
+      "dessert",
+      "simple",
+      "meatless",
+      "mealPrep"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "chia_seeds",
+        "foodName": "Семена чиа",
+        "grams": 25.0
+      },
+      {
+        "foodId": "milk_1_5",
+        "foodName": "Молоко 1.5%",
+        "grams": 120.0
+      },
+      {
+        "foodId": "coconut_milk_canned",
+        "foodName": "Кокосовое молоко (кулинарное)",
+        "grams": 60.0
+      },
+      {
+        "foodId": "mango_fresh",
+        "foodName": "Манго",
+        "grams": 120.0
+      }
+    ],
+    "steps": [
+      "Смешайте семена чиа с молоком и кокосовым молоком, уберите в холодильник на 3–4 часа.",
+      "Сверху выложите пюре или кубики спелого манго."
+    ],
+    "substitutions": [
+      "Вместо манго используйте киви или клубнику."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 357.3,
+    "proteinPerServing": 9.9,
+    "fatPerServing": 21.4,
+    "carbsPerServing": 25.3,
+    "fiberPerServing": 10.5,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_berry_parfait_dessert.jpg"
+  },
+  {
+    "id": "rec_des_baked_apple_tvorog",
+    "name": "Запечённое яблоко с творогом, изюмом и корицей",
+    "categories": [
+      "dessert",
+      "budget",
+      "simple",
+      "meatless"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 25,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "apple_fresh",
+        "foodName": "Яблоко свежее",
+        "grams": 320.0
+      },
+      {
+        "foodId": "tvorog_5",
+        "foodName": "Творог 5%",
+        "grams": 140.0
+      },
+      {
+        "foodId": "raisins",
+        "foodName": "Изюм",
+        "grams": 25.0
+      },
+      {
+        "foodId": "honey",
+        "foodName": "Мёд натуральный",
+        "grams": 10.0
+      },
+      {
+        "foodId": "cinnamon_ground",
+        "foodName": "Корица молотая",
+        "grams": 2.0
+      }
+    ],
+    "steps": [
+      "Вырежьте сердцевину яблок, оставив донышко.",
+      "Наполните творогом с изюмом, мёдом и корицей.",
+      "Запекайте 20 минут при 180°C."
+    ],
+    "substitutions": [
+      "Изюм можно заменить мелко нарезанными финиками."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 214.9,
+    "proteinPerServing": 13.1,
+    "fatPerServing": 4.2,
+    "carbsPerServing": 30.6,
+    "fiberPerServing": 4.8,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_berry_parfait_dessert.jpg"
+  },
+  {
+    "id": "rec_des_protein_brownie_pumpkin",
+    "name": "Протеиновый брауни с тыквенным пюре и какао",
+    "categories": [
+      "dessert",
+      "highProtein",
+      "meatless",
+      "mealPrep"
+    ],
+    "servings": 4,
+    "prepTimeMinutes": 30,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "pumpkin_puree",
+        "foodName": "Тыквенное пюре",
+        "grams": 250.0
+      },
+      {
+        "foodId": "whey_protein",
+        "foodName": "Сывороточный протеин (порошок)",
+        "grams": 60.0
+      },
+      {
+        "foodId": "oat_flour",
+        "foodName": "Овсяная мука",
+        "grams": 70.0
+      },
+      {
+        "foodId": "cocoa_powder",
+        "foodName": "Какао-порошок натуральный без сахара",
+        "grams": 25.0
+      },
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 120.0
+      },
+      {
+        "foodId": "honey",
+        "foodName": "Мёд натуральный",
+        "grams": 30.0
+      }
+    ],
+    "steps": [
+      "Смешайте тыквенное пюре, яйца и мёд.",
+      "Добавьте овсяную муку, протеин и какао, перемешайте до однородности.",
+      "Выпекайте в небольшой форме 22 минуты при 180°C."
+    ],
+    "substitutions": [
+      "Тыквенное пюре можно заменить банановым пюре."
+    ],
+    "allergens": [
+      "dairy",
+      "eggs",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian"
+    ],
+    "kcalPerServing": 222.0,
+    "proteinPerServing": 19.7,
+    "fatPerServing": 6.3,
+    "carbsPerServing": 22.9,
+    "fiberPerServing": 4.5,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chocolate_protein_dessert.jpg"
+  },
+  {
+    "id": "rec_des_tvorog_zapekanka_classic",
+    "name": "Классическая воздушная творожная запеканка",
+    "categories": [
+      "dessert",
+      "breakfast",
+      "highProtein",
+      "budget",
+      "meatless",
+      "mealPrep"
+    ],
+    "servings": 4,
+    "prepTimeMinutes": 40,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "tvorog_5",
+        "foodName": "Творог 5%",
+        "grams": 540.0
+      },
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 180.0
+      },
+      {
+        "foodId": "semolina_dry",
+        "foodName": "Манная крупа (сухая)",
+        "grams": 60.0
+      },
+      {
+        "foodId": "smetana_15",
+        "foodName": "Сметана 15%",
+        "grams": 80.0
+      },
+      {
+        "foodId": "raisins",
+        "foodName": "Изюм",
+        "grams": 40.0
+      },
+      {
+        "foodId": "honey",
+        "foodName": "Мёд натуральный",
+        "grams": 25.0
+      }
+    ],
+    "steps": [
+      "Смешайте творог, яйца, сметану, манку и мёд, оставьте на 15 минут для набухания манки.",
+      "Добавьте промытый изюм и выложите в форму.",
+      "Выпекайте 30–35 минут при 180°C до золотистой корочки."
+    ],
+    "substitutions": [
+      "Манку можно заменить овсяной или рисовой мукой."
+    ],
+    "allergens": [
+      "dairy",
+      "eggs",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein"
+    ],
+    "kcalPerServing": 364.5,
+    "proteinPerServing": 31.3,
+    "fatPerServing": 15.1,
+    "carbsPerServing": 26.2,
+    "fiberPerServing": 0.9,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_des_peanut_date_energy_balls",
+    "name": "Энергетические трюфели из фиников, овсянки и арахисовой пасты",
+    "categories": [
+      "dessert",
+      "snack",
+      "simple",
+      "meatless",
+      "mealPrep"
+    ],
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "dates_dried",
+        "foodName": "Финики сушёные без косточки",
+        "grams": 100.0
+      },
+      {
+        "foodId": "oats_rolled_dry",
+        "foodName": "Овсяные хлопья (Геркулес, сухие)",
+        "grams": 80.0
+      },
+      {
+        "foodId": "peanut_butter",
+        "foodName": "Арахисовая паста без сахара",
+        "grams": 50.0
+      },
+      {
+        "foodId": "cocoa_powder",
+        "foodName": "Какао-порошок натуральный без сахара",
+        "grams": 12.0
+      },
+      {
+        "foodId": "coconut_flakes",
+        "foodName": "Кокосовая стружка",
+        "grams": 15.0
+      }
+    ],
+    "steps": [
+      "Измельчите финики и овсянку в блендере, добавьте арахисовую пасту и какао.",
+      "Скатайте 12 шариков и обваляйте в кокосовой стружке.",
+      "Охладите 30 минут."
+    ],
+    "substitutions": [
+      "Вместо кокосовой стружки можно использовать кунжут."
+    ],
+    "allergens": [
+      "gluten",
+      "peanuts"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 244.7,
+    "proteinPerServing": 6.9,
+    "fatPerServing": 10.3,
+    "carbsPerServing": 31.8,
+    "fiberPerServing": 5.6,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chocolate_protein_dessert.jpg"
+  },
+  {
+    "id": "rec_des_yogurt_bark_berries",
+    "name": "Замороженный йогуртовый барк с ягодами и орехами",
+    "categories": [
+      "dessert",
+      "snack",
+      "highProtein",
+      "simple",
+      "meatless"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 10,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "greek_yogurt_2",
+        "foodName": "Греческий йогурт натуральный 2%",
+        "grams": 300.0
+      },
+      {
+        "foodId": "honey",
+        "foodName": "Мёд натуральный",
+        "grams": 20.0
+      },
+      {
+        "foodId": "strawberries",
+        "foodName": "Клубника",
+        "grams": 80.0
+      },
+      {
+        "foodId": "blueberries",
+        "foodName": "Черника / Голубика",
+        "grams": 60.0
+      },
+      {
+        "foodId": "almonds",
+        "foodName": "Миндаль",
+        "grams": 20.0
+      }
+    ],
+    "steps": [
+      "Смешайте греческий йогурт с мёдом и распределите тонким слоем на пергаменте.",
+      "Посыпьте ягодами и миндалём, заморозьте на 2–3 часа и разломайте на кусочки."
+    ],
+    "substitutions": [
+      "Мёд можно опустить или заменить банановыми слайсами."
+    ],
+    "allergens": [
+      "dairy",
+      "treeNuts"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 217.6,
+    "proteinPerServing": 16.1,
+    "fatPerServing": 8.2,
+    "carbsPerServing": 20.3,
+    "fiberPerServing": 2.8,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_berry_parfait_dessert.jpg"
+  },
+  {
+    "id": "rec_des_ricotta_cocoa_cream",
+    "name": "Шоколадный крем из рикотты с бананом",
+    "categories": [
+      "dessert",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "cheese_ricotta",
+        "foodName": "Сыр Рикотта",
+        "grams": 140.0
+      },
+      {
+        "foodId": "cocoa_powder",
+        "foodName": "Какао-порошок натуральный без сахара",
+        "grams": 10.0
+      },
+      {
+        "foodId": "banana_peeled",
+        "foodName": "Банан (без кожуры)",
+        "grams": 90.0
+      },
+      {
+        "foodId": "hazelnuts",
+        "foodName": "Фундук",
+        "grams": 12.0
+      }
+    ],
+    "steps": [
+      "Взбейте рикотту, половину банана и какао блендером до гладкого крема.",
+      "Украсьте оставшимся бананом и дроблёным фундуком."
+    ],
+    "substitutions": [
+      "Рикотту легко заменить мягким творогом."
+    ],
+    "allergens": [
+      "dairy",
+      "treeNuts"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 421.9,
+    "proteinPerServing": 20.6,
+    "fatPerServing": 27.1,
+    "carbsPerServing": 26.3,
+    "fiberPerServing": 6.8,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_chocolate_protein_dessert.jpg"
+  },
+  {
+    "id": "rec_des_protein_waffles_oat",
+    "name": "Домашние овсяно-творожные вафли",
+    "categories": [
+      "dessert",
+      "breakfast",
+      "highProtein",
+      "meatless",
+      "mealPrep"
+    ],
+    "servings": 2,
+    "prepTimeMinutes": 15,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "tvorog_5",
+        "foodName": "Творог 5%",
+        "grams": 180.0
+      },
+      {
+        "foodId": "oats_rolled_dry",
+        "foodName": "Овсяные хлопья (Геркулес, сухие)",
+        "grams": 80.0
+      },
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 120.0
+      },
+      {
+        "foodId": "milk_1_5",
+        "foodName": "Молоко 1.5%",
+        "grams": 60.0
+      },
+      {
+        "foodId": "blueberries",
+        "foodName": "Черника / Голубика",
+        "grams": 80.0
+      }
+    ],
+    "steps": [
+      "Взбейте творог, яйца, молоко и овсяные хлопья в однородное тесто.",
+      "Выпекайте в вафельнице 4–5 минут и подавайте с голубикой."
+    ],
+    "substitutions": [
+      "Можно пожарить на сковороде как оладьи, если нет вафельницы."
+    ],
+    "allergens": [
+      "dairy",
+      "eggs",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein"
+    ],
+    "kcalPerServing": 379.9,
+    "proteinPerServing": 29.2,
+    "fatPerServing": 14.4,
+    "carbsPerServing": 33.0,
+    "fiberPerServing": 4.2,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_syrniki_berries.jpg"
+  },
+  {
+    "id": "rec_des_coconut_pineapple_parfait",
+    "name": "Творожное парфе с ананасом и кокосом",
+    "categories": [
+      "dessert",
+      "highProtein",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "tvorog_2",
+        "foodName": "Творог 2%",
+        "grams": 160.0
+      },
+      {
+        "foodId": "greek_yogurt_2",
+        "foodName": "Греческий йогурт натуральный 2%",
+        "grams": 70.0
+      },
+      {
+        "foodId": "pineapple_fresh",
+        "foodName": "Ананас",
+        "grams": 120.0
+      },
+      {
+        "foodId": "coconut_flakes",
+        "foodName": "Кокосовая стружка",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Соедините творог и йогурт, выложите слоями с кусочками ананаса.",
+      "Посыпьте кокосовой стружкой."
+    ],
+    "substitutions": [
+      "Ананас можно заменить персиком или грушей."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 337.0,
+    "proteinPerServing": 36.4,
+    "fatPerServing": 11.2,
+    "carbsPerServing": 22.6,
+    "fiberPerServing": 3.3,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_berry_parfait_dessert.jpg"
+  },
+  {
+    "id": "rec_sm_classic_whey_banana",
+    "name": "Посттренировочный шейк: протеин, молоко и банан",
+    "categories": [
+      "smoothie",
+      "highProtein",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "whey_protein",
+        "foodName": "Сывороточный протеин (порошок)",
+        "grams": 30.0
+      },
+      {
+        "foodId": "milk_1_5",
+        "foodName": "Молоко 1.5%",
+        "grams": 300.0
+      },
+      {
+        "foodId": "banana_peeled",
+        "foodName": "Банан (без кожуры)",
+        "grams": 120.0
+      }
+    ],
+    "steps": [
+      "Взбейте все ингредиенты в блендере 30 секунд до однородной пенки."
+    ],
+    "substitutions": [
+      "Молоко 1.5% можно заменить соевым или овсяным напитком."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 352.8,
+    "proteinPerServing": 33.7,
+    "fatPerServing": 6.4,
+    "carbsPerServing": 42.4,
+    "fiberPerServing": 3.1,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_sm_oat_mass_gainer",
+    "name": "Домашний питательный гейнер с овсянкой и арахисовой пастой",
+    "categories": [
+      "smoothie",
+      "highProtein",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 4,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "milk_2_5",
+        "foodName": "Молоко 2.5%",
+        "grams": 300.0
+      },
+      {
+        "foodId": "oats_rolled_dry",
+        "foodName": "Овсяные хлопья (Геркулес, сухие)",
+        "grams": 50.0
+      },
+      {
+        "foodId": "banana_peeled",
+        "foodName": "Банан (без кожуры)",
+        "grams": 120.0
+      },
+      {
+        "foodId": "peanut_butter",
+        "foodName": "Арахисовая паста без сахара",
+        "grams": 20.0
+      },
+      {
+        "foodId": "whey_protein",
+        "foodName": "Сывороточный протеин (порошок)",
+        "grams": 30.0
+      }
+    ],
+    "steps": [
+      "Измельчите в блендере овсяные хлопья с молоком, затем добавьте банан, арахисовую пасту и протеин."
+    ],
+    "substitutions": [
+      "Без протеина можно использовать 150 г мягкого творога."
+    ],
+    "allergens": [
+      "dairy",
+      "gluten",
+      "peanuts"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein"
+    ],
+    "kcalPerServing": 676.4,
+    "proteinPerServing": 44.6,
+    "fatPerServing": 22.4,
+    "carbsPerServing": 75.7,
+    "fiberPerServing": 8.3,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_sm_green_spinach_kiwi",
+    "name": "Зелёный витаминный смузи со шпинатом, киви и йогуртом",
+    "categories": [
+      "smoothie",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 4,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "spinach_fresh",
+        "foodName": "Шпинат свежий",
+        "grams": 50.0
+      },
+      {
+        "foodId": "kiwi_peeled",
+        "foodName": "Киви",
+        "grams": 120.0
+      },
+      {
+        "foodId": "banana_peeled",
+        "foodName": "Банан (без кожуры)",
+        "grams": 90.0
+      },
+      {
+        "foodId": "greek_yogurt_2",
+        "foodName": "Греческий йогурт натуральный 2%",
+        "grams": 120.0
+      },
+      {
+        "foodId": "water_drinking",
+        "foodName": "Вода питьевая",
+        "grams": 120.0
+      }
+    ],
+    "steps": [
+      "Сложите все компоненты в чашу блендера и взбейте до однородности."
+    ],
+    "substitutions": [
+      "Киви можно заменить зелёным яблоком."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 227.2,
+    "proteinPerServing": 14.2,
+    "fatPerServing": 3.3,
+    "carbsPerServing": 34.5,
+    "fiberPerServing": 7.0,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_sm_kefir_berry_tvorog",
+    "name": "Ягодный белковый коктейль на кефире с творогом",
+    "categories": [
+      "smoothie",
+      "highProtein",
+      "budget",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "kefir_2_5",
+        "foodName": "Кефир 2.5%",
+        "grams": 250.0
+      },
+      {
+        "foodId": "tvorog_2",
+        "foodName": "Творог 2%",
+        "grams": 120.0
+      },
+      {
+        "foodId": "strawberries",
+        "foodName": "Клубника",
+        "grams": 120.0
+      },
+      {
+        "foodId": "honey",
+        "foodName": "Мёд натуральный",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Взбейте кефир, творог, клубнику и мёд в блендере 40 секунд."
+    ],
+    "substitutions": [
+      "Клубнику можно заменить чёрной смородиной или вишней."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 326.1,
+    "proteinPerServing": 29.7,
+    "fatPerServing": 9.0,
+    "carbsPerServing": 29.0,
+    "fiberPerServing": 2.4,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_sm_choco_cherry_protein",
+    "name": "Шоколадно-вишнёвый протеиновый смузи",
+    "categories": [
+      "smoothie",
+      "highProtein",
+      "dessert",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "whey_protein",
+        "foodName": "Сывороточный протеин (порошок)",
+        "grams": 30.0
+      },
+      {
+        "foodId": "cocoa_powder",
+        "foodName": "Какао-порошок натуральный без сахара",
+        "grams": 8.0
+      },
+      {
+        "foodId": "sour_cherry_frozen",
+        "foodName": "Вишня замороженная",
+        "grams": 100.0
+      },
+      {
+        "foodId": "milk_1_5",
+        "foodName": "Молоко 1.5%",
+        "grams": 250.0
+      }
+    ],
+    "steps": [
+      "Взбейте молоко, какао, замороженную вишню и протеин до текстуры густого милкшейка."
+    ],
+    "substitutions": [
+      "Можно добавить 5 г семян чиа для густоты."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 292.2,
+    "proteinPerServing": 33.3,
+    "fatPerServing": 6.5,
+    "carbsPerServing": 25.5,
+    "fiberPerServing": 4.3,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_sm_vegan_soy_berry",
+    "name": "Растительный белковый смузи на соевом молоке",
+    "categories": [
+      "smoothie",
+      "highProtein",
+      "meatless",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "soy_protein_isolate",
+        "foodName": "Соевый протеин (изолят)",
+        "grams": 30.0
+      },
+      {
+        "foodId": "soy_milk",
+        "foodName": "Соевый напиток без сахара",
+        "grams": 250.0
+      },
+      {
+        "foodId": "raspberries",
+        "foodName": "Малина",
+        "grams": 100.0
+      },
+      {
+        "foodId": "banana_peeled",
+        "foodName": "Банан (без кожуры)",
+        "grams": 90.0
+      }
+    ],
+    "steps": [
+      "Взбейте соевый напиток, изолят, малину и банан до гладкости."
+    ],
+    "substitutions": [
+      "Малину замените черникой или смородиной."
+    ],
+    "allergens": [
+      "soy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 322.6,
+    "proteinPerServing": 35.5,
+    "fatPerServing": 5.7,
+    "carbsPerServing": 32.3,
+    "fiberPerServing": 7.3,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_sm_citrus_grapefruit_ginger",
+    "name": "Освежающий апельсиново-грейпфрутовый смузи",
+    "categories": [
+      "smoothie",
+      "simple",
+      "meatless",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "orange_peeled",
+        "foodName": "Апельсин",
+        "grams": 160.0
+      },
+      {
+        "foodId": "grapefruit",
+        "foodName": "Грейпфрут",
+        "grams": 140.0
+      },
+      {
+        "foodId": "carrot_fresh",
+        "foodName": "Морковь свежая",
+        "grams": 80.0
+      },
+      {
+        "foodId": "water_drinking",
+        "foodName": "Вода питьевая",
+        "grams": 100.0
+      }
+    ],
+    "steps": [
+      "Очистите цитрусовые от плёнок и косточек, взбейте с морковью и водой в мощном блендере."
+    ],
+    "substitutions": [
+      "Грейпфрут можно заменить мандаринами."
+    ],
+    "allergens": [],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 145.8,
+    "proteinPerServing": 3.5,
+    "fatPerServing": 0.7,
+    "carbsPerServing": 27.6,
+    "fiberPerServing": 8.0,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_sm_mango_yogurt_lassi",
+    "name": "Манговый протеиновый ласси",
+    "categories": [
+      "smoothie",
+      "highProtein",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 4,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "mango_fresh",
+        "foodName": "Манго",
+        "grams": 150.0
+      },
+      {
+        "foodId": "greek_yogurt_2",
+        "foodName": "Греческий йогурт натуральный 2%",
+        "grams": 180.0
+      },
+      {
+        "foodId": "milk_1_5",
+        "foodName": "Молоко 1.5%",
+        "grams": 100.0
+      },
+      {
+        "foodId": "whey_protein",
+        "foodName": "Сывороточный протеин (порошок)",
+        "grams": 20.0
+      }
+    ],
+    "steps": [
+      "Взбейте спелое манго, греческий йогурт, молоко и протеин."
+    ],
+    "substitutions": [
+      "Манго можно заменить спелым персиком."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 328.8,
+    "proteinPerServing": 36.0,
+    "fatPerServing": 6.7,
+    "carbsPerServing": 32.4,
+    "fiberPerServing": 2.4,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_sm_cranberry_oat_recovery",
+    "name": "Восстанавливающий смузи с клюквой, бананом и ряженкой",
+    "categories": [
+      "smoothie",
+      "budget",
+      "meatless",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 4,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "ryazhenka_2_5",
+        "foodName": "Ряженка 2.5%",
+        "grams": 250.0
+      },
+      {
+        "foodId": "cranberries",
+        "foodName": "Клюква",
+        "grams": 50.0
+      },
+      {
+        "foodId": "banana_peeled",
+        "foodName": "Банан (без кожуры)",
+        "grams": 110.0
+      },
+      {
+        "foodId": "oats_rolled_dry",
+        "foodName": "Овсяные хлопья (Геркулес, сухие)",
+        "grams": 25.0
+      }
+    ],
+    "steps": [
+      "Взбейте все компоненты до кремового состояния."
+    ],
+    "substitutions": [
+      "Клюкву можно заменить чёрной смородиной."
+    ],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian"
+    ],
+    "kcalPerServing": 334.9,
+    "proteinPerServing": 11.8,
+    "fatPerServing": 8.2,
+    "carbsPerServing": 52.3,
+    "fiberPerServing": 6.5,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_sm_apple_celery_flax",
+    "name": "Клетчатка-смузи с яблоком, сельдереем и семенами льна",
+    "categories": [
+      "smoothie",
+      "simple",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 4,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "apple_fresh",
+        "foodName": "Яблоко свежее",
+        "grams": 170.0
+      },
+      {
+        "foodId": "celery_stalk",
+        "foodName": "Сельдерей стебель",
+        "grams": 80.0
+      },
+      {
+        "foodId": "flax_seeds",
+        "foodName": "Семена льна",
+        "grams": 12.0
+      },
+      {
+        "foodId": "kefir_1",
+        "foodName": "Кефир 1%",
+        "grams": 200.0
+      }
+    ],
+    "steps": [
+      "Смешайте нарезанное яблоко, сельдерей, лён и кефир в блендере."
+    ],
+    "substitutions": [
+      "Кефир можно заменить питьевой водой с соком лимона."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 234.4,
+    "proteinPerServing": 9.6,
+    "fatPerServing": 7.8,
+    "carbsPerServing": 26.5,
+    "fiberPerServing": 8.8,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_sm_plum_cinnamon_yogurt",
+    "name": "Сливовый смузи с корицей и питьевым йогуртом",
+    "categories": [
+      "smoothie",
+      "simple",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "plum_fresh",
+        "foodName": "Слива",
+        "grams": 140.0
+      },
+      {
+        "foodId": "yogurt_drinking_plain",
+        "foodName": "Йогурт питьевой натуральный 1.5%",
+        "grams": 250.0
+      },
+      {
+        "foodId": "cinnamon_ground",
+        "foodName": "Корица молотая",
+        "grams": 2.0
+      },
+      {
+        "foodId": "oat_bran",
+        "foodName": "Овсяные отруби",
+        "grams": 15.0
+      }
+    ],
+    "steps": [
+      "Удалите косточки из слив и взбейте их с йогуртом, отрубями и корицей."
+    ],
+    "substitutions": [
+      "Сливы замените грушей."
+    ],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian"
+    ],
+    "kcalPerServing": 230.6,
+    "proteinPerServing": 11.8,
+    "fatPerServing": 5.2,
+    "carbsPerServing": 37.6,
+    "fiberPerServing": 5.6,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_sm_coffee_banana_protein",
+    "name": "Утренний бананово-овсяный шейк с какао",
+    "categories": [
+      "smoothie",
+      "highProtein",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "milk_1_5",
+        "foodName": "Молоко 1.5%",
+        "grams": 250.0
+      },
+      {
+        "foodId": "whey_protein",
+        "foodName": "Сывороточный протеин (порошок)",
+        "grams": 30.0
+      },
+      {
+        "foodId": "banana_peeled",
+        "foodName": "Банан (без кожуры)",
+        "grams": 100.0
+      },
+      {
+        "foodId": "cocoa_powder",
+        "foodName": "Какао-порошок натуральный без сахара",
+        "grams": 6.0
+      },
+      {
+        "foodId": "oats_rolled_dry",
+        "foodName": "Овсяные хлопья (Геркулес, сухие)",
+        "grams": 30.0
+      }
+    ],
+    "steps": [
+      "Взбейте все ингредиенты с парой кубиков льда."
+    ],
+    "substitutions": [
+      "Молоко 1.5% замените овсяным напитком."
+    ],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein"
+    ],
+    "kcalPerServing": 432.3,
+    "proteinPerServing": 36.9,
+    "fatPerServing": 8.2,
+    "carbsPerServing": 55.0,
+    "fiberPerServing": 7.0,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_extra_01",
+    "name": "Куриное филе с бурым рисом и огурцами",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "budget",
+      "mealPrep",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 25,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chicken_breast_raw",
+        "foodName": "Куриная грудка (филе без кожи)",
+        "grams": 180.0
+      },
+      {
+        "foodId": "brown_rice_dry",
+        "foodName": "Рис бурый (сухой)",
+        "grams": 70.0
+      },
+      {
+        "foodId": "cucumber_fresh",
+        "foodName": "Огурцы свежие",
+        "grams": 130.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 6.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 510.5,
+    "proteinPerServing": 48.7,
+    "fatPerServing": 11.1,
+    "carbsPerServing": 55.0,
+    "fiberPerServing": 3.8,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_turkey_rice_veg.jpg"
+  },
+  {
+    "id": "rec_extra_02",
+    "name": "Треска с картофелем и квашеной капустой",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 25,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "cod_fillet",
+        "foodName": "Треска (филе)",
+        "grams": 200.0
+      },
+      {
+        "foodId": "potato_raw",
+        "foodName": "Картофель свежий",
+        "grams": 200.0
+      },
+      {
+        "foodId": "sauerkraut",
+        "foodName": "Капуста квашеная",
+        "grams": 120.0
+      },
+      {
+        "foodId": "sunflower_oil",
+        "foodName": "Масло подсолнечное",
+        "grams": 6.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "fish"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 386.7,
+    "proteinPerServing": 41.6,
+    "fatPerServing": 8.3,
+    "carbsPerServing": 35.2,
+    "fiberPerServing": 5.4,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_white_fish_broccoli.jpg"
+  },
+  {
+    "id": "rec_extra_03",
+    "name": "Индейка с макаронами и болгарским перцем",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "mealPrep"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 22,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "turkey_breast",
+        "foodName": "Филе грудки индейки",
+        "grams": 170.0
+      },
+      {
+        "foodId": "pasta_durum_dry",
+        "foodName": "Макароны из твёрдых сортов (сухие)",
+        "grams": 75.0
+      },
+      {
+        "foodId": "bell_pepper",
+        "foodName": "Перец болгарский сладкий",
+        "grams": 120.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 6.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 520.2,
+    "proteinPerServing": 51.2,
+    "fatPerServing": 8.8,
+    "carbsPerServing": 59.2,
+    "fiberPerServing": 4.4,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_beef_pasta.jpg"
+  },
+  {
+    "id": "rec_extra_04",
+    "name": "Говядина с перловкой и томатами",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "mealPrep"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 45,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "beef_lean_sirloin",
+        "foodName": "Говядина постная (вырезка)",
+        "grams": 160.0
+      },
+      {
+        "foodId": "pearl_barley_dry",
+        "foodName": "Перловая крупа (сухая)",
+        "grams": 70.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 140.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 6.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 557.8,
+    "proteinPerServing": 43.6,
+    "fatPerServing": 18.4,
+    "carbsPerServing": 52.0,
+    "fiberPerServing": 7.4,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
+  },
+  {
+    "id": "rec_extra_05",
+    "name": "Творог 5% со сметаной и чёрной смородиной",
+    "categories": [
+      "breakfast",
+      "snack",
+      "highProtein",
+      "simple",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "tvorog_5",
+        "foodName": "Творог 5%",
+        "grams": 180.0
+      },
+      {
+        "foodId": "smetana_15",
+        "foodName": "Сметана 15%",
+        "grams": 30.0
+      },
+      {
+        "foodId": "currant_black",
+        "foodName": "Смородина чёрная",
+        "grams": 80.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 301.6,
+    "proteinPerServing": 32.5,
+    "fatPerServing": 13.8,
+    "carbsPerServing": 10.2,
+    "fiberPerServing": 3.8,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
+  },
+  {
+    "id": "rec_extra_06",
+    "name": "Яичница-глазунья из 3 яиц с ржаным тостом и томатами",
+    "categories": [
+      "breakfast",
+      "simple",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 8,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 180.0
+      },
+      {
+        "foodId": "rye_bread",
+        "foodName": "Хлеб ржаной",
+        "grams": 45.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 130.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 5.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "eggs",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 449.1,
+    "proteinPerServing": 27.3,
+    "fatPerServing": 26.5,
+    "carbsPerServing": 25.6,
+    "fiberPerServing": 4.3,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_avocado_egg_toast.jpg"
+  },
+  {
+    "id": "rec_extra_07",
+    "name": "Овсянка на воде с яблоком, корицей и грецким орехом",
+    "categories": [
+      "breakfast",
+      "budget",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 10,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "oats_rolled_dry",
+        "foodName": "Овсяные хлопья (Геркулес, сухие)",
+        "grams": 65.0
+      },
+      {
+        "foodId": "water_drinking",
+        "foodName": "Вода питьевая",
+        "grams": 220.0
+      },
+      {
+        "foodId": "apple_fresh",
+        "foodName": "Яблоко свежее",
+        "grams": 150.0
+      },
+      {
+        "foodId": "walnuts",
+        "foodName": "Грецкий орех",
+        "grams": 15.0
+      },
+      {
+        "foodId": "cinnamon_ground",
+        "foodName": "Корица молотая",
+        "grams": 2.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "gluten",
+      "treeNuts"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 402.3,
+    "proteinPerServing": 11.0,
+    "fatPerServing": 14.4,
+    "carbsPerServing": 56.5,
+    "fiberPerServing": 10.9,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_oatmeal_berries.jpg"
+  },
+  {
+    "id": "rec_extra_08",
+    "name": "Гречка с шампиньонами и луком",
+    "categories": [
+      "lunch",
+      "dinner",
+      "budget",
+      "meatless",
+      "mealPrep"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 20,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "buckwheat_dry",
+        "foodName": "Гречневая крупа (сухая)",
+        "grams": 75.0
+      },
+      {
+        "foodId": "champignons",
+        "foodName": "Шампиньоны свежие",
+        "grams": 180.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 70.0
+      },
+      {
+        "foodId": "sunflower_oil",
+        "foodName": "Масло подсолнечное",
+        "grams": 8.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 384.0,
+    "proteinPerServing": 18.2,
+    "fatPerServing": 12.4,
+    "carbsPerServing": 52.5,
+    "fiberPerServing": 12.4,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
+  },
+  {
+    "id": "rec_extra_09",
+    "name": "Запечённая форель с рисом басмати и брокколи",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "mealPrep"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 25,
+    "budgetTier": "premium",
+    "ingredients": [
+      {
+        "foodId": "trout_fillet",
+        "foodName": "Форель радужная",
+        "grams": 160.0
+      },
+      {
+        "foodId": "rice_basmati_dry",
+        "foodName": "Рис Басмати (сухой)",
+        "grams": 65.0
+      },
+      {
+        "foodId": "broccoli_fresh",
+        "foodName": "Брокколи",
+        "grams": 150.0
+      },
+      {
+        "foodId": "lemon_juice",
+        "foodName": "Лимонный сок",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "fish"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 505.0,
+    "proteinPerServing": 41.0,
+    "fatPerServing": 10.9,
+    "carbsPerServing": 60.9,
+    "fiberPerServing": 4.9,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_salmon_potato.jpg"
+  },
+  {
+    "id": "rec_extra_10",
+    "name": "Тилапия с булгуром и шпинатом",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 20,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "tilapia_fillet",
+        "foodName": "Тилапия (филе)",
+        "grams": 190.0
+      },
+      {
+        "foodId": "bulgur_dry",
+        "foodName": "Булгур (сухой)",
+        "grams": 65.0
+      },
+      {
+        "foodId": "spinach_fresh",
+        "foodName": "Шпинат свежий",
+        "grams": 60.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 7.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "fish",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 480.4,
+    "proteinPerServing": 47.9,
+    "fatPerServing": 11.3,
+    "carbsPerServing": 50.5,
+    "fiberPerServing": 9.4,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_white_fish_broccoli.jpg"
+  },
+  {
+    "id": "rec_extra_11",
+    "name": "Тунец с красной фасолью, кукурузой и луком",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "simple",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "tuna_canned_water",
+        "foodName": "Тунец консервированный в собственном соку",
+        "grams": 130.0
+      },
+      {
+        "foodId": "red_beans_cooked",
+        "foodName": "Фасоль красная отварная / консерв.",
+        "grams": 120.0
+      },
+      {
+        "foodId": "corn_canned",
+        "foodName": "Кукуруза консервированная",
+        "grams": 70.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 40.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 7.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "fish"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 415.7,
+    "proteinPerServing": 41.2,
+    "fatPerServing": 9.4,
+    "carbsPerServing": 42.2,
+    "fiberPerServing": 10.3,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_tuna_quinoa_bowl.jpg"
+  },
+  {
+    "id": "rec_extra_12",
+    "name": "Салат с кальмарами, яйцом и свежим огурцом",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "simple",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 12,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "squid_fillet",
+        "foodName": "Кальмар (филе)",
+        "grams": 170.0
+      },
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 120.0
+      },
+      {
+        "foodId": "cucumber_fresh",
+        "foodName": "Огурцы свежие",
+        "grams": 120.0
+      },
+      {
+        "foodId": "smetana_15",
+        "foodName": "Сметана 15%",
+        "grams": 30.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy",
+      "eggs",
+      "shellfish"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 420.4,
+    "proteinPerServing": 47.6,
+    "fatPerServing": 22.2,
+    "carbsPerServing": 7.5,
+    "fiberPerServing": 1.2,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_seafood_plate.jpg"
+  },
+  {
+    "id": "rec_extra_13",
+    "name": "Говяжья печень тушёная со сметаной и картофелем",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "budget",
+      "mealPrep"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 30,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "beef_liver",
+        "foodName": "Печень говяжья",
+        "grams": 170.0
+      },
+      {
+        "foodId": "potato_raw",
+        "foodName": "Картофель свежий",
+        "grams": 220.0
+      },
+      {
+        "foodId": "smetana_15",
+        "foodName": "Сметана 15%",
+        "grams": 35.0
+      },
+      {
+        "foodId": "onion_yellow",
+        "foodName": "Лук репчатый",
+        "grams": 60.0
+      },
+      {
+        "foodId": "sunflower_oil",
+        "foodName": "Масло подсолнечное",
+        "grams": 6.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 520.5,
+    "proteinPerServing": 36.6,
+    "fatPerServing": 18.5,
+    "carbsPerServing": 51.1,
+    "fiberPerServing": 4.9,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_meatballs_mash.jpg"
+  },
+  {
+    "id": "rec_extra_14",
+    "name": "Филе индейки с цветной капустой и сыром",
+    "categories": [
+      "dinner",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 25,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "turkey_breast",
+        "foodName": "Филе грудки индейки",
+        "grams": 180.0
+      },
+      {
+        "foodId": "cauliflower",
+        "foodName": "Цветная капуста",
+        "grams": 220.0
+      },
+      {
+        "foodId": "cheese_mozzarella_light",
+        "foodName": "Моцарелла лёгкая",
+        "grams": 35.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 6.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 375.7,
+    "proteinPerServing": 55.2,
+    "fatPerServing": 13.3,
+    "carbsPerServing": 11.7,
+    "fiberPerServing": 4.4,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_turkey_rice_veg.jpg"
+  },
+  {
+    "id": "rec_extra_15",
+    "name": "Лаваш с творогом, зеленью и сулугуни",
+    "categories": [
+      "breakfast",
+      "snack",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 8,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "lavash_thin",
+        "foodName": "Лаваш тонкий армянский",
+        "grams": 60.0
+      },
+      {
+        "foodId": "tvorog_5",
+        "foodName": "Творог 5%",
+        "grams": 120.0
+      },
+      {
+        "foodId": "cheese_suluguni",
+        "foodName": "Сыр Сулугуни",
+        "grams": 30.0
+      },
+      {
+        "foodId": "green_onion",
+        "foodName": "Лук зелёный и зелень",
+        "grams": 20.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein"
+    ],
+    "kcalPerServing": 377.8,
+    "proteinPerServing": 31.8,
+    "fatPerServing": 13.2,
+    "carbsPerServing": 32.4,
+    "fiberPerServing": 1.6,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_lavash_wrap.jpg"
+  },
+  {
+    "id": "rec_extra_16",
+    "name": "Пшённая каша на молоке с тыквой",
+    "categories": [
+      "breakfast",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 25,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "millet_dry",
+        "foodName": "Пшено (сухое)",
+        "grams": 60.0
+      },
+      {
+        "foodId": "milk_2_5",
+        "foodName": "Молоко 2.5%",
+        "grams": 200.0
+      },
+      {
+        "foodId": "pumpkin_fresh",
+        "foodName": "Тыква свежая",
+        "grams": 150.0
+      },
+      {
+        "foodId": "butter_82",
+        "foodName": "Масло сливочное 82.5%",
+        "grams": 5.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 387.2,
+    "proteinPerServing": 14.2,
+    "fatPerServing": 11.3,
+    "carbsPerServing": 56.1,
+    "fiberPerServing": 5.2,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_oatmeal_berries.jpg"
+  },
+  {
+    "id": "rec_extra_17",
+    "name": "Салат «Греческий» с брынзой и оливками",
+    "categories": [
+      "dinner",
+      "meatless",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 8,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 150.0
+      },
+      {
+        "foodId": "cucumber_fresh",
+        "foodName": "Огурцы свежие",
+        "grams": 150.0
+      },
+      {
+        "foodId": "bell_pepper",
+        "foodName": "Перец болгарский сладкий",
+        "grams": 100.0
+      },
+      {
+        "foodId": "cheese_feta",
+        "foodName": "Сыр Фета / Брынза",
+        "grams": 50.0
+      },
+      {
+        "foodId": "olives_canned",
+        "foodName": "Оливки без косточки",
+        "grams": 30.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 332.9,
+    "proteinPerServing": 11.5,
+    "fatPerServing": 24.4,
+    "carbsPerServing": 17.6,
+    "fiberPerServing": 6.3,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_fresh_protein_salad.jpg"
+  },
+  {
+    "id": "rec_extra_18",
+    "name": "Тофу с рисовой лапшой и стручковой фасолью",
+    "categories": [
+      "lunch",
+      "dinner",
+      "meatless",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 15,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "tofu_firm",
+        "foodName": "Тофу твёрдый",
+        "grams": 160.0
+      },
+      {
+        "foodId": "rice_noodles_dry",
+        "foodName": "Рисовая лапша (сухая)",
+        "grams": 65.0
+      },
+      {
+        "foodId": "green_beans_frozen",
+        "foodName": "Стручковая фасоль",
+        "grams": 150.0
+      },
+      {
+        "foodId": "soy_sauce",
+        "foodName": "Соевый соус классический",
+        "grams": 15.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 7.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "gluten",
+      "soy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 544.9,
+    "proteinPerServing": 28.2,
+    "fatPerServing": 18.1,
+    "carbsPerServing": 63.9,
+    "fiberPerServing": 7.1,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_soba_noodles.jpg"
+  },
+  {
+    "id": "rec_extra_19",
+    "name": "Омлет с брокколи и куриным бедром",
+    "categories": [
+      "breakfast",
+      "dinner",
+      "highProtein"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 15,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 120.0
+      },
+      {
+        "foodId": "egg_white",
+        "foodName": "Яичный белок",
+        "grams": 70.0
+      },
+      {
+        "foodId": "chicken_thigh_skinless",
+        "foodName": "Бедро куриное без кожи",
+        "grams": 100.0
+      },
+      {
+        "foodId": "broccoli_frozen",
+        "foodName": "Брокколи замороженная",
+        "grams": 120.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "eggs"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 422.0,
+    "proteinPerServing": 46.0,
+    "fatPerServing": 23.6,
+    "carbsPerServing": 7.6,
+    "fiberPerServing": 3.1,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_omelet_spinach.jpg"
+  },
+  {
+    "id": "rec_extra_20",
+    "name": "Кефир 2.5% с бананом и тыквенными семечками",
+    "categories": [
+      "snack",
+      "simple",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "kefir_2_5",
+        "foodName": "Кефир 2.5%",
+        "grams": 250.0
+      },
+      {
+        "foodId": "banana_peeled",
+        "foodName": "Банан (без кожуры)",
+        "grams": 110.0
+      },
+      {
+        "foodId": "pumpkin_seeds",
+        "foodName": "Тыквенные семечки",
+        "grams": 15.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 314.2,
+    "proteinPerServing": 13.0,
+    "fatPerServing": 13.9,
+    "carbsPerServing": 34.7,
+    "fiberPerServing": 3.8,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
+  },
+  {
+    "id": "rec_extra_21",
+    "name": "Бутерброд на цельнозерновом хлебе с хумусом и авокадо",
+    "categories": [
+      "snack",
+      "breakfast",
+      "meatless",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "whole_grain_bread",
+        "foodName": "Хлеб цельнозерновой",
+        "grams": 80.0
+      },
+      {
+        "foodId": "hummus",
+        "foodName": "Хумус классический",
+        "grams": 60.0
+      },
+      {
+        "foodId": "avocado_fresh",
+        "foodName": "Авокадо (мякоть)",
+        "grams": 60.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 80.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "gluten",
+      "sesame"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "vegan",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 409.2,
+    "proteinPerServing": 15.2,
+    "fatPerServing": 17.5,
+    "carbsPerServing": 47.0,
+    "fiberPerServing": 14.2,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_hummus_veggies.jpg"
+  },
+  {
+    "id": "rec_extra_22",
+    "name": "Утиная грудка запечённая с грушей и салатом",
+    "categories": [
+      "dinner",
+      "highProtein"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 30,
+    "budgetTier": "premium",
+    "ingredients": [
+      {
+        "foodId": "duck_breast_skinless",
+        "foodName": "Утиная грудка без кожи",
+        "grams": 170.0
+      },
+      {
+        "foodId": "pear_fresh",
+        "foodName": "Груша свежая",
+        "grams": 140.0
+      },
+      {
+        "foodId": "iceberg_lettuce",
+        "foodName": "Салат Айсберг / Листовой салат",
+        "grams": 100.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 5.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 333.1,
+    "proteinPerServing": 35.5,
+    "fatPerServing": 12.8,
+    "carbsPerServing": 16.4,
+    "fiberPerServing": 5.1,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_fresh_protein_salad.jpg"
+  },
+  {
+    "id": "rec_extra_23",
+    "name": "Креветки с рисом басмати и зелёным горошком",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 18,
+    "budgetTier": "premium",
+    "ingredients": [
+      {
+        "foodId": "shrimp_boiled",
+        "foodName": "Креветки отварные очищенные",
+        "grams": 160.0
+      },
+      {
+        "foodId": "rice_basmati_dry",
+        "foodName": "Рис Басмати (сухой)",
+        "grams": 70.0
+      },
+      {
+        "foodId": "green_peas_frozen",
+        "foodName": "Зелёный горошек",
+        "grams": 100.0
+      },
+      {
+        "foodId": "butter_82",
+        "foodName": "Масло сливочное 82.5%",
+        "grams": 5.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy",
+      "shellfish"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 514.0,
+    "proteinPerServing": 43.5,
+    "fatPerServing": 7.2,
+    "carbsPerServing": 69.1,
+    "fiberPerServing": 6.1,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_seafood_plate.jpg"
+  },
+  {
+    "id": "rec_extra_24",
+    "name": "Свиная вырезка с картофелем и солёным огурцом",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 30,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "pork_tenderloin",
+        "foodName": "Свиная вырезка нежирная",
+        "grams": 170.0
+      },
+      {
+        "foodId": "potato_raw",
+        "foodName": "Картофель свежий",
+        "grams": 220.0
+      },
+      {
+        "foodId": "pickles_cucumber",
+        "foodName": "Огурцы солёные / маринованные",
+        "grams": 80.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 6.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 475.9,
+    "proteinPerServing": 40.6,
+    "fatPerServing": 17.7,
+    "carbsPerServing": 37.5,
+    "fiberPerServing": 4.0,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_turkey_rice_veg.jpg"
+  },
+  {
+    "id": "rec_extra_25",
+    "name": "Творог 0.5% с греческим йогуртом и клубникой",
+    "categories": [
+      "snack",
+      "dessert",
+      "highProtein",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "tvorog_0",
+        "foodName": "Творог обезжиренный 0.5%",
+        "grams": 180.0
+      },
+      {
+        "foodId": "greek_yogurt_2",
+        "foodName": "Греческий йогурт натуральный 2%",
+        "grams": 70.0
+      },
+      {
+        "foodId": "strawberries",
+        "foodName": "Клубника",
+        "grams": 120.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "glutenFree"
+    ],
+    "kcalPerServing": 240.6,
+    "proteinPerServing": 39.5,
+    "fatPerServing": 2.7,
+    "carbsPerServing": 12.5,
+    "fiberPerServing": 2.4,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
+  },
+  {
+    "id": "rec_extra_26",
+    "name": "Чечевица с болгарским перцем и куриной грудкой",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "budget",
+      "mealPrep"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 25,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "lentils_red_dry",
+        "foodName": "Чечевица красная (сухая)",
+        "grams": 65.0
+      },
+      {
+        "foodId": "chicken_breast_raw",
+        "foodName": "Куриная грудка (филе без кожи)",
+        "grams": 160.0
+      },
+      {
+        "foodId": "bell_pepper",
+        "foodName": "Перец болгарский сладкий",
+        "grams": 120.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 6.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 470.3,
+    "proteinPerServing": 54.9,
+    "fatPerServing": 10.1,
+    "carbsPerServing": 39.5,
+    "fiberPerServing": 9.5,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chickpea_curry.jpg"
+  },
+  {
+    "id": "rec_extra_27",
+    "name": "Греческий йогурт с мёдом и фундуком",
+    "categories": [
+      "snack",
+      "dessert",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 2,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "greek_yogurt_2",
+        "foodName": "Греческий йогурт натуральный 2%",
+        "grams": 180.0
+      },
+      {
+        "foodId": "honey",
+        "foodName": "Мёд натуральный",
+        "grams": 15.0
+      },
+      {
+        "foodId": "hazelnuts",
+        "foodName": "Фундук",
+        "grams": 20.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy",
+      "treeNuts"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 290.0,
+    "proteinPerServing": 19.2,
+    "fatPerServing": 15.8,
+    "carbsPerServing": 20.5,
+    "fiberPerServing": 2.0,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
+  },
+  {
+    "id": "rec_extra_28",
+    "name": "Макароны с тунцом и томатами",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "simple",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 15,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "pasta_durum_dry",
+        "foodName": "Макароны из твёрдых сортов (сухие)",
+        "grams": 75.0
+      },
+      {
+        "foodId": "tuna_canned_water",
+        "foodName": "Тунец консервированный в собственном соку",
+        "grams": 130.0
+      },
+      {
+        "foodId": "tomato_fresh",
+        "foodName": "Помидоры свежие",
+        "grams": 150.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 7.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "fish",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 474.7,
+    "proteinPerServing": 39.4,
+    "fatPerServing": 9.3,
+    "carbsPerServing": 58.4,
+    "fiberPerServing": 4.5,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_beef_pasta.jpg"
+  },
+  {
+    "id": "rec_extra_29",
+    "name": "Перловка с куриным филе и стручковой фасолью",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "budget",
+      "mealPrep"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 35,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "pearl_barley_dry",
+        "foodName": "Перловая крупа (сухая)",
+        "grams": 70.0
+      },
+      {
+        "foodId": "chicken_breast_raw",
+        "foodName": "Куриная грудка (филе без кожи)",
+        "grams": 170.0
+      },
+      {
+        "foodId": "green_beans_frozen",
+        "foodName": "Стручковая фасоль",
+        "grams": 150.0
+      },
+      {
+        "foodId": "sunflower_oil",
+        "foodName": "Масло подсолнечное",
+        "grams": 6.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 516.5,
+    "proteinPerServing": 49.3,
+    "fatPerServing": 10.3,
+    "carbsPerServing": 55.0,
+    "fiberPerServing": 9.5,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
+  },
+  {
+    "id": "rec_extra_30",
+    "name": "Салат со свёклой, брынзой и тыквенными семечками",
+    "categories": [
+      "dinner",
+      "meatless",
+      "simple",
+      "budget"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "beetroot_boiled",
+        "foodName": "Свёкла отварная",
+        "grams": 200.0
+      },
+      {
+        "foodId": "cheese_feta",
+        "foodName": "Сыр Фета / Брынза",
+        "grams": 45.0
+      },
+      {
+        "foodId": "pumpkin_seeds",
+        "foodName": "Тыквенные семечки",
+        "grams": 15.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 7.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 352.5,
+    "proteinPerServing": 14.3,
+    "fatPerServing": 24.3,
+    "carbsPerServing": 21.7,
+    "fiberPerServing": 4.9,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_fresh_protein_salad.jpg"
+  },
+  {
+    "id": "rec_extra_31",
+    "name": "Горбуша с рисом и морковью на пару",
+    "categories": [
+      "lunch",
+      "dinner",
+      "highProtein",
+      "budget",
+      "mealPrep"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 25,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "pink_salmon",
+        "foodName": "Горбуша",
+        "grams": 170.0
+      },
+      {
+        "foodId": "white_rice_dry",
+        "foodName": "Рис белый (сухой)",
+        "grams": 70.0
+      },
+      {
+        "foodId": "carrot_fresh",
+        "foodName": "Морковь свежая",
+        "grams": 120.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 5.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "fish"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 565.0,
+    "proteinPerServing": 41.1,
+    "fatPerServing": 16.6,
+    "carbsPerServing": 63.5,
+    "fiberPerServing": 3.9,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_salmon_potato.jpg"
+  },
+  {
+    "id": "rec_extra_32",
+    "name": "Тёплый салат с нутом, шпинатом и яйцом",
+    "categories": [
+      "dinner",
+      "meatless",
+      "highProtein",
+      "simple"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 12,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "chickpeas_cooked",
+        "foodName": "Нут отварной",
+        "grams": 150.0
+      },
+      {
+        "foodId": "spinach_fresh",
+        "foodName": "Шпинат свежий",
+        "grams": 60.0
+      },
+      {
+        "foodId": "chicken_egg",
+        "foodName": "Яйцо куриное цельное",
+        "grams": 120.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 7.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "eggs"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein",
+      "glutenFree",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 510.1,
+    "proteinPerServing": 30.3,
+    "fatPerServing": 24.9,
+    "carbsPerServing": 43.1,
+    "fiberPerServing": 12.7,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_fresh_protein_salad.jpg"
+  },
+  {
+    "id": "rec_extra_33",
+    "name": "Смузи из молока, какао, арахисовой пасты и банана",
+    "categories": [
+      "smoothie",
+      "dessert",
+      "simple",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "milk_2_5",
+        "foodName": "Молоко 2.5%",
+        "grams": 250.0
+      },
+      {
+        "foodId": "banana_peeled",
+        "foodName": "Банан (без кожуры)",
+        "grams": 120.0
+      },
+      {
+        "foodId": "peanut_butter",
+        "foodName": "Арахисовая паста без сахара",
+        "grams": 15.0
+      },
+      {
+        "foodId": "cocoa_powder",
+        "foodName": "Какао-порошок натуральный без сахара",
+        "grams": 8.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy",
+      "peanuts"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 348.2,
+    "proteinPerServing": 13.9,
+    "fatPerServing": 15.2,
+    "carbsPerServing": 41.1,
+    "fiberPerServing": 6.7,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
+  },
+  {
+    "id": "rec_extra_34",
+    "name": "Хлебцы с творожным кремом и мандаринами",
+    "categories": [
+      "snack",
+      "simple",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "rice_cakes",
+        "foodName": "Хлебцы рисовые цельнозерновые",
+        "grams": 25.0
+      },
+      {
+        "foodId": "tvorog_5",
+        "foodName": "Творог 5%",
+        "grams": 100.0
+      },
+      {
+        "foodId": "tangerine",
+        "foodName": "Мандарин",
+        "grams": 120.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "glutenFree"
+    ],
+    "kcalPerServing": 263.4,
+    "proteinPerServing": 20.2,
+    "fatPerServing": 5.9,
+    "carbsPerServing": 31.2,
+    "fiberPerServing": 3.3,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
+  },
+  {
+    "id": "rec_extra_35",
+    "name": "Булгур с индейкой и брокколи",
+    "categories": [
+      "lunch",
+      "highProtein",
+      "mealPrep"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 25,
+    "budgetTier": "standard",
+    "ingredients": [
+      {
+        "foodId": "bulgur_dry",
+        "foodName": "Булгур (сухой)",
+        "grams": 70.0
+      },
+      {
+        "foodId": "turkey_breast",
+        "foodName": "Филе грудки индейки",
+        "grams": 170.0
+      },
+      {
+        "foodId": "broccoli_frozen",
+        "foodName": "Брокколи замороженная",
+        "grams": 150.0
+      },
+      {
+        "foodId": "olive_oil",
+        "foodName": "Масло оливковое",
+        "grams": 6.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "dietaryTags": [
+      "highProtein",
+      "lactoseFree"
+    ],
+    "kcalPerServing": 514.2,
+    "proteinPerServing": 53.1,
+    "fatPerServing": 9.2,
+    "carbsPerServing": 60.9,
+    "fiberPerServing": 12.7,
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
+  },
+  {
+    "id": "rec_extra_36",
+    "name": "Овсянка с творогом, грушей и семенами льна",
+    "categories": [
+      "breakfast",
+      "highProtein",
+      "budget",
+      "meatless"
+    ],
+    "servings": 1,
+    "prepTimeMinutes": 10,
+    "budgetTier": "budget",
+    "ingredients": [
+      {
+        "foodId": "oats_rolled_dry",
+        "foodName": "Овсяные хлопья (Геркулес, сухие)",
+        "grams": 50.0
+      },
+      {
+        "foodId": "tvorog_5",
+        "foodName": "Творог 5%",
+        "grams": 100.0
+      },
+      {
+        "foodId": "pear_fresh",
+        "foodName": "Груша свежая",
+        "grams": 140.0
+      },
+      {
+        "foodId": "flax_seeds",
+        "foodName": "Семена льна",
+        "grams": 10.0
+      }
+    ],
+    "steps": [
+      "Подготовьте все ингредиенты согласно списку и промойте овощи/крупы.",
+      "Приготовьте белковый компонент и гарнир до полной кулинарной готовности удобным способом (варка, тушение или запекание).",
+      "Соедините ингредиенты, приправьте по вкусу и подавайте к столу."
+    ],
+    "substitutions": [
+      "Белковый компонент и гарнир можно взаимозаменять в рамках аналогичной группы продуктов."
+    ],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "dietaryTags": [
+      "vegetarian",
+      "highProtein"
+    ],
+    "kcalPerServing": 416.2,
+    "proteinPerServing": 25.7,
+    "fatPerServing": 12.7,
+    "carbsPerServing": 47.3,
+    "fiberPerServing": 10.7,
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_oatmeal_berries.jpg"
+  }
+]

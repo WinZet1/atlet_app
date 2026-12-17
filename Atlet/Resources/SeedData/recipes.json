@@ -60,7 +60,8 @@
     "fatPerServing": 16.7,
     "carbsPerServing": 70.7,
     "fiberPerServing": 8.1,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_oatmeal_berries.jpg"
   },
   {
     "id": "rec_omelet_spinach_cheese",
@@ -123,7 +124,8 @@
     "fatPerServing": 31.3,
     "carbsPerServing": 5.3,
     "fiberPerServing": 1.1,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_omelet_spinach.jpg"
   },
   {
     "id": "rec_syrniki_oven_tvorog",
@@ -188,7 +190,8 @@
     "fatPerServing": 14.3,
     "carbsPerServing": 30.7,
     "fiberPerServing": 2.6,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_syrniki_berries.jpg"
   },
   {
     "id": "rec_scrambled_eggs_toast_avocado",
@@ -250,7 +253,8 @@
     "fatPerServing": 25.7,
     "carbsPerServing": 40.5,
     "fiberPerServing": 10.9,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_avocado_egg_toast.jpg"
   },
   {
     "id": "rec_lazy_overnight_oats_yogurt",
@@ -312,7 +316,8 @@
     "fatPerServing": 11.8,
     "carbsPerServing": 50.7,
     "fiberPerServing": 10.5,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_oatmeal_berries.jpg"
   },
   {
     "id": "rec_buckwheat_milk_egg_breakfast",
@@ -370,7 +375,8 @@
     "fatPerServing": 23.6,
     "carbsPerServing": 46.8,
     "fiberPerServing": 8.9,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
   },
   {
     "id": "rec_tvorog_bowl_banana_peanut",
@@ -428,7 +434,8 @@
     "fatPerServing": 19.0,
     "carbsPerServing": 29.3,
     "fiberPerServing": 3.5,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_tvorog_bowl.jpg"
   },
   {
     "id": "rec_protein_pancakes_oat",
@@ -491,7 +498,8 @@
     "fatPerServing": 6.0,
     "carbsPerServing": 43.2,
     "fiberPerServing": 7.0,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_syrniki_berries.jpg"
   },
   {
     "id": "rec_lavash_roll_turkey_cheese",
@@ -552,7 +560,8 @@
     "fatPerServing": 18.9,
     "carbsPerServing": 33.6,
     "fiberPerServing": 2.4,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_lavash_wrap.jpg"
   },
   {
     "id": "rec_shakshuka_classic",
@@ -620,7 +629,8 @@
     "fatPerServing": 29.6,
     "carbsPerServing": 35.3,
     "fiberPerServing": 8.7,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_omelet_spinach.jpg"
   },
   {
     "id": "rec_oat_pancake_cheese",
@@ -688,7 +698,8 @@
     "fatPerServing": 24.8,
     "carbsPerServing": 36.8,
     "fiberPerServing": 6.0,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_syrniki_berries.jpg"
   },
   {
     "id": "rec_semolina_protein_berry",
@@ -745,7 +756,8 @@
     "fatPerServing": 5.4,
     "carbsPerServing": 52.1,
     "fiberPerServing": 2.9,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_oatmeal_berries.jpg"
   },
   {
     "id": "rec_corn_porridge_feta",
@@ -805,7 +817,8 @@
     "fatPerServing": 11.1,
     "carbsPerServing": 50.9,
     "fiberPerServing": 3.2,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_oatmeal_berries.jpg"
   },
   {
     "id": "rec_tofu_scramble_peppers",
@@ -869,7 +882,8 @@
     "fatPerServing": 20.3,
     "carbsPerServing": 30.2,
     "fiberPerServing": 8.0,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_omelet_spinach.jpg"
   },
   {
     "id": "rec_chicken_buckwheat_broccoli",
@@ -930,7 +944,8 @@
     "fatPerServing": 13.5,
     "carbsPerServing": 57.2,
     "fiberPerServing": 12.4,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
   },
   {
     "id": "rec_turkey_rice_vegetables",
@@ -996,7 +1011,8 @@
     "fatPerServing": 7.2,
     "carbsPerServing": 62.7,
     "fiberPerServing": 3.7,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_turkey_rice_veg.jpg"
   },
   {
     "id": "rec_beef_pasta_bolognese_light",
@@ -1061,7 +1077,8 @@
     "fatPerServing": 20.4,
     "carbsPerServing": 63.0,
     "fiberPerServing": 6.0,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_beef_pasta.jpg"
   },
   {
     "id": "rec_lentil_soup_chicken",
@@ -1126,7 +1143,8 @@
     "fatPerServing": 6.5,
     "carbsPerServing": 46.8,
     "fiberPerServing": 9.8,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_lentil_soup.jpg"
   },
   {
     "id": "rec_tuna_quinoa_bowl",
@@ -1192,7 +1210,8 @@
     "fatPerServing": 13.6,
     "carbsPerServing": 54.6,
     "fiberPerServing": 7.8,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_tuna_quinoa_bowl.jpg"
   },
   {
     "id": "rec_chicken_thigh_bulgur_salad",
@@ -1252,7 +1271,8 @@
     "fatPerServing": 20.1,
     "carbsPerServing": 61.4,
     "fiberPerServing": 10.9,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
   },
   {
     "id": "rec_salmon_potato_green_beans",
@@ -1313,7 +1333,8 @@
     "fatPerServing": 16.3,
     "carbsPerServing": 35.1,
     "fiberPerServing": 5.5,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_salmon_potato.jpg"
   },
   {
     "id": "rec_chickpea_curry_rice",
@@ -1379,7 +1400,8 @@
     "fatPerServing": 15.5,
     "carbsPerServing": 96.1,
     "fiberPerServing": 13.4,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chickpea_curry.jpg"
   },
   {
     "id": "rec_turkey_meatballs_mashed_potato",
@@ -1439,7 +1461,8 @@
     "fatPerServing": 11.1,
     "carbsPerServing": 39.6,
     "fiberPerServing": 4.5,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_meatballs_mash.jpg"
   },
   {
     "id": "rec_soba_noodles_chicken_veg",
@@ -1506,7 +1529,8 @@
     "fatPerServing": 6.0,
     "carbsPerServing": 56.6,
     "fiberPerServing": 5.4,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_soba_noodles.jpg"
   },
   {
     "id": "rec_pork_tenderloin_pearl_barley",
@@ -1567,7 +1591,8 @@
     "fatPerServing": 16.3,
     "carbsPerServing": 50.2,
     "fiberPerServing": 7.7,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
   },
   {
     "id": "rec_beans_tofu_chili_vegan",
@@ -1637,7 +1662,8 @@
     "fatPerServing": 12.0,
     "carbsPerServing": 46.5,
     "fiberPerServing": 12.4,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_tofu_stirfry.jpg"
   },
   {
     "id": "rec_chicken_liver_buckwheat",
@@ -1703,7 +1729,8 @@
     "fatPerServing": 18.9,
     "carbsPerServing": 52.9,
     "fiberPerServing": 10.6,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_meatballs_mash.jpg"
   },
   {
     "id": "rec_couscous_chicken_feta",
@@ -1768,7 +1795,8 @@
     "fatPerServing": 18.2,
     "carbsPerServing": 59.3,
     "fiberPerServing": 5.9,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
   },
   {
     "id": "rec_cod_oven_broccoli_sweet_potato",
@@ -1830,7 +1858,8 @@
     "fatPerServing": 10.2,
     "carbsPerServing": 46.4,
     "fiberPerServing": 9.3,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_white_fish_broccoli.jpg"
   },
   {
     "id": "rec_salmon_salad_avocado",
@@ -1896,7 +1925,8 @@
     "fatPerServing": 31.0,
     "carbsPerServing": 10.2,
     "fiberPerServing": 8.9,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_salmon_potato.jpg"
   },
   {
     "id": "rec_pollock_cauliflower_steamed",
@@ -1958,7 +1988,8 @@
     "fatPerServing": 7.8,
     "carbsPerServing": 12.4,
     "fiberPerServing": 3.7,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_white_fish_broccoli.jpg"
   },
   {
     "id": "rec_chicken_salad_greek_yogurt",
@@ -2025,7 +2056,8 @@
     "fatPerServing": 11.6,
     "carbsPerServing": 13.0,
     "fiberPerServing": 4.3,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_tvorog_bowl.jpg"
   },
   {
     "id": "rec_squid_garlic_rice_salad",
@@ -2088,7 +2120,8 @@
     "fatPerServing": 12.8,
     "carbsPerServing": 15.2,
     "fiberPerServing": 5.6,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_seafood_plate.jpg"
   },
   {
     "id": "rec_stuffed_zucchini_turkey",
@@ -2148,7 +2181,8 @@
     "fatPerServing": 13.4,
     "carbsPerServing": 16.5,
     "fiberPerServing": 4.3,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_turkey_rice_veg.jpg"
   },
   {
     "id": "rec_beef_stroganoff_light_mushroom",
@@ -2212,7 +2246,8 @@
     "fatPerServing": 22.7,
     "carbsPerServing": 36.4,
     "fiberPerServing": 7.9,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_meatballs_mash.jpg"
   },
   {
     "id": "rec_mackerel_oven_cabbage",
@@ -2278,7 +2313,8 @@
     "fatPerServing": 24.2,
     "carbsPerServing": 18.4,
     "fiberPerServing": 7.0,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_salmon_potato.jpg"
   },
   {
     "id": "rec_shrimp_avocado_mango_salad",
@@ -2344,7 +2380,8 @@
     "fatPerServing": 19.9,
     "carbsPerServing": 8.0,
     "fiberPerServing": 7.6,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_seafood_plate.jpg"
   },
   {
     "id": "rec_tofu_broccoli_stir_fry",
@@ -2413,7 +2450,8 @@
     "fatPerServing": 21.9,
     "carbsPerServing": 19.9,
     "fiberPerServing": 6.8,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_tofu_stirfry.jpg"
   },
   {
     "id": "rec_rabbit_pumpkin_oven",
@@ -2478,7 +2516,8 @@
     "fatPerServing": 20.9,
     "carbsPerServing": 16.0,
     "fiberPerServing": 6.1,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chickpea_curry.jpg"
   },
   {
     "id": "rec_hake_beetroot_salad_dinner",
@@ -2540,7 +2579,8 @@
     "fatPerServing": 22.3,
     "carbsPerServing": 19.8,
     "fiberPerServing": 4.7,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_white_fish_broccoli.jpg"
   },
   {
     "id": "rec_omelet_mushrooms_eggplant",
@@ -2600,7 +2640,8 @@
     "fatPerServing": 12.1,
     "carbsPerServing": 12.3,
     "fiberPerServing": 6.9,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chickpea_curry.jpg"
   },
   {
     "id": "rec_mussels_rice_noodles",
@@ -2660,7 +2701,8 @@
     "fatPerServing": 10.9,
     "carbsPerServing": 64.1,
     "fiberPerServing": 3.1,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_soba_noodles.jpg"
   },
   {
     "id": "rec_snack_kefir_bran_apple",
@@ -2715,7 +2757,8 @@
     "fatPerServing": 8.3,
     "carbsPerServing": 35.4,
     "fiberPerServing": 7.7,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
   },
   {
     "id": "rec_snack_rice_cakes_tvorog",
@@ -2770,7 +2813,8 @@
     "fatPerServing": 5.8,
     "carbsPerServing": 24.9,
     "fiberPerServing": 2.1,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
   },
   {
     "id": "rec_snack_hummus_veggies",
@@ -2827,7 +2871,8 @@
     "fatPerServing": 8.0,
     "carbsPerServing": 25.7,
     "fiberPerServing": 10.7,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_hummus_veggies.jpg"
   },
   {
     "id": "rec_snack_yogurt_nuts_berries",
@@ -2878,7 +2923,8 @@
     "fatPerServing": 11.3,
     "carbsPerServing": 17.3,
     "fiberPerServing": 3.8,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
   },
   {
     "id": "rec_snack_rye_sandwich_tuna",
@@ -2935,7 +2981,8 @@
     "fatPerServing": 8.4,
     "carbsPerServing": 28.0,
     "fiberPerServing": 3.9,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_avocado_egg_toast.jpg"
   },
   {
     "id": "rec_snack_apple_peanut_butter",
@@ -2987,7 +3034,8 @@
     "fatPerServing": 10.7,
     "carbsPerServing": 20.3,
     "fiberPerServing": 6.1,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
   },
   {
     "id": "rec_snack_edamame_sea_salt",
@@ -3039,7 +3087,8 @@
     "fatPerServing": 10.3,
     "carbsPerServing": 12.5,
     "fiberPerServing": 7.3,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
   },
   {
     "id": "rec_snack_ricotta_pear_walnut",
@@ -3089,7 +3138,8 @@
     "fatPerServing": 23.2,
     "carbsPerServing": 19.5,
     "fiberPerServing": 5.2,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
   },
   {
     "id": "rec_snack_pita_chicken_salad",
@@ -3149,7 +3199,8 @@
     "fatPerServing": 3.4,
     "carbsPerServing": 39.2,
     "fiberPerServing": 3.0,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_lavash_wrap.jpg"
   },
   {
     "id": "rec_snack_ryazhenka_flax_peach",
@@ -3199,7 +3250,8 @@
     "fatPerServing": 11.5,
     "carbsPerServing": 24.0,
     "fiberPerServing": 6.2,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
   },
   {
     "id": "rec_snack_boiled_eggs_cheese_rye",
@@ -3255,7 +3307,8 @@
     "fatPerServing": 21.7,
     "carbsPerServing": 21.0,
     "fiberPerServing": 3.5,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
   },
   {
     "id": "rec_snack_roasted_chickpeas_spices",
@@ -3306,7 +3359,8 @@
     "fatPerServing": 7.2,
     "carbsPerServing": 34.2,
     "fiberPerServing": 9.5,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_hummus_veggies.jpg"
   },
   {
     "id": "rec_hp_turkey_quinoa_prep",
@@ -3360,7 +3414,8 @@
     "fatPerServing": 9.6,
     "carbsPerServing": 50.1,
     "fiberPerServing": 8.3,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_turkey_rice_veg.jpg"
   },
   {
     "id": "rec_hp_chicken_rice_prep_budget",
@@ -3420,7 +3475,8 @@
     "fatPerServing": 8.1,
     "carbsPerServing": 64.7,
     "fiberPerServing": 4.8,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_hp_egg_white_chicken_omelet",
@@ -3481,7 +3537,8 @@
     "fatPerServing": 14.6,
     "carbsPerServing": 8.7,
     "fiberPerServing": 2.6,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_omelet_spinach.jpg"
   },
   {
     "id": "rec_hp_cottage_casein_bowl",
@@ -3538,7 +3595,8 @@
     "fatPerServing": 5.5,
     "carbsPerServing": 17.0,
     "fiberPerServing": 2.6,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
   },
   {
     "id": "rec_hp_seitan_buckwheat_mushrooms",
@@ -3608,7 +3666,8 @@
     "fatPerServing": 13.6,
     "carbsPerServing": 55.2,
     "fiberPerServing": 12.6,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_tofu_stirfry.jpg"
   },
   {
     "id": "rec_hp_beef_hearts_millet",
@@ -3674,7 +3733,8 @@
     "fatPerServing": 28.0,
     "carbsPerServing": 56.1,
     "fiberPerServing": 5.2,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_turkey_rice_veg.jpg"
   },
   {
     "id": "rec_budget_pea_soup_smoked_turkey",
@@ -3733,7 +3793,8 @@
     "fatPerServing": 2.6,
     "carbsPerServing": 48.2,
     "fiberPerServing": 9.6,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_lentil_soup.jpg"
   },
   {
     "id": "rec_budget_herring_potato_salad",
@@ -3792,7 +3853,8 @@
     "fatPerServing": 24.4,
     "carbsPerServing": 39.7,
     "fiberPerServing": 6.1,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_salmon_potato.jpg"
   },
   {
     "id": "rec_budget_cabbage_mince_lazy_rolls",
@@ -3859,7 +3921,8 @@
     "fatPerServing": 11.5,
     "carbsPerServing": 37.8,
     "fiberPerServing": 4.5,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_meatballs_mash.jpg"
   },
   {
     "id": "rec_meatless_lentil_buckwheat_bowl",
@@ -3926,7 +3989,8 @@
     "fatPerServing": 18.9,
     "carbsPerServing": 60.6,
     "fiberPerServing": 19.1,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_tuna_quinoa_bowl.jpg"
   },
   {
     "id": "rec_meatless_pasta_white_beans",
@@ -3994,7 +4058,8 @@
     "fatPerServing": 6.7,
     "carbsPerServing": 84.3,
     "fiberPerServing": 12.0,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_beef_pasta.jpg"
   },
   {
     "id": "rec_meatless_baked_pumpkin_chickpeas",
@@ -4054,7 +4119,8 @@
     "fatPerServing": 19.4,
     "carbsPerServing": 40.6,
     "fiberPerServing": 13.0,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_hummus_veggies.jpg"
   },
   {
     "id": "rec_des_protein_mug_cake",
@@ -4116,7 +4182,8 @@
     "fatPerServing": 11.9,
     "carbsPerServing": 21.9,
     "fiberPerServing": 4.3,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_chocolate_protein_dessert.jpg"
   },
   {
     "id": "rec_des_tvorog_jelly_cherry",
@@ -4176,7 +4243,8 @@
     "fatPerServing": 4.3,
     "carbsPerServing": 24.8,
     "fiberPerServing": 1.2,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_berry_parfait_dessert.jpg"
   },
   {
     "id": "rec_des_banana_oat_cookies",
@@ -4239,7 +4307,8 @@
     "fatPerServing": 11.4,
     "carbsPerServing": 49.0,
     "fiberPerServing": 7.3,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chocolate_protein_dessert.jpg"
   },
   {
     "id": "rec_des_chia_pudding_mango",
@@ -4294,7 +4363,8 @@
     "fatPerServing": 21.4,
     "carbsPerServing": 25.3,
     "fiberPerServing": 10.5,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_berry_parfait_dessert.jpg"
   },
   {
     "id": "rec_des_baked_apple_tvorog",
@@ -4355,7 +4425,8 @@
     "fatPerServing": 4.2,
     "carbsPerServing": 30.6,
     "fiberPerServing": 4.8,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_berry_parfait_dessert.jpg"
   },
   {
     "id": "rec_des_protein_brownie_pumpkin",
@@ -4422,7 +4493,8 @@
     "fatPerServing": 6.3,
     "carbsPerServing": 22.9,
     "fiberPerServing": 4.5,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chocolate_protein_dessert.jpg"
   },
   {
     "id": "rec_des_tvorog_zapekanka_classic",
@@ -4492,7 +4564,8 @@
     "fatPerServing": 15.1,
     "carbsPerServing": 26.2,
     "fiberPerServing": 0.9,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_des_peanut_date_energy_balls",
@@ -4556,7 +4629,8 @@
     "fatPerServing": 10.3,
     "carbsPerServing": 31.8,
     "fiberPerServing": 5.6,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chocolate_protein_dessert.jpg"
   },
   {
     "id": "rec_des_yogurt_bark_berries",
@@ -4618,7 +4692,8 @@
     "fatPerServing": 8.2,
     "carbsPerServing": 20.3,
     "fiberPerServing": 2.8,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_berry_parfait_dessert.jpg"
   },
   {
     "id": "rec_des_ricotta_cocoa_cream",
@@ -4673,7 +4748,8 @@
     "fatPerServing": 27.1,
     "carbsPerServing": 26.3,
     "fiberPerServing": 6.8,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_chocolate_protein_dessert.jpg"
   },
   {
     "id": "rec_des_protein_waffles_oat",
@@ -4736,7 +4812,8 @@
     "fatPerServing": 14.4,
     "carbsPerServing": 33.0,
     "fiberPerServing": 4.2,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_syrniki_berries.jpg"
   },
   {
     "id": "rec_des_coconut_pineapple_parfait",
@@ -4792,7 +4869,8 @@
     "fatPerServing": 11.2,
     "carbsPerServing": 22.6,
     "fiberPerServing": 3.3,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_berry_parfait_dessert.jpg"
   },
   {
     "id": "rec_sm_classic_whey_banana",
@@ -4842,7 +4920,8 @@
     "fatPerServing": 6.4,
     "carbsPerServing": 42.4,
     "fiberPerServing": 3.1,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_sm_oat_mass_gainer",
@@ -4903,7 +4982,8 @@
     "fatPerServing": 22.4,
     "carbsPerServing": 75.7,
     "fiberPerServing": 8.3,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_sm_green_spinach_kiwi",
@@ -4961,7 +5041,8 @@
     "fatPerServing": 3.3,
     "carbsPerServing": 34.5,
     "fiberPerServing": 7.0,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_sm_kefir_berry_tvorog",
@@ -5017,7 +5098,8 @@
     "fatPerServing": 9.0,
     "carbsPerServing": 29.0,
     "fiberPerServing": 2.4,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_sm_choco_cherry_protein",
@@ -5072,7 +5154,8 @@
     "fatPerServing": 6.5,
     "carbsPerServing": 25.5,
     "fiberPerServing": 4.3,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_sm_vegan_soy_berry",
@@ -5129,7 +5212,8 @@
     "fatPerServing": 5.7,
     "carbsPerServing": 32.3,
     "fiberPerServing": 7.3,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_sm_citrus_grapefruit_ginger",
@@ -5183,7 +5267,8 @@
     "fatPerServing": 0.7,
     "carbsPerServing": 27.6,
     "fiberPerServing": 8.0,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_sm_mango_yogurt_lassi",
@@ -5238,7 +5323,8 @@
     "fatPerServing": 6.7,
     "carbsPerServing": 32.4,
     "fiberPerServing": 2.4,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_sm_cranberry_oat_recovery",
@@ -5292,7 +5378,8 @@
     "fatPerServing": 8.2,
     "carbsPerServing": 52.3,
     "fiberPerServing": 6.5,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_sm_apple_celery_flax",
@@ -5346,7 +5433,8 @@
     "fatPerServing": 7.8,
     "carbsPerServing": 26.5,
     "fiberPerServing": 8.8,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_sm_plum_cinnamon_yogurt",
@@ -5400,7 +5488,8 @@
     "fatPerServing": 5.2,
     "carbsPerServing": 37.6,
     "fiberPerServing": 5.6,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_sm_coffee_banana_protein",
@@ -5460,7 +5549,8 @@
     "fatPerServing": 8.2,
     "carbsPerServing": 55.0,
     "fiberPerServing": 7.0,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_extra_01",
@@ -5516,7 +5606,8 @@
     "fatPerServing": 11.1,
     "carbsPerServing": 55.0,
     "fiberPerServing": 3.8,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_turkey_rice_veg.jpg"
   },
   {
     "id": "rec_extra_02",
@@ -5572,7 +5663,8 @@
     "fatPerServing": 8.3,
     "carbsPerServing": 35.2,
     "fiberPerServing": 5.4,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_white_fish_broccoli.jpg"
   },
   {
     "id": "rec_extra_03",
@@ -5627,7 +5719,8 @@
     "fatPerServing": 8.8,
     "carbsPerServing": 59.2,
     "fiberPerServing": 4.4,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_beef_pasta.jpg"
   },
   {
     "id": "rec_extra_04",
@@ -5682,7 +5775,8 @@
     "fatPerServing": 18.4,
     "carbsPerServing": 52.0,
     "fiberPerServing": 7.4,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
   },
   {
     "id": "rec_extra_05",
@@ -5736,7 +5830,8 @@
     "fatPerServing": 13.8,
     "carbsPerServing": 10.2,
     "fiberPerServing": 3.8,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
   },
   {
     "id": "rec_extra_06",
@@ -5794,7 +5889,8 @@
     "fatPerServing": 26.5,
     "carbsPerServing": 25.6,
     "fiberPerServing": 4.3,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_avocado_egg_toast.jpg"
   },
   {
     "id": "rec_extra_07",
@@ -5857,7 +5953,8 @@
     "fatPerServing": 14.4,
     "carbsPerServing": 56.5,
     "fiberPerServing": 10.9,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_oatmeal_berries.jpg"
   },
   {
     "id": "rec_extra_08",
@@ -5914,7 +6011,8 @@
     "fatPerServing": 12.4,
     "carbsPerServing": 52.5,
     "fiberPerServing": 12.4,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
   },
   {
     "id": "rec_extra_09",
@@ -5970,7 +6068,8 @@
     "fatPerServing": 10.9,
     "carbsPerServing": 60.9,
     "fiberPerServing": 4.9,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_salmon_potato.jpg"
   },
   {
     "id": "rec_extra_10",
@@ -6026,7 +6125,8 @@
     "fatPerServing": 11.3,
     "carbsPerServing": 50.5,
     "fiberPerServing": 9.4,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_white_fish_broccoli.jpg"
   },
   {
     "id": "rec_extra_11",
@@ -6088,7 +6188,8 @@
     "fatPerServing": 9.4,
     "carbsPerServing": 42.2,
     "fiberPerServing": 10.3,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_tuna_quinoa_bowl.jpg"
   },
   {
     "id": "rec_extra_12",
@@ -6146,7 +6247,8 @@
     "fatPerServing": 22.2,
     "carbsPerServing": 7.5,
     "fiberPerServing": 1.2,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_seafood_plate.jpg"
   },
   {
     "id": "rec_extra_13",
@@ -6207,7 +6309,8 @@
     "fatPerServing": 18.5,
     "carbsPerServing": 51.1,
     "fiberPerServing": 4.9,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_meatballs_mash.jpg"
   },
   {
     "id": "rec_extra_14",
@@ -6262,7 +6365,8 @@
     "fatPerServing": 13.3,
     "carbsPerServing": 11.7,
     "fiberPerServing": 4.4,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_turkey_rice_veg.jpg"
   },
   {
     "id": "rec_extra_15",
@@ -6319,7 +6423,8 @@
     "fatPerServing": 13.2,
     "carbsPerServing": 32.4,
     "fiberPerServing": 1.6,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_lavash_wrap.jpg"
   },
   {
     "id": "rec_extra_16",
@@ -6374,7 +6479,8 @@
     "fatPerServing": 11.3,
     "carbsPerServing": 56.1,
     "fiberPerServing": 5.2,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_oatmeal_berries.jpg"
   },
   {
     "id": "rec_extra_17",
@@ -6439,7 +6545,8 @@
     "fatPerServing": 24.4,
     "carbsPerServing": 17.6,
     "fiberPerServing": 6.3,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_fresh_protein_salad.jpg"
   },
   {
     "id": "rec_extra_18",
@@ -6503,7 +6610,8 @@
     "fatPerServing": 18.1,
     "carbsPerServing": 63.9,
     "fiberPerServing": 7.1,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_soba_noodles.jpg"
   },
   {
     "id": "rec_extra_19",
@@ -6559,7 +6667,8 @@
     "fatPerServing": 23.6,
     "carbsPerServing": 7.6,
     "fiberPerServing": 3.1,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_omelet_spinach.jpg"
   },
   {
     "id": "rec_extra_20",
@@ -6610,7 +6719,8 @@
     "fatPerServing": 13.9,
     "carbsPerServing": 34.7,
     "fiberPerServing": 3.8,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
   },
   {
     "id": "rec_extra_21",
@@ -6668,7 +6778,8 @@
     "fatPerServing": 17.5,
     "carbsPerServing": 47.0,
     "fiberPerServing": 14.2,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_hummus_veggies.jpg"
   },
   {
     "id": "rec_extra_22",
@@ -6721,7 +6832,8 @@
     "fatPerServing": 12.8,
     "carbsPerServing": 16.4,
     "fiberPerServing": 5.1,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_fresh_protein_salad.jpg"
   },
   {
     "id": "rec_extra_23",
@@ -6777,7 +6889,8 @@
     "fatPerServing": 7.2,
     "carbsPerServing": 69.1,
     "fiberPerServing": 6.1,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_seafood_plate.jpg"
   },
   {
     "id": "rec_extra_24",
@@ -6831,7 +6944,8 @@
     "fatPerServing": 17.7,
     "carbsPerServing": 37.5,
     "fiberPerServing": 4.0,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_turkey_rice_veg.jpg"
   },
   {
     "id": "rec_extra_25",
@@ -6884,7 +6998,8 @@
     "fatPerServing": 2.7,
     "carbsPerServing": 12.5,
     "fiberPerServing": 2.4,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
   },
   {
     "id": "rec_extra_26",
@@ -6939,7 +7054,8 @@
     "fatPerServing": 10.1,
     "carbsPerServing": 39.5,
     "fiberPerServing": 9.5,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chickpea_curry.jpg"
   },
   {
     "id": "rec_extra_27",
@@ -6991,7 +7107,8 @@
     "fatPerServing": 15.8,
     "carbsPerServing": 20.5,
     "fiberPerServing": 2.0,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
   },
   {
     "id": "rec_extra_28",
@@ -7048,7 +7165,8 @@
     "fatPerServing": 9.3,
     "carbsPerServing": 58.4,
     "fiberPerServing": 4.5,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_beef_pasta.jpg"
   },
   {
     "id": "rec_extra_29",
@@ -7104,7 +7222,8 @@
     "fatPerServing": 10.3,
     "carbsPerServing": 55.0,
     "fiberPerServing": 9.5,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
   },
   {
     "id": "rec_extra_30",
@@ -7160,7 +7279,8 @@
     "fatPerServing": 24.3,
     "carbsPerServing": 21.7,
     "fiberPerServing": 4.9,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_fresh_protein_salad.jpg"
   },
   {
     "id": "rec_extra_31",
@@ -7218,7 +7338,8 @@
     "fatPerServing": 16.6,
     "carbsPerServing": 63.5,
     "fiberPerServing": 3.9,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_salmon_potato.jpg"
   },
   {
     "id": "rec_extra_32",
@@ -7276,7 +7397,8 @@
     "fatPerServing": 24.9,
     "carbsPerServing": 43.1,
     "fiberPerServing": 12.7,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_fresh_protein_salad.jpg"
   },
   {
     "id": "rec_extra_33",
@@ -7333,7 +7455,8 @@
     "fatPerServing": 15.2,
     "carbsPerServing": 41.1,
     "fiberPerServing": 6.7,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_protein_smoothie.jpg"
   },
   {
     "id": "rec_extra_34",
@@ -7384,7 +7507,8 @@
     "fatPerServing": 5.9,
     "carbsPerServing": 31.2,
     "fiberPerServing": 3.3,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_kefir_fruit_snack.jpg"
   },
   {
     "id": "rec_extra_35",
@@ -7439,7 +7563,8 @@
     "fatPerServing": 9.2,
     "carbsPerServing": 60.9,
     "fiberPerServing": 12.7,
-    "isMealPrepFriendly": true
+    "isMealPrepFriendly": true,
+    "dishImage": "./media/recipes/dish_chicken_buckwheat.jpg"
   },
   {
     "id": "rec_extra_36",
@@ -7496,6 +7621,7 @@
     "fatPerServing": 12.7,
     "carbsPerServing": 47.3,
     "fiberPerServing": 10.7,
-    "isMealPrepFriendly": false
+    "isMealPrepFriendly": false,
+    "dishImage": "./media/recipes/dish_oatmeal_berries.jpg"
   }
 ]
