@@ -13,13 +13,30 @@ import {
   debouncedSaveUserState,
   defaultProfile,
   defaultUserState,
-  downloadTextFile,
   exportFullBackupJSON,
   flushPendingSave,
   importFullBackupJSON,
   loadUserState,
-  saveUserState
+  saveUserState,
+  shareOrDownloadBackupFile
 } from './storage.js';
+import {
+  createProfileAccount,
+  createSnapshot,
+  decodeProfileTransferCode,
+  deleteProfileAccount,
+  encodeProfileTransferCode,
+  eraseAllProfilesData,
+  getProtectionStatus,
+  hydrateAndRecoverActiveProfile,
+  listProfiles,
+  listSnapshots,
+  pullProfileFromCloud,
+  pushProfileToCloud,
+  restoreSnapshot,
+  switchProfileAccount,
+  updateActiveProfileAuth
+} from './profileStore.js';
 import {
   getMainHeaderMeta,
   renderActiveModal,
@@ -152,6 +169,13 @@ const ui = {
   selectedCalDate: null,
   analyticsExerciseId: '',
   mealPlan: { weekly: false, leftovers: '', days: [] },
+  protectionStatus: null,
+  profilesList: null,
+  profileSnapshots: [],
+  pinPromptProfileId: null,
+  pinError: '',
+  editProfileColor: '',
+  syncModal: { generatedCode: '', serverUrl: '', username: '', password: '' },
   autogen: {
     goal: state.profile.primaryGoal || 'hypertrophy',
     split: 'fullBody',
@@ -163,7 +187,11 @@ const ui = {
   builderTargetDay: 0,
   onboarding: {
     step: 0,
+    creatingAdditional: false,
     name: '',
+    username: '',
+    pin: '',
+    avatarColor: '#FF4528',
     age: 24,
     gender: 'notSpecified',
     heightCm: 176,
@@ -285,17 +313,39 @@ function syncHeaderScrolled() {
   if (hdr) hdr.classList.toggle('is-scrolled', window.scrollY > 10);
 }
 
+function syncAutogenDefaultsFromProfile() {
+  ui.autogen.goal = state.profile.primaryGoal || 'hypertrophy';
+  ui.autogen.days = state.profile.trainingDaysPerWeek || 3;
+}
+
+async function refreshProfileMeta({ renderScope = null } = {}) {
+  try {
+    ui.profilesList = listProfiles();
+    const activeId = ui.profilesList?.activeProfileId || 'prof_default_1';
+    const [prot, snaps] = await Promise.all([
+      getProtectionStatus(),
+      listSnapshots(activeId)
+    ]);
+    ui.protectionStatus = prot;
+    ui.profileSnapshots = snaps;
+    if (renderScope && (ui.tab === 'profile' || ui.modal === 'profiles' || ui.modal === 'profile-sync')) {
+      rerender({ scope: renderScope });
+    }
+  } catch {}
+}
+
 function rerender({ scope = 'all' } = {}) {
   applyTheme(state.settings.themeMode);
   const appEl = document.getElementById('app');
   const modalRoot = document.getElementById('modal-root');
   if (!appEl || !modalRoot) return;
 
-  if (!state.profile.hasCompletedOnboarding) {
+  if (!state.profile.hasCompletedOnboarding || ui.onboarding.creatingAdditional) {
     appEl.innerHTML = renderOnboarding(ui, state);
-    modalRoot.innerHTML = '';
+    const modalChanged = ui.modal !== prevModal;
+    modalRoot.innerHTML = ui.modal ? renderActiveModal(ui, state, seed, { animateModal: modalChanged }) : '';
     prevTab = null;
-    prevModal = null;
+    prevModal = ui.modal;
   } else {
     if (scope === 'all' || scope === 'main') {
       const tabChanged = ui.tab !== prevTab;
@@ -355,7 +405,24 @@ async function bootstrap() {
   applyTheme(state.settings.themeMode);
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      flushPendingSave();
+      toast('Приложение обновлено — прогресс сохранён');
+    });
   }
+
+  try {
+    const rec = await hydrateAndRecoverActiveProfile(state, defaultUserState);
+    if (rec.restored && rec.state) {
+      state = rec.state;
+      syncAutogenDefaultsFromProfile();
+      applyTheme(state.settings.themeMode);
+      toast('Профиль автоматически восстановлен из локальной защиты');
+    }
+    if (rec.persistenceGranted && ui.protectionStatus) {
+      ui.protectionStatus.persistenceGranted = true;
+    }
+  } catch {}
 
   try {
     const [exercises, programs, foods, recipes, articles] = await Promise.all([
@@ -376,6 +443,7 @@ async function bootstrap() {
   }
 
   activeWorkout.initFromSavedDraft();
+  refreshProfileMeta();
   setInterval(() => {
     if (ui.modal !== 'exercise-detail' || !ui.detailDemoPlaying) return;
     const img0 = document.getElementById('detail-demo-0');
@@ -441,6 +509,10 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (act === 'ob-next') {
+    if (ui.onboarding.step === 0 && ui.onboarding.pin && !/^\d{4}$/.test(ui.onboarding.pin.trim())) {
+      toast('PIN-код должен состоять ровно из 4 цифр (или оставьте поле пустым)');
+      return;
+    }
     if (ui.onboarding.step === 4) {
       const tempProfile = {
         ...defaultProfile(),
@@ -457,16 +529,21 @@ document.addEventListener('click', async (e) => {
   }
   if (act === 'ob-finish') {
     const ob = ui.onboarding;
-    state.profile = {
+    const baseState = ob.creatingAdditional ? defaultUserState() : state;
+    const targetAge = Number(ob.age) || 24;
+    const targetGoal = targetAge < 18 && ob.primaryGoal === 'bodyRecomposition' ? 'generalFitness' : ob.primaryGoal;
+    const profPayload = {
       ...defaultProfile(),
       name: ob.name.trim() || 'Атлет',
-      age: Number(ob.age) || 24,
+      username: ob.username.trim() || ob.name.trim() || 'atlet',
+      avatarColor: ob.avatarColor || '#FF4528',
+      age: targetAge,
       gender: ob.gender,
       heightCm: Number(ob.heightCm) || 176,
       weightKg: Number(ob.weightKg) || 75,
       experienceLevel: ob.experienceLevel,
       fitnessLevel: ob.fitnessLevel,
-      primaryGoal: Number(ob.age) < 18 && ob.primaryGoal === 'bodyRecomposition' ? 'generalFitness' : ob.primaryGoal,
+      primaryGoal: targetGoal,
       trainingDaysPerWeek: Number(ob.trainingDaysPerWeek) || 3,
       sessionDurationMinutes: Number(ob.sessionDurationMinutes) || 60,
       preferredDays: ob.preferredDays.length ? ob.preferredDays : ['mon', 'wed', 'fri'],
@@ -475,27 +552,61 @@ document.addEventListener('click', async (e) => {
       currentWorkingWeights: ob.lifts,
       hasCompletedOnboarding: true
     };
-    state.bodyMeasurements.push({ date: new Date().toISOString(), weightKg: state.profile.weightKg, waistCm: null });
+    baseState.profile = profPayload;
+    baseState.bodyMeasurements.push({ date: new Date().toISOString(), weightKg: profPayload.weightKg, waistCm: null });
     if (ob.previewProgram) {
-      state.customPrograms.unshift(ob.previewProgram);
-      state.activeProgramId = ob.previewProgram.id;
+      baseState.customPrograms.unshift(ob.previewProgram);
+      baseState.activeProgramId = ob.previewProgram.id;
     }
-    save();
+
+    const pinClean = String(ob.pin || '').trim();
+    const { state: savedState } = await createProfileAccount({
+      displayName: profPayload.name,
+      username: profPayload.username,
+      pin: pinClean,
+      avatarColor: profPayload.avatarColor,
+      initialState: baseState,
+      defaultStateFn: defaultUserState
+    });
+    state = savedState;
+    ob.creatingAdditional = false;
+    ob.pin = '';
+    activeWorkout.isOpen = false;
+    activeWorkout.initFromSavedDraft();
+    syncAutogenDefaultsFromProfile();
+    ui.tab = 'home';
+    ui.modal = null;
+    toast(`Профиль «${state.profile.name}» создан`);
     rerender();
+    refreshProfileMeta({ renderScope: 'main' });
     return;
   }
 
   // Navigation & Modals
-  if (act === 'switch-tab') { ui.tab = el.dataset.tab; rerender({ scope: 'main' }); return; }
+  if (act === 'switch-tab') {
+    ui.tab = el.dataset.tab;
+    rerender({ scope: 'main' });
+    if (ui.tab === 'profile') refreshProfileMeta({ renderScope: 'main' });
+    return;
+  }
   if (act === 'hide-install-banner') { state.settings.hideInstallBanner = true; save(); rerender({ scope: 'main' }); return; }
   if (act === 'open-modal') {
     ui.modal = el.dataset.modal;
     ui.offResults = [];
     ui.exLimit = 36;
     ui.recLimit = 36;
+    ui.pinPromptProfileId = null;
+    ui.pinError = '';
+    if (ui.modal === 'edit-profile') ui.editProfileColor = state.profile.avatarColor || '#FF4528';
+    if (ui.modal === 'profiles' || ui.modal === 'profile-sync') {
+      ui.profilesList = listProfiles();
+    }
     rerender({ scope: 'modal' });
     if (ui.modal === 'settings' || ui.modal === 'food-vision') {
       getEngineStatus().then((st) => { ui.vision.engineStatus = st; if (ui.modal === 'settings' || ui.modal === 'food-vision') rerender({ scope: 'modal' }); }).catch(() => {});
+    }
+    if (ui.modal === 'profiles' || ui.modal === 'profile-sync' || ui.modal === 'settings') {
+      refreshProfileMeta({ renderScope: 'modal' });
     }
     return;
   }
@@ -1717,11 +1828,33 @@ document.addEventListener('click', async (e) => {
     if (txt) { inp.value = ''; await sendAIChat(txt); }
     return;
   }
+  if (act === 'ob-pick-color') {
+    ui.onboarding.avatarColor = el.dataset.val || '#FF4528';
+    rerender();
+    return;
+  }
+  if (act === 'ep-pick-color') {
+    ui.editProfileColor = el.dataset.val || '#FF4528';
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'clear-profile-pin') {
+    await updateActiveProfileAuth({ state, clearPin: true });
+    toast('PIN-код снят');
+    refreshProfileMeta({ renderScope: 'modal' });
+    return;
+  }
   if (act === 'save-profile') {
     const age = Number(document.getElementById('ep-age')?.value) || 24;
     let goal = document.getElementById('ep-goal')?.value || 'generalFitness';
     if (age < 18 && goal === 'bodyRecomposition') goal = 'generalFitness';
+    const newPin = document.getElementById('ep-pin')?.value.trim() || '';
+    if (newPin && newPin.length < 4) {
+      toast('PIN-код должен содержать минимум 4 цифры');
+      return;
+    }
     state.profile.name = document.getElementById('ep-name')?.value.trim() || 'Атлет';
+    const rawUser = document.getElementById('ep-username')?.value.trim();
     state.profile.age = age;
     state.profile.heightCm = Number(document.getElementById('ep-height')?.value) || 175;
     state.profile.weightKg = Number(document.getElementById('ep-weight')?.value) || 75;
@@ -1729,10 +1862,257 @@ document.addEventListener('click', async (e) => {
     state.profile.primaryGoal = goal;
     state.profile.trainingDaysPerWeek = Math.min(6, Math.max(2, Number(document.getElementById('ep-days')?.value) || 3));
     state.profile.budgetTier = document.getElementById('ep-budget')?.value || 'standard';
-    save();
+    await updateActiveProfileAuth({
+      state,
+      username: rawUser || state.profile.name,
+      avatarColor: ui.editProfileColor || state.profile.avatarColor,
+      newPin
+    });
     toast('Профиль обновлён');
     ui.modal = null;
     rerender();
+    refreshProfileMeta({ renderScope: 'main' });
+    return;
+  }
+  if (act === 'start-new-profile') {
+    ui.onboarding = {
+      step: 0,
+      creatingAdditional: true,
+      name: '',
+      username: '',
+      pin: '',
+      avatarColor: '#3B82F6',
+      age: 24,
+      gender: 'notSpecified',
+      heightCm: 176,
+      weightKg: 75,
+      experienceLevel: 'beginner',
+      fitnessLevel: 'beginner',
+      primaryGoal: 'hypertrophy',
+      trainingDaysPerWeek: 3,
+      sessionDurationMinutes: 60,
+      preferredDays: ['mon', 'wed', 'fri'],
+      availableEquipment: ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight'],
+      limitations: [],
+      lifts: {},
+      previewProgram: null
+    };
+    ui.modal = null;
+    rerender();
+    return;
+  }
+  if (act === 'cancel-new-profile') {
+    ui.onboarding.creatingAdditional = false;
+    rerender();
+    return;
+  }
+  if (act === 'switch-profile') {
+    const pid = el.dataset.id;
+    const reg = listProfiles();
+    const acc = (reg.accounts || []).find((a) => a.id === pid);
+    if (!acc) { toast('Профиль не найден'); return; }
+    if (acc.pinHash) {
+      ui.pinPromptProfileId = pid;
+      ui.pinError = '';
+      rerender({ scope: 'modal' });
+      document.getElementById('pin-unlock-input')?.focus();
+      return;
+    }
+    try {
+      const sw = await switchProfileAccount(pid, '', defaultUserState);
+      state = sw.state;
+      ui.onboarding.creatingAdditional = false;
+      activeWorkout.isOpen = false;
+      activeWorkout.initFromSavedDraft();
+      syncAutogenDefaultsFromProfile();
+      ui.modal = null;
+      toast(`Выполнен вход: ${state.profile.name}`);
+      rerender();
+      refreshProfileMeta({ renderScope: 'main' });
+    } catch (err) {
+      toast(err.message || 'Не удалось переключить профиль');
+    }
+    return;
+  }
+  if (act === 'confirm-pin-switch') {
+    const pid = el.dataset.id;
+    const pinVal = document.getElementById('pin-unlock-input')?.value.trim() || '';
+    try {
+      const sw = await switchProfileAccount(pid, pinVal, defaultUserState);
+      state = sw.state;
+      ui.pinPromptProfileId = null;
+      ui.pinError = '';
+      ui.onboarding.creatingAdditional = false;
+      activeWorkout.isOpen = false;
+      activeWorkout.initFromSavedDraft();
+      syncAutogenDefaultsFromProfile();
+      ui.modal = null;
+      toast(`Выполнен вход: ${state.profile.name}`);
+      rerender();
+      refreshProfileMeta({ renderScope: 'main' });
+    } catch (err) {
+      ui.pinError = err.message || 'Неверный PIN-код';
+      rerender({ scope: 'modal' });
+    }
+    return;
+  }
+  if (act === 'delete-profile') {
+    const pid = el.dataset.id;
+    if (confirm('Удалить этот профиль с устройства?')) {
+      try {
+        await deleteProfileAccount(pid);
+        ui.profilesList = listProfiles();
+        toast('Профиль удалён');
+        rerender({ scope: 'modal' });
+      } catch (err) {
+        toast(err.message || 'Не удалось удалить профиль');
+      }
+    }
+    return;
+  }
+  if (act === 'generate-sync-code') {
+    try {
+      const code = await encodeProfileTransferCode(state);
+      ui.syncModal.generatedCode = code;
+      try {
+        await navigator.clipboard?.writeText(code);
+        toast('Код профиля создан и скопирован в буфер');
+      } catch {
+        toast('Код переноса создан — скопируйте его из поля ниже');
+      }
+      rerender({ scope: 'modal' });
+    } catch (err) {
+      toast(err.message || 'Не удалось сформировать код');
+    }
+    return;
+  }
+  if (act === 'copy-sync-code') {
+    if (!ui.syncModal.generatedCode) return;
+    try {
+      await navigator.clipboard?.writeText(ui.syncModal.generatedCode);
+      toast('Код скопирован в буфер обмена');
+    } catch {
+      toast('Выделите и скопируйте код вручную из текстового поля');
+    }
+    return;
+  }
+  if (act === 'restore-sync-code') {
+    const rawCode = document.getElementById('import-sync-code-input')?.value.trim() || '';
+    if (!rawCode) { toast('Вставьте код переноса профиля'); return; }
+    try {
+      const decodedState = await decodeProfileTransferCode(rawCode, defaultUserState);
+      const { state: createdState } = await createProfileAccount({
+        displayName: decodedState.profile.name,
+        username: decodedState.profile.username,
+        avatarColor: decodedState.profile.avatarColor,
+        initialState: decodedState,
+        defaultStateFn: defaultUserState
+      });
+      state = createdState;
+      ui.onboarding.creatingAdditional = false;
+      activeWorkout.isOpen = false;
+      activeWorkout.initFromSavedDraft();
+      syncAutogenDefaultsFromProfile();
+      ui.syncModal.generatedCode = '';
+      ui.modal = null;
+      toast(`Профиль «${state.profile.name}» восстановлен по коду`);
+      rerender();
+      refreshProfileMeta({ renderScope: 'main' });
+    } catch (err) {
+      toast(err.message || 'Не удалось восстановить профиль из кода');
+    }
+    return;
+  }
+  if (act === 'create-snapshot') {
+    const reg = listProfiles();
+    const activeId = reg.activeProfileId || 'prof_default_1';
+    const snap = await createSnapshot(activeId, state, 'manual');
+    if (snap) toast('Снимок профиля сохранён в IndexedDB');
+    else toast('Сначала завершите настройку профиля');
+    await refreshProfileMeta({ renderScope: 'modal' });
+    return;
+  }
+  if (act === 'restore-snapshot') {
+    const sid = el.dataset.id;
+    if (confirm('Восстановить профиль на момент выбранного снимка?')) {
+      try {
+        state = await restoreSnapshot(sid, defaultUserState);
+        ui.onboarding.creatingAdditional = false;
+        activeWorkout.isOpen = false;
+        activeWorkout.initFromSavedDraft();
+        syncAutogenDefaultsFromProfile();
+        ui.modal = null;
+        toast('Профиль восстановлен из снимка');
+        rerender();
+        refreshProfileMeta({ renderScope: 'main' });
+      } catch (err) {
+        toast(err.message || 'Не удалось откатить снимок');
+      }
+    }
+    return;
+  }
+  if (act === 'cloud-profile-push') {
+    const srv = document.getElementById('cloud-sync-url')?.value.trim() || '';
+    const usr = document.getElementById('cloud-sync-user')?.value.trim() || '';
+    const pwd = document.getElementById('cloud-sync-pass')?.value || '';
+    ui.syncModal.serverUrl = srv;
+    ui.syncModal.username = usr;
+    ui.syncModal.password = pwd;
+    if (!state.profile.hasCompletedOnboarding) { toast('Сначала создайте профиль'); return; }
+    try {
+      state.settings.syncBackendURL = srv;
+      await pushProfileToCloud({
+        state,
+        username: usr || state.profile.username,
+        syncPassword: pwd,
+        serverUrl: srv,
+        token: state.settings.aiToken
+      });
+      state.settings.lastCloudSyncAt = new Date().toISOString();
+      save();
+      toast('Профиль синхронизирован в облако');
+      rerender({ scope: 'modal' });
+    } catch (err) {
+      toast(err.message || 'Ошибка облачной синхронизации');
+    }
+    return;
+  }
+  if (act === 'cloud-profile-pull') {
+    const srv = document.getElementById('cloud-sync-url')?.value.trim() || '';
+    const usr = document.getElementById('cloud-sync-user')?.value.trim() || '';
+    const pwd = document.getElementById('cloud-sync-pass')?.value || '';
+    ui.syncModal.serverUrl = srv;
+    ui.syncModal.username = usr;
+    ui.syncModal.password = pwd;
+    try {
+      const pulled = await pullProfileFromCloud({
+        username: usr,
+        syncPassword: pwd,
+        serverUrl: srv,
+        token: state.settings.aiToken,
+        defaultStateFn: defaultUserState
+      });
+      pulled.state.settings.syncBackendURL = srv;
+      pulled.state.settings.lastCloudSyncAt = pulled.savedAt || new Date().toISOString();
+      const { state: savedState } = await createProfileAccount({
+        displayName: pulled.state.profile.name,
+        username: pulled.state.profile.username,
+        avatarColor: pulled.state.profile.avatarColor,
+        initialState: pulled.state,
+        defaultStateFn: defaultUserState
+      });
+      state = savedState;
+      ui.onboarding.creatingAdditional = false;
+      activeWorkout.isOpen = false;
+      activeWorkout.initFromSavedDraft();
+      syncAutogenDefaultsFromProfile();
+      ui.modal = null;
+      toast(`Профиль «${state.profile.name}» загружен из облака`);
+      rerender();
+      refreshProfileMeta({ renderScope: 'main' });
+    } catch (err) {
+      toast(err.message || 'Не удалось загрузить профиль из облака');
+    }
     return;
   }
   if (act === 'toggle-setting') {
@@ -1760,17 +2140,23 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (act === 'export-backup') {
-    downloadTextFile(`Atlet-Backup-${dayKeyForDate()}.json`, exportFullBackupJSON(state));
-    toast('Резервная копия выгружена');
+    state.settings.lastBackupAt = new Date().toISOString();
+    save();
+    const fname = `Atlet-Profile-${state.profile.username || 'backup'}-${dayKeyForDate()}.atlet.json`;
+    const mode = await shareOrDownloadBackupFile(fname, exportFullBackupJSON(state));
+    if (mode !== 'cancelled') toast('Резервная копия профиля сохранена');
     return;
   }
   if (act === 'reset-all-data') {
-    if (confirm('Удалить всю историю тренировок, дневник питания, профиль и созданные программы?')) {
-      state = defaultUserState();
-      save();
+    if (confirm('Удалить все локальные профили, историю тренировок, дневник питания и созданные программы?')) {
+      state = await eraseAllProfilesData(defaultUserState);
+      activeWorkout.isOpen = false;
+      activeWorkout.initFromSavedDraft();
+      ui.onboarding.creatingAdditional = false;
       ui.modal = null;
       ui.onboarding.step = 0;
       rerender();
+      refreshProfileMeta();
     }
     return;
   }
@@ -1854,11 +2240,23 @@ document.addEventListener('change', async (e) => {
   if (el.dataset.action === 'import-backup-file' && el.files?.[0]) {
     try {
       const txt = await el.files[0].text();
-      state = importFullBackupJSON(txt);
-      save();
-      toast('Данные успешно восстановлены');
+      const imported = importFullBackupJSON(txt);
+      const { state: createdState } = await createProfileAccount({
+        displayName: imported.profile.name,
+        username: imported.profile.username,
+        avatarColor: imported.profile.avatarColor,
+        initialState: imported,
+        defaultStateFn: defaultUserState
+      });
+      state = createdState;
+      ui.onboarding.creatingAdditional = false;
+      activeWorkout.isOpen = false;
+      activeWorkout.initFromSavedDraft();
+      syncAutogenDefaultsFromProfile();
+      toast(`Профиль «${state.profile.name}» восстановлен из файла`);
       ui.modal = null;
       rerender();
+      refreshProfileMeta({ renderScope: 'main' });
     } catch (err) {
       toast(err.message || 'Ошибка чтения файла');
     }

@@ -330,6 +330,7 @@ def verify_pwa_docs():
         "sw.js",
         "css/app.css",
         "js/constants.js",
+        "js/profileStore.js",
         "js/storage.js",
         "js/engines.js",
         "js/foodVision.js",

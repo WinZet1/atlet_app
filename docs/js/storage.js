@@ -1,8 +1,18 @@
+import { APP_VERSION, SCHEMA_VERSION } from './constants.js';
+import {
+  loadOrMigrateRegistrySync,
+  migrateUserState,
+  saveActiveProfileSyncAndVault
+} from './profileStore.js';
+
 const STORAGE_KEY = 'atlet_pwa_state_v1';
 
 export function defaultProfile() {
   return {
     name: 'Атлет',
+    username: '',
+    avatarColor: '#FF4528',
+    createdAt: null,
     age: 25,
     gender: 'notSpecified',
     heightCm: 176,
@@ -42,6 +52,11 @@ export function defaultSettings() {
     usdaEnabled: true,
     aiBackendURL: '',
     aiToken: '',
+    syncBackendURL: '',
+    autoCloudSync: false,
+    lastAppVersion: APP_VERSION,
+    lastBackupAt: null,
+    lastCloudSyncAt: null,
     enableWorkoutReminders: true,
     enableRestSound: true,
     hideInstallBanner: false
@@ -50,7 +65,7 @@ export function defaultSettings() {
 
 export function defaultUserState() {
   return {
-    schemaVersion: 1,
+    schemaVersion: SCHEMA_VERSION,
     profile: defaultProfile(),
     settings: defaultSettings(),
     customExercises: [],
@@ -83,16 +98,8 @@ export function defaultUserState() {
 
 export function loadUserState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultUserState();
-    const parsed = JSON.parse(raw);
-    const base = defaultUserState();
-    return {
-      ...base,
-      ...parsed,
-      profile: { ...base.profile, ...(parsed.profile || {}) },
-      settings: { ...base.settings, ...(parsed.settings || {}) }
-    };
+    const { state } = loadOrMigrateRegistrySync(defaultUserState);
+    return state;
   } catch {
     return defaultUserState();
   }
@@ -106,9 +113,12 @@ export function saveUserState(state) {
   pendingSaveTimer = null;
   pendingSaveState = null;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    saveActiveProfileSyncAndVault(state);
   } catch (err) {
-    console.warn('Не удалось сохранить состояние в localStorage:', err);
+    console.warn('Не удалось сохранить состояние профиля:', err);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {}
   }
 }
 
@@ -139,7 +149,8 @@ export function applyTheme(themeMode) {
 
 export function exportFullBackupJSON(state) {
   const payload = {
-    schemaVersion: 1,
+    schemaVersion: SCHEMA_VERSION,
+    appVersion: APP_VERSION,
     exportedAt: new Date().toISOString(),
     ...state
   };
@@ -151,13 +162,9 @@ export function importFullBackupJSON(jsonText) {
   if (!parsed || typeof parsed !== 'object' || !parsed.profile) {
     throw new Error('Некорректный формат файла резервной копии.');
   }
-  const base = defaultUserState();
-  return {
-    ...base,
-    ...parsed,
-    profile: { ...base.profile, ...parsed.profile, hasCompletedOnboarding: true },
-    settings: { ...base.settings, ...(parsed.settings || {}) }
-  };
+  const migrated = migrateUserState(parsed, defaultUserState);
+  migrated.profile.hasCompletedOnboarding = true;
+  return migrated;
 }
 
 export function downloadTextFile(filename, content) {
@@ -170,4 +177,23 @@ export function downloadTextFile(filename, content) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export async function shareOrDownloadBackupFile(filename, content) {
+  try {
+    if (typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+      const file = new File([content], filename, { type: 'application/json' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: 'Резервная копия профиля «Атлет»'
+        });
+        return 'shared';
+      }
+    }
+  } catch (err) {
+    if (err?.name === 'AbortError') return 'cancelled';
+  }
+  downloadTextFile(filename, content);
+  return 'downloaded';
 }

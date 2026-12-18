@@ -1,6 +1,7 @@
-const CACHE_NAME = 'atlet-pwa-v7';
+const CACHE_NAME = 'atlet-pwa-v8';
 const MEDIA_CACHE = 'atlet-media-v2';
 const ML_CACHE = 'atlet-ml-runtime-v1';
+const USER_VAULT_CACHE = 'atlet-user-vault-v1';
 
 const PRECACHE_ASSETS = [
   './',
@@ -8,6 +9,7 @@ const PRECACHE_ASSETS = [
   './manifest.webmanifest',
   './css/app.css',
   './js/constants.js',
+  './js/profileStore.js',
   './js/storage.js',
   './js/engines.js',
   './js/foodVision.js',
@@ -60,7 +62,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((k) => k !== CACHE_NAME && k !== MEDIA_CACHE && k !== ML_CACHE)
+          .filter((k) => k !== CACHE_NAME && k !== MEDIA_CACHE && k !== ML_CACHE && k !== USER_VAULT_CACHE)
           .map((k) => caches.delete(k))
       )
     )

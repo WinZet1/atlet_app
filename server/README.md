@@ -52,3 +52,9 @@ python c:\gym_app\server\python-backend\app.py
 ```
 
 Сервер запустится на `http://127.0.0.1:8787` (удобно для локальной отладки с ПК; для iPhone в сети используйте Cloudflare Worker с HTTPS).
+
+## Облачная синхронизация профилей
+
+Оба бэкенда поддерживают маршруты `POST /api/profile/sync` и `POST /api/profile/pull` (хранение по SHA-256 `syncKey` без пароля в открытом виде):
+- В Python-бэкенде профили сохраняются автоматически в папку `server/python-backend/profiles_data/`.
+- В Cloudflare Worker создайте KV-пространство `npx wrangler kv namespace create PROFILES_KV` и раскомментируйте секцию `[[kv_namespaces]]` в `wrangler.toml`.

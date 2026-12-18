@@ -1,5 +1,6 @@
 import {
   ALLERGENS,
+  APP_VERSION,
   BUDGET_TIERS,
   DAYS_OF_WEEK,
   EQUIPMENT_LIST,
@@ -15,6 +16,7 @@ import {
   TRAINING_GOALS,
   availableGoalsForAge
 } from './constants.js';
+import { AVATAR_COLORS } from './profileStore.js';
 import {
   COOKING_METHOD_LABELS,
   PantryRecipeMatcher,
@@ -49,11 +51,34 @@ export function renderOnboarding(ui, state) {
   if (step === 0) {
     bodyHTML = `
       <div class="stack-sm">
-        <h2 style="margin:0;font-size:24px;font-weight:900">Добро пожаловать в «Атлет»</h2>
-        <p class="small muted" style="margin:0">Настроим персональный план тренировок и питания. Все данные хранятся локально и работают без интернета.</p>
+        ${
+          ob.creatingAdditional
+            ? '<button type="button" class="btn btn-sm btn-neutral" style="align-self:flex-start" data-action="cancel-new-profile">← Вернуться к текущему профилю</button>'
+            : ''
+        }
+        <h2 style="margin:0;font-size:24px;font-weight:900">${ob.creatingAdditional ? 'Новый профиль в «Атлет»' : 'Добро пожаловать в «Атлет»'}</h2>
+        <p class="small muted" style="margin:0">Создайте локальный профиль — прогресс сохраняется в 3 независимых хранилищах устройства и не пропадает при обновлении версии.</p>
+      </div>
+      <div class="card profile-shield-card row-between" style="gap:10px;padding:12px">
+        <div style="min-width:0">
+          <div class="bold small">Уже есть профиль или код?</div>
+          <div class="xs muted">Войдите в аккаунт на устройстве или восстановите по коду / файлу / облаку.</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary" style="flex-shrink:0" data-action="open-modal" data-modal="profiles">Войти</button>
       </div>
       <div class="card stack-sm">
-        <div class="field"><label>Ваше имя</label><input class="input" type="text" data-ob-field="name" value="${escapeHTML(ob.name)}" placeholder="Атлет" /></div>
+        <div class="grid-2">
+          <div class="field"><label>Ваше имя</label><input class="input" type="text" data-ob-field="name" value="${escapeHTML(ob.name)}" placeholder="Атлет" /></div>
+          <div class="field"><label>Логин @ (опц.)</label><input class="input" type="text" data-ob-field="username" value="${escapeHTML(ob.username || '')}" placeholder="artem" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>PIN-код (4 цифры, опц.)</label><input class="input" type="password" inputmode="numeric" maxlength="4" data-ob-field="pin" value="${escapeHTML(ob.pin || '')}" placeholder="Без PIN" /></div>
+          <div class="field"><label>Цвет аватара</label>
+            <div class="profile-color-row">
+              ${AVATAR_COLORS.map((col) => `<button type="button" class="profile-color-dot ${(ob.avatarColor || '#FF4528') === col ? 'active' : ''}" style="background:${col}" data-action="ob-pick-color" data-val="${col}" aria-label="Цвет ${col}"></button>`).join('')}
+            </div>
+          </div>
+        </div>
         <div class="grid-2">
           <div class="field"><label>Возраст (лет)</label><input class="input" type="number" min="13" max="85" data-ob-field="age" value="${ob.age}" /></div>
           <div class="field"><label>Пол (опц.)</label>
@@ -948,13 +973,16 @@ function renderProfileTab(ui, state) {
   const initial = escapeHTML((p.name || 'А').trim().charAt(0).toUpperCase() || 'А');
   const hM = Math.max(1, (Number(p.heightCm) || 175) / 100);
   const bmi = (Number(p.weightKg) / (hM * hM)).toFixed(1);
+  const prot = ui.protectionStatus || {};
+  const layersCount = [prot.hasLocalStorage !== false, prot.hasIndexedDB, prot.hasVaultCache].filter(Boolean).length || 1;
   return `
     <div class="card stack-sm">
       <div class="row-between">
         <div style="display:flex;align-items:center;gap:12px;min-width:0">
-          <div class="avatar-monogram">${initial}</div>
+          <div class="avatar-monogram" style="background:${escapeHTML(p.avatarColor || 'var(--accent)')}">${initial}</div>
           <div style="min-width:0">
             <div class="bold" style="font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(p.name)}</div>
+            <div class="xs muted">@${escapeHTML(p.username || 'atlet')} · v${APP_VERSION}</div>
             <div class="xs bold" style="color:var(--accent);margin-top:2px">${escapeHTML(TRAINING_GOALS[p.primaryGoal] || '')}</div>
           </div>
         </div>
@@ -965,6 +993,24 @@ function renderProfileTab(ui, state) {
         <span class="badge">${Math.round(p.heightCm)} см</span>
         <span class="badge">${formatWeight(p.weightKg)} кг</span>
         <span class="badge badge-info">ИМТ ${bmi}</span>
+      </div>
+    </div>
+
+    <div class="card profile-shield-card stack-sm">
+      <div class="row-between">
+        <div class="bold small">Аккаунт и сохранность прогресса</div>
+        <span class="quality-pill ok">✓ ${layersCount}/3 слоя</span>
+      </div>
+      <div class="quality-pill-row">
+        <span class="quality-pill ${prot.hasIndexedDB ? 'ok' : ''}">IndexedDB ${prot.hasIndexedDB ? '✓' : '…'}</span>
+        <span class="quality-pill ${prot.hasVaultCache ? 'ok' : ''}">Vault-кэш ${prot.hasVaultCache ? '✓' : '…'}</span>
+        <span class="quality-pill">Снимков: ${prot.snapshotsCount ?? 0}</span>
+        <span class="quality-pill">Профилей: ${prot.accountsCount || 1}</span>
+        ${prot.persistenceGranted ? '<span class="quality-pill ok">Persistent ✓</span>' : ''}
+      </div>
+      <div class="grid-2">
+        <button type="button" class="btn btn-sm btn-secondary" data-action="open-modal" data-modal="profiles">👤 Сменить / Создать</button>
+        <button type="button" class="btn btn-sm btn-primary" data-action="open-modal" data-modal="profile-sync">🔐 Код / Снимки</button>
       </div>
     </div>
 
@@ -2311,9 +2357,22 @@ export function renderActiveModal(ui, state, seed, { animateModal = true } = {})
   } else if (modal === 'edit-profile') {
     title = 'Параметры профиля';
     const p = state.profile;
+    const epColor = ui.editProfileColor || p.avatarColor || '#FF4528';
     body = `
       <div class="card stack-sm">
-        <div class="field"><label>Имя</label><input class="input" id="ep-name" value="${escapeHTML(p.name)}" /></div>
+        <div class="grid-2">
+          <div class="field"><label>Имя</label><input class="input" id="ep-name" value="${escapeHTML(p.name)}" /></div>
+          <div class="field"><label>Логин @</label><input class="input" id="ep-username" value="${escapeHTML(p.username || '')}" placeholder="artem" /></div>
+        </div>
+        <div class="field"><label>Цвет аватара</label>
+          <div class="profile-color-row">
+            ${AVATAR_COLORS.map((col) => `<button type="button" class="profile-color-dot ${epColor === col ? 'active' : ''}" style="background:${col}" data-action="ep-pick-color" data-val="${col}" aria-label="Цвет ${col}"></button>`).join('')}
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Новый PIN (4 цифры, опц.)</label><input class="input" type="password" inputmode="numeric" maxlength="4" id="ep-pin" placeholder="Не менять" /></div>
+          <div class="field"><label>&nbsp;</label><button type="button" class="btn btn-sm btn-neutral btn-block" data-action="clear-profile-pin">Снять PIN-код</button></div>
+        </div>
         <div class="grid-3">
           <div class="field"><label>Возраст</label><input class="input" type="number" id="ep-age" value="${p.age}" /></div>
           <div class="field"><label>Рост (см)</label><input class="input" type="number" id="ep-height" value="${p.heightCm}" /></div>
@@ -2324,6 +2383,136 @@ export function renderActiveModal(ui, state, seed, { animateModal = true } = {})
         <div class="field"><label>Дней в неделю</label><input class="input" type="number" min="2" max="6" id="ep-days" value="${p.trainingDaysPerWeek}" /></div>
         <div class="field"><label>Бюджет питания</label><select class="select" id="ep-budget">${Object.entries(BUDGET_TIERS).map(([k, v]) => `<option value="${k}" ${p.budgetTier === k ? 'selected' : ''}>${v.name}</option>`).join('')}</select></div>
         <button type="button" class="btn btn-success btn-block" data-action="save-profile">Сохранить изменения</button>
+      </div>
+    `;
+  } else if (modal === 'profiles') {
+    title = 'Профили на устройстве';
+    const reg = ui.profilesList || { activeProfileId: null, accounts: [] };
+    const accounts = reg.accounts || [];
+    body = `
+      <div class="card stack-sm">
+        <div class="bold small">Сохранённые аккаунты (${accounts.length})</div>
+        <div class="xs muted">Каждый профиль хранит свою программу, историю тренировок, рекорды и дневник питания. При обновлении версии данные автоматически мигрируются.</div>
+        ${
+          accounts.length
+            ? accounts
+                .map((acc) => {
+                  const isAct = acc.id === reg.activeProfileId && state.profile.hasCompletedOnboarding;
+                  const ini = escapeHTML((acc.displayName || 'А').trim().charAt(0).toUpperCase() || 'А');
+                  return `
+                    <div class="profile-account-row ${isAct ? 'is-active' : ''}">
+                      <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                        <span class="profile-avatar-dot" style="background:${escapeHTML(acc.avatarColor || '#FF4528')}">${ini}</span>
+                        <div style="min-width:0">
+                          <div class="bold small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(acc.displayName)} ${acc.pinHash ? '🔒' : ''}</div>
+                          <div class="xs muted">@${escapeHTML(acc.username || 'atlet')} · Трен: ${acc.sessionsCount || 0} · Еда: ${acc.diaryCount || 0}</div>
+                        </div>
+                      </div>
+                      <div style="display:flex;gap:6px;flex-shrink:0">
+                        ${
+                          isAct
+                            ? '<span class="badge badge-accent">Активен</span>'
+                            : `<button type="button" class="btn btn-sm btn-primary" data-action="switch-profile" data-id="${escapeHTML(acc.id)}">Войти</button>
+                               <button type="button" class="btn btn-sm btn-neutral" data-action="delete-profile" data-id="${escapeHTML(acc.id)}" aria-label="Удалить">✕</button>`
+                        }
+                      </div>
+                    </div>
+                  `;
+                })
+                .join('')
+            : '<div class="small muted">На этом устройстве пока нет завершённых профилей.</div>'
+        }
+        ${
+          ui.pinPromptProfileId
+            ? `<div class="card stack-sm" style="background:var(--surface-2);border:1px solid var(--accent)">
+                 <div class="bold small">Введите PIN-код для входа</div>
+                 ${ui.pinError ? `<div class="xs" style="color:var(--danger)">${escapeHTML(ui.pinError)}</div>` : ''}
+                 <div class="row-between" style="gap:8px">
+                   <input class="input" type="password" inputmode="numeric" maxlength="4" id="pin-unlock-input" placeholder="4 цифры" style="flex:1" />
+                   <button type="button" class="btn btn-sm btn-primary" data-action="confirm-pin-switch" data-id="${escapeHTML(ui.pinPromptProfileId)}">Открыть</button>
+                 </div>
+               </div>`
+            : ''
+        }
+      </div>
+      <div class="stack-sm">
+        <button type="button" class="btn btn-primary btn-block" data-action="start-new-profile">+ Создать новый профиль</button>
+        <button type="button" class="btn btn-secondary btn-block" data-action="open-modal" data-modal="profile-sync">🔑 Восстановить по коду / файлу / облаку</button>
+      </div>
+    `;
+  } else if (modal === 'profile-sync') {
+    title = 'Защита и перенос профиля';
+    const snaps = ui.profileSnapshots || [];
+    const syncSt = ui.syncModal || {};
+    const reasonLabel = (r) => ({ app_update: 'Обновление', auto_daily: 'Авто-снимок', manual: 'Вручную', created: 'Создание' }[r] || 'Снимок');
+    const hasCloudUrl = Boolean((syncSt.serverUrl || state.settings.syncBackendURL || state.settings.aiBackendURL || '').trim());
+    body = `
+      <div class="card stack-sm">
+        <div class="bold small">1. Код переноса профиля (офлайн, без интернета)</div>
+        <div class="xs muted">Сохраните код в Заметки или Telegram — при обновлении браузера, очистке кэша или смене iPhone он полностью восстановит профиль и все тренировки.</div>
+        ${
+          state.profile.hasCompletedOnboarding
+            ? `<button type="button" class="btn btn-primary btn-block" data-action="generate-sync-code">Создать и скопировать код профиля</button>`
+            : '<div class="xs muted">Сначала завершите настройку профиля или вставьте готовый код ниже.</div>'
+        }
+        ${
+          syncSt.generatedCode
+            ? `<textarea class="sync-code-box" readonly>${escapeHTML(syncSt.generatedCode)}</textarea>
+               <button type="button" class="btn btn-sm btn-secondary btn-block" data-action="copy-sync-code">📋 Скопировать код ещё раз</button>`
+            : ''
+        }
+        <textarea class="sync-code-box" id="import-sync-code-input" placeholder="Вставьте код вида ATLET1G:... или ATLET1J:... для восстановления"></textarea>
+        <button type="button" class="btn btn-success btn-block" data-action="restore-sync-code">Восстановить профиль по коду</button>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="bold small">2. Файл профиля (iPhone «Файлы» / iCloud Drive)</div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-secondary" data-action="export-backup">Сохранить файл</button>
+          <label class="btn btn-neutral" style="cursor:pointer;text-align:center">
+            Загрузить файл
+            <input type="file" accept="application/json,.json" style="display:none" data-action="import-backup-file" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div class="bold small">3. Точки отката (IndexedDB)</div>
+          <button type="button" class="btn btn-sm btn-neutral" data-action="create-snapshot">+ Снимок</button>
+        </div>
+        <div class="xs muted">Автоматически создаются при обновлении версии (${APP_VERSION}) и раз в день.</div>
+        ${
+          snaps.length
+            ? snaps
+                .map(
+                  (s) => `
+                  <div class="snapshot-row">
+                    <div>
+                      <div class="bold xs">${reasonLabel(s.reason)} · v${escapeHTML(s.appVersion || APP_VERSION)}</div>
+                      <div class="xs muted">${new Date(s.createdAt).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · Трен: ${s.sessionsCount}, Еда: ${s.diaryCount}</div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-secondary" data-action="restore-snapshot" data-id="${escapeHTML(s.id)}">Откатить</button>
+                  </div>`
+                )
+                .join('')
+            : '<div class="xs muted">Снимки появятся сразу после сохранения профиля.</div>'
+        }
+      </div>
+
+      <div class="card stack-sm">
+        <div class="bold small">4. Облачная синхронизация (опционально)</div>
+        <div class="xs muted">Хранит зашифрованный ключом SHA-256 профиль на вашем сервере или Cloudflare Worker (см. <b>server/README.md</b>).</div>
+        <input class="input" id="cloud-sync-url" placeholder="https://ваш-бэкенд.workers.dev" value="${escapeHTML(syncSt.serverUrl || state.settings.syncBackendURL || state.settings.aiBackendURL || '')}" />
+        <div class="grid-2">
+          <input class="input" id="cloud-sync-user" placeholder="@логин" value="${escapeHTML(syncSt.username || state.profile.username || '')}" />
+          <input class="input" type="password" id="cloud-sync-pass" placeholder="Пароль синхр. (4+)" value="${escapeHTML(syncSt.password || '')}" />
+        </div>
+        <div class="row-between small"><span>Авто-синхронизация (при наличии сервера)</span><label class="ios-switch"><input type="checkbox" ${state.settings.autoCloudSync ? 'checked' : ''} data-action="toggle-setting" data-key="autoCloudSync" /><span class="ios-switch-track"></span></label></div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-secondary" data-action="cloud-profile-push" ${!hasCloudUrl || !state.profile.hasCompletedOnboarding ? '' : ''}>☁️ Сохранить</button>
+          <button type="button" class="btn btn-primary" data-action="cloud-profile-pull">☁️ Загрузить</button>
+        </div>
       </div>
     `;
   } else if (modal === 'settings') {
@@ -2375,6 +2564,7 @@ export function renderActiveModal(ui, state, seed, { animateModal = true } = {})
       </div>
       <div class="card stack-sm">
         <div class="bold small">Резервное копирование</div>
+        <button type="button" class="btn btn-primary btn-block" data-action="open-modal" data-modal="profile-sync">🔐 Код переноса, снимки и облако</button>
         <button type="button" class="btn btn-secondary btn-block" data-action="export-backup">Экспорт всех данных (JSON)</button>
         <label class="btn btn-neutral btn-block" style="cursor:pointer">
           Восстановить из файла (JSON)

@@ -10,3 +10,9 @@ ALLOWED_ORIGIN = "*"
 #   npx wrangler secret put GEMINI_API_KEY
 #   npx wrangler secret put OPENAI_API_KEY
 #   npx wrangler secret put USDA_API_KEY
+#
+# Optional Cloudflare KV for Cloud Profile Sync across devices/updates:
+#   npx wrangler kv namespace create PROFILES_KV
+# [[kv_namespaces]]
+# binding = "PROFILES_KV"
+# id = "<your-kv-namespace-id>"

@@ -197,6 +197,9 @@ export const BUDGET_TIERS = {
   premium: { name: 'Расширенный', rank: 2 }
 };
 
+export const APP_VERSION = '2.4.0';
+export const SCHEMA_VERSION = 2;
+
 export const GENDERS = {
   notSpecified: 'Не указывать',
   male: 'Мужской',

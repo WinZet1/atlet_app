@@ -2,13 +2,18 @@
 """Atlet AI Food Vision & Nutrition Backend (Python stdlib HTTP server + swappable providers)."""
 import json
 import os
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FOODS_JSON = os.path.join(ROOT_DIR, "docs", "data", "foods_ru.json")
+PROFILES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "profiles_data")
+SYNC_KEY_RE = re.compile(r"^[a-f0-9]{64}$")
+MAX_PROFILE_BYTES = 2 * 1024 * 1024
 
 
 def load_foods():
@@ -31,7 +36,8 @@ def get_config():
         "model": model,
         "hasVisionKey": has_key,
         "hasUsdaKey": bool(os.environ.get("USDA_API_KEY")),
-        "version": "2.0-py",
+        "hasProfileSync": True,
+        "version": "2.1-py",
     }
 
 
@@ -194,6 +200,60 @@ def analyze_label_request(body, model_caller=call_provider):
     return 200, ai
 
 
+def sync_profile_request(body, store_dir=None):
+    if body.get("consentGranted") is not True:
+        return 403, {"error": "Требуется согласие пользователя на облачное сохранение."}
+    sync_key = str(body.get("syncKey", "")).strip().lower()
+    if not SYNC_KEY_RE.match(sync_key):
+        return 400, {"error": "Некорректный ключ синхронизации (ожидается SHA-256)."}
+    payload = body.get("payload")
+    if not isinstance(payload, dict) or not isinstance(payload.get("profile"), dict):
+        return 400, {"error": "Отсутствуют корректные данные профиля в payload."}
+
+    target_dir = store_dir or os.environ.get("PROFILES_DATA_DIR") or PROFILES_DIR
+    os.makedirs(target_dir, exist_ok=True)
+    record = {
+        "username": str(body.get("username", "")).strip()[:32],
+        "displayName": str(body.get("displayName", "")).strip()[:64],
+        "updatedAt": str(body.get("updatedAt", "")).strip()[:40],
+        "appVersion": str(body.get("appVersion", "")).strip()[:24],
+        "savedAt": datetime.now(timezone.utc).isoformat(),
+        "payload": payload,
+    }
+    raw_bytes = json.dumps(record, ensure_ascii=False).encode("utf-8")
+    if len(raw_bytes) > MAX_PROFILE_BYTES:
+        return 413, {"error": "Размер резервной копии профиля превышает лимит 2 МБ."}
+
+    target_path = os.path.join(target_dir, f"{sync_key}.json")
+    tmp_path = f"{target_path}.tmp"
+    with open(tmp_path, "wb") as f:
+        f.write(raw_bytes)
+    os.replace(tmp_path, target_path)
+    return 200, {
+        "ok": True,
+        "username": record["username"],
+        "displayName": record["displayName"],
+        "savedAt": record["savedAt"],
+        "sizeBytes": len(raw_bytes),
+    }
+
+
+def pull_profile_request(body, store_dir=None):
+    if body.get("consentGranted") is not True:
+        return 403, {"error": "Требуется согласие пользователя на загрузку профиля."}
+    sync_key = str(body.get("syncKey", "")).strip().lower()
+    if not SYNC_KEY_RE.match(sync_key):
+        return 400, {"error": "Некорректный ключ синхронизации (ожидается SHA-256)."}
+
+    target_dir = store_dir or os.environ.get("PROFILES_DATA_DIR") or PROFILES_DIR
+    target_path = os.path.join(target_dir, f"{sync_key}.json")
+    if not os.path.isfile(target_path):
+        return 404, {"error": "Профиль не найден на сервере. Проверьте логин и пароль синхронизации."}
+    with open(target_path, "r", encoding="utf-8") as f:
+        record = json.load(f)
+    return 200, {"ok": True, **record}
+
+
 def analyze_text_request(body, model_caller=call_provider):
     if body.get("consentGranted") is not True:
         return 403, {"error": "Требуется согласие пользователя."}
@@ -266,6 +326,10 @@ class AtletHandler(BaseHTTPRequestHandler):
                 code, out = analyze_label_request(body)
             elif self.path == "/api/food/analyze-text":
                 code, out = analyze_text_request(body)
+            elif self.path == "/api/profile/sync":
+                code, out = sync_profile_request(body)
+            elif self.path == "/api/profile/pull":
+                code, out = pull_profile_request(body)
             elif self.path == "/api/ai/chat":
                 if body.get("consentGranted") is not True:
                     code, out = 403, {"error": "Требуется согласие пользователя."}

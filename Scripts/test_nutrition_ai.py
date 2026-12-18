@@ -174,6 +174,52 @@ class NutritionAITests(unittest.TestCase):
         norms = np.linalg.norm(mat, axis=1)
         self.assertTrue(np.all((norms > 0.98) & (norms < 1.02)))
 
+    def test_cloud_profile_sync_and_pull(self):
+        import hashlib
+        import tempfile
+
+        sync_key = hashlib.sha256(b"atlet_sync_v1:artem:pass1234").hexdigest()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            code_no_consent, _ = backend.sync_profile_request(
+                {"consentGranted": False, "syncKey": sync_key, "payload": {"profile": {"name": "Артём"}}},
+                store_dir=tmpdir,
+            )
+            self.assertEqual(code_no_consent, 403)
+
+            code_bad_key, _ = backend.sync_profile_request(
+                {"consentGranted": True, "syncKey": "../evil", "payload": {"profile": {"name": "Артём"}}},
+                store_dir=tmpdir,
+            )
+            self.assertEqual(code_bad_key, 400)
+
+            code_push, res_push = backend.sync_profile_request(
+                {
+                    "consentGranted": True,
+                    "syncKey": sync_key,
+                    "username": "artem",
+                    "displayName": "Артём",
+                    "appVersion": "2.4.0",
+                    "payload": {"profile": {"name": "Артём"}, "sessions": [{"id": "s1"}], "nutritionEntries": [{"id": "n1"}]},
+                },
+                store_dir=tmpdir,
+            )
+            self.assertEqual(code_push, 200)
+            self.assertTrue(res_push["ok"])
+
+            code_pull, res_pull = backend.pull_profile_request(
+                {"consentGranted": True, "syncKey": sync_key},
+                store_dir=tmpdir,
+            )
+            self.assertEqual(code_pull, 200)
+            self.assertEqual(res_pull["payload"]["profile"]["name"], "Артём")
+            self.assertEqual(len(res_pull["payload"]["sessions"]), 1)
+
+            code_miss, _ = backend.pull_profile_request(
+                {"consentGranted": True, "syncKey": "0" * 64},
+                store_dir=tmpdir,
+            )
+            self.assertEqual(code_miss, 404)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

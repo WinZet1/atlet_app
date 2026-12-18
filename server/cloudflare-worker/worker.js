@@ -121,7 +121,8 @@ function getProviderConfig(env) {
     provider,
     model,
     hasVisionKey: provider === 'gemini' ? Boolean(env.GEMINI_API_KEY) : Boolean(env.OPENAI_API_KEY),
-    hasUsdaKey: Boolean(env.USDA_API_KEY)
+    hasUsdaKey: Boolean(env.USDA_API_KEY),
+    hasProfileSync: Boolean(env.PROFILES_KV)
   };
 }
 
@@ -327,6 +328,49 @@ export default {
         const prompt = `Разбери описание приёма пищи на русском языке на конкретные продукты и их граммовку (учитывая сырой/готовый вид): "${text}"`;
         const ai = await callModel(env, { prompt, schema: TEXT_MEAL_SCHEMA });
         return jsonResponse({ ...ai, provider: cfg.provider, model: cfg.model }, 200, env, request);
+      }
+
+      if (url.pathname === '/api/profile/sync') {
+        if (!env.PROFILES_KV) {
+          return jsonResponse({ error: 'Облачное хранилище PROFILES_KV не подключено в wrangler.toml.' }, 501, env, request);
+        }
+        const syncKey = String(body.syncKey || '').trim().toLowerCase();
+        if (!/^[a-f0-9]{64}$/.test(syncKey)) {
+          return jsonResponse({ error: 'Некорректный ключ синхронизации.' }, 400, env, request);
+        }
+        if (!body.payload || typeof body.payload !== 'object' || !body.payload.profile) {
+          return jsonResponse({ error: 'Отсутствуют данные профиля.' }, 400, env, request);
+        }
+        const record = {
+          username: String(body.username || '').slice(0, 32),
+          displayName: String(body.displayName || '').slice(0, 64),
+          updatedAt: String(body.updatedAt || '').slice(0, 40),
+          appVersion: String(body.appVersion || '').slice(0, 24),
+          savedAt: new Date().toISOString(),
+          payload: body.payload
+        };
+        const serialized = JSON.stringify(record);
+        if (serialized.length > 2 * 1024 * 1024) {
+          return jsonResponse({ error: 'Размер профиля превышает лимит 2 МБ.' }, 413, env, request);
+        }
+        await env.PROFILES_KV.put(`prof:${syncKey}`, serialized);
+        return jsonResponse({ ok: true, savedAt: record.savedAt }, 200, env, request);
+      }
+
+      if (url.pathname === '/api/profile/pull') {
+        if (!env.PROFILES_KV) {
+          return jsonResponse({ error: 'Облачное хранилище PROFILES_KV не подключено в wrangler.toml.' }, 501, env, request);
+        }
+        const syncKey = String(body.syncKey || '').trim().toLowerCase();
+        if (!/^[a-f0-9]{64}$/.test(syncKey)) {
+          return jsonResponse({ error: 'Некорректный ключ синхронизации.' }, 400, env, request);
+        }
+        const raw = await env.PROFILES_KV.get(`prof:${syncKey}`);
+        if (!raw) {
+          return jsonResponse({ error: 'Профиль не найден в облаке. Проверьте логин и пароль.' }, 404, env, request);
+        }
+        const record = JSON.parse(raw);
+        return jsonResponse({ ok: true, ...record }, 200, env, request);
       }
 
       if (url.pathname === '/api/ai/chat') {
