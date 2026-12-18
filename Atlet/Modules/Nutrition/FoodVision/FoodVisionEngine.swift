@@ -5,6 +5,21 @@ import UIKit
 
 enum FoodVisionEngine {
 
+    private struct VisionLabelScore: Sendable {
+        let id: String
+        let conf: Double
+    }
+
+    private struct FoodNutritionSnapshot: Sendable {
+        let key: String
+        let name: String
+        let kcalPer100g: Double
+        let proteinPer100g: Double
+        let fatPer100g: Double
+        let carbsPer100g: Double
+        let fiberPer100g: Double
+    }
+
     // MARK: - Taxonomy Loading (Cached)
 
     private static var cachedTaxonomy: [FoodTaxonomyClass]?
@@ -263,13 +278,24 @@ enum FoodVisionEngine {
     ) async -> FoodAnalysisResult {
         let clampedTotal = max(20.0, totalGrams)
         let taxonomy = loadTaxonomy()
+        let foodSnapshots = foods.map {
+            FoodNutritionSnapshot(
+                key: $0.key,
+                name: $0.name,
+                kcalPer100g: $0.kcalPer100g,
+                proteinPer100g: $0.proteinPer100g,
+                fatPer100g: $0.fatPer100g,
+                carbsPer100g: $0.carbsPer100g,
+                fiberPer100g: $0.fiberPer100g
+            )
+        }
 
-        // Run CV pipeline off main thread
+        // Run CV pipeline off main thread using Sendable snapshots
         let localResult = await Task.detached(priority: .userInitiated) {
             runLocalVisionPipeline(
                 image: image,
                 totalGrams: clampedTotal,
-                foods: foods,
+                foods: foodSnapshots,
                 taxonomy: taxonomy,
                 personalMemory: personalMemory,
                 mode: mode
@@ -283,7 +309,7 @@ enum FoodVisionEngine {
            let cloudEnhanced = await tryCloudFoodVerification(
                 image: image,
                 localResult: localResult,
-                foods: foods,
+                foods: foodSnapshots,
                 backendURL: backendURL,
                 apiToken: apiToken
            ) {
@@ -296,7 +322,7 @@ enum FoodVisionEngine {
     private static func runLocalVisionPipeline(
         image: UIImage,
         totalGrams: Double,
-        foods: [FoodProductRecord],
+        foods: [FoodNutritionSnapshot],
         taxonomy: [FoodTaxonomyClass],
         personalMemory: [PersonalFoodMemoryItem],
         mode: FoodVisionMode
@@ -353,10 +379,10 @@ enum FoodVisionEngine {
         let primaryBox = saliencyRequest.results?.first?.salientObjects?.first?.boundingBox
             ?? CGRect(x: 0.12, y: 0.15, width: 0.76, height: 0.70)
 
-        let globalLabels = (classifyRequest.results ?? [])
+        let globalLabels: [VisionLabelScore] = (classifyRequest.results ?? [])
             .filter { $0.confidence >= 0.04 }
             .prefix(10)
-            .map { (id: $0.identifier.lowercased(), conf: Double($0.confidence)) }
+            .map { VisionLabelScore(id: $0.identifier.lowercased(), conf: Double($0.confidence)) }
 
         // Analyze 2 horizontal regions when the salient region is wide enough (multi-item plate)
         var detectedComponents: [RecognizedFoodComponent] = []
@@ -441,7 +467,7 @@ enum FoodVisionEngine {
         )
     }
 
-    private static func classifyCrop(cgImage: CGImage, normalizedRect: CGRect) -> [(id: String, conf: Double)] {
+    private static func classifyCrop(cgImage: CGImage, normalizedRect: CGRect) -> [VisionLabelScore] {
         let w = CGFloat(cgImage.width)
         let h = CGFloat(cgImage.height)
         let cropRect = CGRect(
@@ -457,11 +483,11 @@ enum FoodVisionEngine {
         return (req.results ?? [])
             .filter { $0.confidence >= 0.05 }
             .prefix(6)
-            .map { ($0.identifier.lowercased(), Double($0.confidence)) }
+            .map { VisionLabelScore(id: $0.identifier.lowercased(), conf: Double($0.confidence)) }
     }
 
     private static func matchTaxonomy(
-        visionLabels: [(id: String, conf: Double)],
+        visionLabels: [VisionLabelScore],
         colorSig: [Float],
         taxonomy: [FoodTaxonomyClass],
         excludingIds: Set<String>
@@ -525,7 +551,7 @@ enum FoodVisionEngine {
 
     private static func buildComponentsFromMemory(
         _ memory: PersonalFoodMemoryItem,
-        foods: [FoodProductRecord],
+        foods: [FoodNutritionSnapshot],
         totalGrams: Double
     ) -> [RecognizedFoodComponent] {
         let sumProp = max(0.001, memory.components.map(\.proportion).reduce(0, +))
@@ -555,13 +581,13 @@ enum FoodVisionEngine {
         }
     }
 
-    private static func bestFoodMatch(forName name: String, in foods: [FoodProductRecord]) -> FoodProductRecord? {
+    private static func bestFoodMatch(forName name: String, in foods: [FoodNutritionSnapshot]) -> FoodNutritionSnapshot? {
         let tokens = name.lowercased().split { !$0.isLetter }.map(String.init).filter { $0.count >= 3 }
         guard !tokens.isEmpty else { return nil }
         return foods.max { scoreFoodMatch(name: $0.name.lowercased(), tokens: tokens) < scoreFoodMatch(name: $1.name.lowercased(), tokens: tokens) }
     }
 
-    private static func fallbackComponents(foods: [FoodProductRecord], totalGrams: Double) -> [RecognizedFoodComponent] {
+    private static func fallbackComponents(foods: [FoodNutritionSnapshot], totalGrams: Double) -> [RecognizedFoodComponent] {
         let chicken = foods.first(where: { $0.name.lowercased().contains("курин") })
         let buckwheat = foods.first(where: { $0.name.lowercased().contains("греч") })
         let base = [
@@ -640,7 +666,7 @@ enum FoodVisionEngine {
     private static func tryCloudFoodVerification(
         image: UIImage,
         localResult: FoodAnalysisResult,
-        foods: [FoodProductRecord],
+        foods: [FoodNutritionSnapshot],
         backendURL: String,
         apiToken: String?
     ) async -> FoodAnalysisResult? {

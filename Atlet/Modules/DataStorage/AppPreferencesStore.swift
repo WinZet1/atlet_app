@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-enum FoodVisionMode: String, Codable, CaseIterable, Identifiable {
+enum FoodVisionMode: String, Codable, CaseIterable, Identifiable, Sendable {
     case offline
     case hybrid
     case maxAccuracy

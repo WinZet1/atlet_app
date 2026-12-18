@@ -126,53 +126,55 @@ struct AnatomicalMuscleMapView: View {
         return GeometryReader { geo in
             Canvas { context, size in
                 guard let atlas else { return }
-                var cgTransform = fitTransform(viewBox: atlas.viewBox, in: size)
+                let transform = fitTransform(viewBox: atlas.viewBox, in: size)
 
-                // 1. Subtle anatomical body outline & neutral silhouette
-                if let outline = atlas.outlinePath.copy(using: &cgTransform) {
-                    let baseFill = isDark
-                        ? Color(red: 0.17, green: 0.19, blue: 0.24)
-                        : Color(red: 0.89, green: 0.91, blue: 0.94)
-                    let borderColor = isDark
-                        ? Color.white.opacity(0.14)
-                        : Color.black.opacity(0.14)
-                    context.fill(Path(outline), with: .color(baseFill))
-                    context.stroke(Path(outline), with: .color(borderColor), lineWidth: 1.0)
-                }
-
-                // 2. Neutral layers (skin, tendon, stabilizer, hair)
-                for layer in atlas.neutralLayers {
-                    guard let cg = layer.path.copy(using: &cgTransform) else { continue }
-                    let fill: Color
-                    switch layer.role {
-                    case "hair":
-                        fill = isDark ? Color(white: 0.28) : Color(white: 0.72)
-                    case "tendon":
-                        fill = isDark ? Color.white.opacity(0.13) : Color.black.opacity(0.08)
-                    case "stabilizer":
-                        fill = isDark ? Color.white.opacity(0.09) : Color.black.opacity(0.05)
-                    default:
-                        fill = isDark ? Color(red: 0.22, green: 0.24, blue: 0.30) : Color(red: 0.94, green: 0.95, blue: 0.97)
+                withUnsafePointer(to: transform) { transformPtr in
+                    // 1. Subtle anatomical body outline & neutral silhouette
+                    if let outline = atlas.outlinePath.copy(using: transformPtr) {
+                        let baseFill = isDark
+                            ? Color(red: 0.17, green: 0.19, blue: 0.24)
+                            : Color(red: 0.89, green: 0.91, blue: 0.94)
+                        let borderColor = isDark
+                            ? Color.white.opacity(0.14)
+                            : Color.black.opacity(0.14)
+                        context.fill(Path(outline), with: .color(baseFill))
+                        context.stroke(Path(outline), with: .color(borderColor), lineWidth: 1.0)
                     }
-                    context.fill(Path(cg), with: .color(fill))
-                }
 
-                // 3. All muscle groups in anatomical layer order
-                let muscleBorder = isDark ? Color.black.opacity(0.35) : Color.white.opacity(0.65)
-                let sortedKeys = atlas.muscles.keys.sorted { $0.rawValue < $1.rawValue }
-                for muscle in sortedKeys {
-                    guard let shapes = atlas.muscles[muscle] else { continue }
-                    let color = fillColor(for: muscle)
-                    for shape in shapes {
-                        guard let transformed = shape.path.copy(using: &cgTransform) else { continue }
-                        context.drawLayer { layerCtx in
-                            if let clipRaw = shape.clipPolygon,
-                               let clipTransformed = clipRaw.copy(using: &cgTransform) {
-                                layerCtx.clip(to: Path(clipTransformed))
+                    // 2. Neutral layers (skin, tendon, stabilizer, hair)
+                    for layer in atlas.neutralLayers {
+                        guard let cg = layer.path.copy(using: transformPtr) else { continue }
+                        let fill: Color
+                        switch layer.role {
+                        case "hair":
+                            fill = isDark ? Color(white: 0.28) : Color(white: 0.72)
+                        case "tendon":
+                            fill = isDark ? Color.white.opacity(0.13) : Color.black.opacity(0.08)
+                        case "stabilizer":
+                            fill = isDark ? Color.white.opacity(0.09) : Color.black.opacity(0.05)
+                        default:
+                            fill = isDark ? Color(red: 0.22, green: 0.24, blue: 0.30) : Color(red: 0.94, green: 0.95, blue: 0.97)
+                        }
+                        context.fill(Path(cg), with: .color(fill))
+                    }
+
+                    // 3. All muscle groups in anatomical layer order
+                    let muscleBorder = isDark ? Color.black.opacity(0.35) : Color.white.opacity(0.65)
+                    let sortedKeys = atlas.muscles.keys.sorted { $0.rawValue < $1.rawValue }
+                    for muscle in sortedKeys {
+                        guard let shapes = atlas.muscles[muscle] else { continue }
+                        let color = fillColor(for: muscle)
+                        for shape in shapes {
+                            guard let transformed = shape.path.copy(using: transformPtr) else { continue }
+                            context.drawLayer { layerCtx in
+                                if let clipRaw = shape.clipPolygon,
+                                   let clipTransformed = clipRaw.copy(using: transformPtr) {
+                                    layerCtx.clip(to: Path(clipTransformed))
+                                }
+                                let p = Path(transformed)
+                                layerCtx.fill(p, with: .color(color))
+                                layerCtx.stroke(p, with: .color(muscleBorder), lineWidth: 0.75)
                             }
-                            let p = Path(transformed)
-                            layerCtx.fill(p, with: .color(color))
-                            layerCtx.stroke(p, with: .color(muscleBorder), lineWidth: 0.75)
                         }
                     }
                 }

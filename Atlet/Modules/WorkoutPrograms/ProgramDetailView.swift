@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct ProgramDetailView: View {
     @Environment(\.modelContext) private var modelContext
@@ -27,14 +28,20 @@ struct ProgramDetailView: View {
         )
     }
 
-    private var muscleSetDistribution: [(muscle: MuscleGroup, sets: Int)] {
+    private struct MuscleVolumeItem: Identifiable {
+        let muscle: MuscleGroup
+        let sets: Int
+        var id: MuscleGroup { muscle }
+    }
+
+    private var muscleSetDistribution: [MuscleVolumeItem] {
         var counts: [MuscleGroup: Int] = [:]
         for day in program.days {
             for ex in day.exercises {
                 counts[ex.primaryMuscle, default: 0] += ex.workingSets
             }
         }
-        return counts.map { ($0.key, $0.value) }.sorted { $0.sets > $1.sets }
+        return counts.map { MuscleVolumeItem(muscle: $0.key, sets: $0.value) }.sorted { $0.sets > $1.sets }
     }
 
     private var shareTextSummary: String {
@@ -111,7 +118,7 @@ struct ProgramDetailView: View {
                             Text("Недельный объём по мышцам")
                                 .font(.headline)
                             let maxSets = max(1, muscleSetDistribution.first?.sets ?? 1)
-                            ForEach(muscleSetDistribution.prefix(6), id: \.muscle) { item in
+                            ForEach(muscleSetDistribution.prefix(6)) { item in
                                 HStack(spacing: 8) {
                                     Text(item.muscle.shortName)
                                         .font(.caption)

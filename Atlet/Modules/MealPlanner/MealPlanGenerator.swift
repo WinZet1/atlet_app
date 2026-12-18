@@ -122,7 +122,7 @@ enum MealPlanGenerator {
                 }
             }
         }
-        return totals.map { ($0.key, $0.value.rounded()) }.sorted { $0.name < $1.name }
+        return totals.map { (name: $0.key, grams: $0.value.rounded()) }.sorted { $0.name < $1.name }
     }
 
     // MARK: - Helpers

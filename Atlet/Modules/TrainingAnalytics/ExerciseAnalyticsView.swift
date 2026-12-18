@@ -17,14 +17,20 @@ struct ExerciseAnalyticsView: View {
         let tonnage: Double
     }
 
-    private var performedExercisesList: [(key: String, name: String)] {
+    private struct PerformedExerciseOption: Identifiable {
+        let key: String
+        let name: String
+        var id: String { key }
+    }
+
+    private var performedExercisesList: [PerformedExerciseOption] {
         var map: [String: String] = [:]
         for session in sessions {
             for ex in session.exercises where !ex.isSkipped {
                 map[ex.exerciseKey] = ex.exerciseName
             }
         }
-        return map.map { ($0.key, $0.value) }.sorted { $0.1 < $1.1 }
+        return map.map { PerformedExerciseOption(key: $0.key, name: $0.value) }.sorted { $0.name < $1.name }
     }
 
     private var points: [Point] {
@@ -55,7 +61,7 @@ struct ExerciseAnalyticsView: View {
                 } else {
                     AtletCard {
                         Picker("Упражнение", selection: $selectedExerciseKey) {
-                            ForEach(performedExercisesList, id: \.key) { item in
+                            ForEach(performedExercisesList) { item in
                                 Text(item.name).tag(item.key)
                             }
                         }

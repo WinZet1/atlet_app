@@ -70,7 +70,18 @@ struct WorkoutSessionDetailView: View {
                                         .foregroundStyle(Color.atletTextSecondary)
                                     Spacer()
                                     if isEditing {
-                                        TextField("Вес", value: $editableExercises[exIdx].sets[setIdx].weightKg, format: .number)
+                                        TextField("Вес", value: Binding(
+                                            get: {
+                                                guard editableExercises.indices.contains(exIdx),
+                                                      editableExercises[exIdx].sets.indices.contains(setIdx) else { return 0 }
+                                                return editableExercises[exIdx].sets[setIdx].weightKg
+                                            },
+                                            set: { newValue in
+                                                guard editableExercises.indices.contains(exIdx),
+                                                      editableExercises[exIdx].sets.indices.contains(setIdx) else { return }
+                                                editableExercises[exIdx].sets[setIdx].weightKg = max(0, newValue)
+                                            }
+                                        ), format: .number)
                                             .keyboardType(.decimalPad)
                                             .multilineTextAlignment(.center)
                                             .frame(width: 64)
@@ -79,7 +90,18 @@ struct WorkoutSessionDetailView: View {
                                             .clipShape(RoundedRectangle(cornerRadius: 6))
                                         Text("кг ×")
                                             .font(.caption)
-                                        TextField("Повт.", value: $editableExercises[exIdx].sets[setIdx].reps, format: .number)
+                                        TextField("Повт.", value: Binding(
+                                            get: {
+                                                guard editableExercises.indices.contains(exIdx),
+                                                      editableExercises[exIdx].sets.indices.contains(setIdx) else { return 0 }
+                                                return editableExercises[exIdx].sets[setIdx].reps
+                                            },
+                                            set: { newValue in
+                                                guard editableExercises.indices.contains(exIdx),
+                                                      editableExercises[exIdx].sets.indices.contains(setIdx) else { return }
+                                                editableExercises[exIdx].sets[setIdx].reps = max(0, newValue)
+                                            }
+                                        ), format: .number)
                                             .keyboardType(.numberPad)
                                             .multilineTextAlignment(.center)
                                             .frame(width: 48)

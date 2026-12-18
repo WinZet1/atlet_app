@@ -126,11 +126,22 @@ struct LiquidGlassModifier<S: InsettableShape>: ViewModifier {
 
 extension View {
     func atletLiquidGlass<S: InsettableShape>(
-        in shape: S = RoundedRectangle(cornerRadius: AtletMetrics.cardCornerRadius, style: .continuous),
+        in shape: S,
         style: LiquidGlassStyle = .regular,
         interactive: Bool = false
     ) -> some View {
         modifier(LiquidGlassModifier(shape: shape, style: style, interactive: interactive))
+    }
+
+    func atletLiquidGlass(
+        style: LiquidGlassStyle = .regular,
+        interactive: Bool = false
+    ) -> some View {
+        atletLiquidGlass(
+            in: RoundedRectangle(cornerRadius: AtletMetrics.cardCornerRadius, style: .continuous),
+            style: style,
+            interactive: interactive
+        )
     }
 }
 

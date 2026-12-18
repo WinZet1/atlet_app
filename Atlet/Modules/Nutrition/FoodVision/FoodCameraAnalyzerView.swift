@@ -1,6 +1,7 @@
 import PhotosUI
 import SwiftData
 import SwiftUI
+import UIKit
 
 struct FoodCameraAnalyzerView: View {
     enum InputMode: String, CaseIterable, Identifiable {
@@ -539,7 +540,7 @@ struct FoodCameraAnalyzerView: View {
     private func runFoodPhotoAnalysis() async {
         guard let img = capturedImage else { return }
         isAnalyzing = true
-        let token = KeychainStore.readString(forKey: RemoteLLMClient.apiTokenKeychainKey)
+        let token = KeychainStore.loadString(forKey: RemoteLLMClient.apiTokenKeychainKey)
         let res = await FoodVisionEngine.analyzeFoodPhoto(
             image: img,
             totalGrams: totalGramsInput,

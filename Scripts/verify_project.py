@@ -283,6 +283,20 @@ def verify_swift_files():
                 if forbidden in stripped:
                     err(f"Widget extension target references main-app symbol {forbidden} in {rel}")
 
+        imports = set(re.findall(r"^\s*import\s+(\w+)", content, re.M))
+        if (".fileExporter(" in stripped or ".fileImporter(" in stripped) and "UniformTypeIdentifiers" not in imports:
+            err(f"Missing 'import UniformTypeIdentifiers' for .json fileExporter/fileImporter in {rel}")
+        if ("UIPasteboard" in stripped or "UIImagePickerController" in stripped) and "UIKit" not in imports:
+            err(f"Missing 'import UIKit' in {rel}")
+        if "struct " in stripped and "View" in stripped and "Timer.scheduledTimer" in stripped:
+            err(f"Escaping Timer.scheduledTimer inside struct View in {rel}; use .task(id:) instead")
+        for mgen in re.finditer(r"func\s+\w+<([^>]+)>\s*\(([^)]*)\)", stripped, re.S):
+            gen_names = [g.split(":")[0].strip() for g in mgen.group(1).split(",")]
+            params_block = mgen.group(2)
+            for gn in gen_names:
+                if gn and re.search(rf":\s*{re.escape(gn)}\s*=", params_block):
+                    err(f"Generic parameter '{gn}' has a concrete default argument in {rel}")
+
 
 def verify_project_and_plists():
     project_yml = os.path.join(ROOT, "project.yml")

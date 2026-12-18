@@ -39,7 +39,7 @@ enum ProgressionAnalyzer {
                     return nil
                 }
                 let working = ex.sets.filter { $0.setType != .warmup && $0.isCompleted }
-                return working.isEmpty ? nil : (session.finishedAt, working)
+                return working.isEmpty ? nil : (date: session.finishedAt, sets: working)
             }
 
         guard let latest = matchingEntries.first else {

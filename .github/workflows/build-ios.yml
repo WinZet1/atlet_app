@@ -40,7 +40,9 @@ jobs:
 
       - name: Build Atlet (Free Sideload ARM64 Release)
         run: |
+          set -o pipefail
           mkdir -p DerivedDataBuild
+          set +e
           xcodebuild build \
             -project Atlet.xcodeproj \
             -scheme Atlet \
@@ -53,7 +55,14 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGN_ENTITLEMENTS=""
+            CODE_SIGN_ENTITLEMENTS="" 2>&1 | tee build_atlet.log
+          EXIT_CODE=${PIPESTATUS[0]}
+          set -e
+          if [ "$EXIT_CODE" -ne 0 ]; then
+            echo "=== XCODEBUILD ERROR SUMMARY (Atlet) ==="
+            grep -nE "error:|fatal error:|BUILD FAILED" build_atlet.log | tail -n 60 || true
+            exit "$EXIT_CODE"
+          fi
 
       - name: Verify ARM64 binary & bundled offline media, then package IPA
         run: |
@@ -73,7 +82,9 @@ jobs:
 
       - name: Build AtletFull (Widgets + Live Activities + HealthKit)
         run: |
+          set -o pipefail
           mkdir -p DerivedDataFull
+          set +e
           xcodebuild build \
             -project Atlet.xcodeproj \
             -scheme AtletFull \
@@ -86,7 +97,14 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGN_ENTITLEMENTS=""
+            CODE_SIGN_ENTITLEMENTS="" 2>&1 | tee build_full.log
+          EXIT_CODE=${PIPESTATUS[0]}
+          set -e
+          if [ "$EXIT_CODE" -ne 0 ]; then
+            echo "=== XCODEBUILD ERROR SUMMARY (AtletFull) ==="
+            grep -nE "error:|fatal error:|BUILD FAILED" build_full.log | tail -n 60 || true
+            exit "$EXIT_CODE"
+          fi
 
           FULL_APP_PATH="DerivedDataFull/Build/Products/Release-iphoneos/Atlet.app"
           test -d "$FULL_APP_PATH"
@@ -123,12 +141,22 @@ jobs:
 
       - name: Run AtletTests
         run: |
+          set -o pipefail
+          set +e
           xcodebuild test \
             -project Atlet.xcodeproj \
             -scheme Atlet \
+            -configuration Debug \
             -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.SIM_ID }}" \
             -derivedDataPath DerivedDataTests \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee test_atlet.log
+          EXIT_CODE=${PIPESTATUS[0]}
+          set -e
+          if [ "$EXIT_CODE" -ne 0 ]; then
+            echo "=== XCODEBUILD ERROR SUMMARY (AtletTests) ==="
+            grep -nE "error:|fatal error:|Test Case .* failed|TEST FAILED|BUILD FAILED" test_atlet.log | tail -n 60 || true
+            exit "$EXIT_CODE"
+          fi
 
       - name: Upload Atlet-iOS-ARM64.ipa artifact (Free Apple ID compatible)
         uses: actions/upload-artifact@v4

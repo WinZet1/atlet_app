@@ -1,5 +1,7 @@
 import SwiftData
 import SwiftUI
+import UIKit
+import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
@@ -54,7 +56,10 @@ struct SettingsView: View {
             }
 
             Section("Распознавание еды и ИИ-зрение") {
-                Picker("Режим анализа фото", selection: $prefs.foodVisionMode) {
+                Picker("Режим анализа фото", selection: Binding(
+                    get: { prefs.foodVisionMode },
+                    set: { prefs.foodVisionMode = $0 }
+                )) {
                     ForEach(FoodVisionMode.allCases) { mode in
                         Text(mode.displayName).tag(mode)
                     }
@@ -63,7 +68,10 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(Color.atletTextSecondary)
 
-                Toggle("Разрешить отправку фото в облако (при гибриде)", isOn: $prefs.foodVisionCloudConsent)
+                Toggle("Разрешить отправку фото в облако (при гибриде)", isOn: Binding(
+                    get: { prefs.foodVisionCloudConsent },
+                    set: { prefs.foodVisionCloudConsent = $0 }
+                ))
 
                 if !prefs.personalFoodMemory.isEmpty {
                     LabeledContent("Запомненных блюд", value: "\(prefs.personalFoodMemory.count)")

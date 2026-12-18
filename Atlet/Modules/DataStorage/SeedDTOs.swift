@@ -259,7 +259,7 @@ struct FridgeIngredientItem: Codable, Identifiable, Hashable {
     var addedAt: Date = Date()
 }
 
-struct PersonalFoodMemoryComponent: Codable, Identifiable, Hashable {
+struct PersonalFoodMemoryComponent: Codable, Identifiable, Hashable, Sendable {
     var id: UUID = UUID()
     var name: String
     var foodKey: String?
@@ -267,7 +267,7 @@ struct PersonalFoodMemoryComponent: Codable, Identifiable, Hashable {
     var cookingMethod: String = "cooked"
 }
 
-struct PersonalFoodMemoryItem: Codable, Identifiable, Hashable {
+struct PersonalFoodMemoryItem: Codable, Identifiable, Hashable, Sendable {
     var id: UUID = UUID()
     var dishName: String
     var featurePrintData: Data?

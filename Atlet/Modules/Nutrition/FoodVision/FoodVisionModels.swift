@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 
-enum CookingMethod: String, Codable, CaseIterable, Identifiable {
+enum CookingMethod: String, Codable, CaseIterable, Identifiable, Sendable {
     case raw
     case boiled
     case steamed
@@ -35,14 +35,14 @@ enum CookingMethod: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-struct FoodTaxonomyComponent: Codable, Hashable {
+struct FoodTaxonomyComponent: Codable, Hashable, Sendable {
     let foodId: String
     let nameRu: String
     let share: Double
     let cookingState: String?
 }
 
-struct FoodTaxonomyClass: Codable, Identifiable, Hashable {
+struct FoodTaxonomyClass: Codable, Identifiable, Hashable, Sendable {
     let id: String
     let nameRu: String
     let category: String
@@ -57,13 +57,13 @@ struct FoodTaxonomyClass: Codable, Identifiable, Hashable {
     let mealRole: String?
 }
 
-struct FoodTaxonomyDocument: Codable {
+struct FoodTaxonomyDocument: Codable, Sendable {
     let version: Int?
     let count: Int?
     let classes: [FoodTaxonomyClass]
 }
 
-struct RecognizedFoodComponent: Identifiable, Hashable {
+struct RecognizedFoodComponent: Identifiable, Hashable, Sendable {
     var id: UUID = UUID()
     var name: String
     var foodKey: String?
@@ -92,7 +92,7 @@ struct RecognizedFoodComponent: Identifiable, Hashable {
     var fiber: Double { (fiberPer100g * grams / 100.0 * 10).rounded() / 10 }
 }
 
-struct FoodAnalysisResult {
+struct FoodAnalysisResult: Sendable {
     var dishTitle: String
     var components: [RecognizedFoodComponent]
     var totalGrams: Double
@@ -111,13 +111,13 @@ struct FoodAnalysisResult {
     var totalFiber: Double { components.reduce(0) { $0 + $1.fiber } }
 }
 
-struct LabelOCRResult: Equatable {
-    var kcalPer100g: Double?
-    var proteinPer100g: Double?
-    var fatPer100g: Double?
-    var carbsPer100g: Double?
-    var fiberPer100g: Double?
-    var netWeightGrams: Double?
+struct LabelOCRResult: Equatable, Sendable {
+    var kcalPer100g: Double? = nil
+    var proteinPer100g: Double? = nil
+    var fatPer100g: Double? = nil
+    var carbsPer100g: Double? = nil
+    var fiberPer100g: Double? = nil
+    var netWeightGrams: Double? = nil
     var productTitleGuess: String
     var rawText: String
 

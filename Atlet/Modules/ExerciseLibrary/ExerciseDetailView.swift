@@ -28,7 +28,7 @@ struct ExerciseDetailView: View {
                 return nil
             }
             let working = ex.sets.filter { $0.isCompleted && $0.setType != .warmup }
-            return working.isEmpty ? nil : (session.finishedAt, session.dayName, working)
+            return working.isEmpty ? nil : (date: session.finishedAt, dayName: session.dayName, sets: working)
         }
     }
 

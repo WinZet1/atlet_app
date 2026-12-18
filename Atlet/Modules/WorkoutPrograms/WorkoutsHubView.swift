@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct WorkoutsHubView: View {
     @Environment(\.modelContext) private var modelContext

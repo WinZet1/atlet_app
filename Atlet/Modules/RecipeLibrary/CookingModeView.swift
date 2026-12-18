@@ -32,7 +32,6 @@ struct CookingModeView: View {
     @State private var remainingSeconds = 0
     @State private var timerTotalSeconds = 0
     @State private var isTimerRunning = false
-    @State private var kitchenTimer: Timer?
 
     private var steps: [String] { recipe.steps }
     private var scaleFactor: Double { servings / Double(max(1, recipe.servings)) }
@@ -173,6 +172,20 @@ struct CookingModeView: View {
                 UIApplication.shared.isIdleTimerDisabled = false
                 stopTimer()
             }
+            .task(id: isTimerRunning) {
+                guard isTimerRunning else { return }
+                while !Task.isCancelled && isTimerRunning {
+                    try? await Task.sleep(for: .seconds(1))
+                    guard !Task.isCancelled && isTimerRunning else { break }
+                    if remainingSeconds > 1 {
+                        remainingSeconds -= 1
+                    } else {
+                        remainingSeconds = 0
+                        isTimerRunning = false
+                        HapticManager.shared.restTimerFinished()
+                    }
+                }
+            }
         }
     }
 
@@ -182,35 +195,17 @@ struct CookingModeView: View {
             timerTotalSeconds = seconds
         }
         isTimerRunning = true
-        kitchenTimer?.invalidate()
-        kitchenTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
-            Task { @MainActor in
-                if remainingSeconds > 1 {
-                    remainingSeconds -= 1
-                } else {
-                    remainingSeconds = 0
-                    isTimerRunning = false
-                    kitchenTimer?.invalidate()
-                    kitchenTimer = nil
-                    HapticManager.shared.restTimerFinished()
-                }
-            }
-        }
         HapticManager.shared.selection()
     }
 
     private func pauseTimer() {
         isTimerRunning = false
-        kitchenTimer?.invalidate()
-        kitchenTimer = nil
         HapticManager.shared.selection()
     }
 
     private func stopTimer() {
         isTimerRunning = false
         remainingSeconds = 0
-        kitchenTimer?.invalidate()
-        kitchenTimer = nil
     }
 
     private func formatTime(_ secs: Int) -> String {
