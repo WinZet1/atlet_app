@@ -7,11 +7,12 @@ import {
   calculateWithUncertainty
 } from './foodVision.js';
 import {
-  analyzeSideAngleProfile,
+  analyzeMultiAngleProfiles,
   assessImageQuality,
   dataUrlToCanvas,
   detectPlateAndSegmentRegions,
   distributeMassByPhysics,
+  makeCenterFocusCanvas,
   normalizeFoodCanvas
 } from './visionSegmentation.js';
 import {
@@ -353,6 +354,7 @@ export async function clearAllCachedVisionModels() {
 export async function analyzeFoodPhotoLocal({
   imageDataUrl,
   sideImageDataUrl = '',
+  sideImageDataUrls = [],
   totalGrams = 300,
   cookingMethodHint = 'unknown',
   allFoods = [],
@@ -368,18 +370,36 @@ export async function analyzeFoodPhotoLocal({
   const numSpec = meta.specialProbeIds.length;
   const totalRows = meta.rows;
   const dim = meta.dim;
+  const cal = meta.calibration || {
+    intercept: 0.19,
+    wMargin: 0.95,
+    wSim: 0.60,
+    wAgree: 0.70,
+    primaryWeight: 0.32,
+    secondaryWeight: 0.68,
+    specialistMinProb: 0.72,
+    specialistBoost: 0.30,
+    disagreeConfCap: 0.72,
+    uncertainThreshold: 0.65,
+    ambiguousMargin: 0.38,
+    confusableMargin: 0.55
+  };
 
-  // Stage 1: Preprocessing, quality & white-balance correction
+  // Stage 1: Preprocessing, quality & adaptive low-light / white-balance correction
   const rawCanvas = await dataUrlToCanvas(imageDataUrl, 768);
   const quality = assessImageQuality(rawCanvas);
   const normCanvas = normalizeFoodCanvas(rawCanvas, quality);
 
-  // Optional 2nd angle photo profile
+  // Optional 2nd/3rd angle photo mound profiles
   let sideProfile = null;
-  if (sideImageDataUrl) {
+  const extraSideUrls = [
+    ...(Array.isArray(sideImageDataUrls) ? sideImageDataUrls : []),
+    ...(sideImageDataUrl ? [sideImageDataUrl] : [])
+  ].filter((u, idx, arr) => u && arr.indexOf(u) === idx);
+  if (extraSideUrls.length) {
     try {
-      const sideCanvas = await dataUrlToCanvas(sideImageDataUrl, 384);
-      sideProfile = analyzeSideAngleProfile(sideCanvas);
+      const sideCanvases = await Promise.all(extraSideUrls.slice(0, 2).map(u => dataUrlToCanvas(u, 384)));
+      sideProfile = analyzeMultiAngleProfiles(sideCanvases);
     } catch {}
   }
 
@@ -404,9 +424,9 @@ export async function analyzeFoodPhotoLocal({
     detectorSess = await getOrCreateSession('det_yolos_tiny', meta.detector.modelUrl, 2_000_000, onProgress, 'all');
   }
 
-  // Stage 2: Optional YOLOS object detector + Lab plate/region segmentation
+  // Stage 2: Optional YOLOS object detector + Lab plate/region segmentation (up to 5 components)
   const detectorBoxes = detectorSess ? await runYolosDetector(detectorSess, normCanvas) : [];
-  const regions = detectPlateAndSegmentRegions(normCanvas, { detectorBoxes, maxRegions: 4 });
+  const regions = detectPlateAndSegmentRegions(normCanvas, { detectorBoxes, maxRegions: 5 });
 
   // Food-101 alias lookup
   const f101ToTax = new Map();
@@ -414,11 +434,26 @@ export async function analyzeFoodPhotoLocal({
     for (const al of cl.food101Aliases || []) f101ToTax.set(al, cl.id);
   }
 
-  // Stage 3: Classification helper (Primary + Personal k-NN + Optional Ensemble)
-  async function scoreCanvas(canvas) {
-    const emb = await runImageEncoder(primarySess, meta.encoder, canvas);
-    const rawSims = matVecDots(primaryProto, totalRows, dim, emb);
-    const clsZ = zScore(rawSims.subarray(0, numCls));
+  // Stage 3 & 4: Classification + Multi-Crop TTA + Re-analysis & Platt Calibration
+  async function scoreCanvas(canvas, { useTta = false } = {}) {
+    const embFull = await runImageEncoder(primarySess, meta.encoder, canvas);
+    let emb = embFull;
+    let rawSims = matVecDots(primaryProto, totalRows, dim, emb);
+    let clsZ = zScore(rawSims.subarray(0, numCls));
+    let cropTop1Idx = -1;
+
+    if (useTta) {
+      const tightCanvas = makeCenterFocusCanvas(canvas, 0.78);
+      const embCrop = await runImageEncoder(primarySess, meta.encoder, tightCanvas);
+      const cropSims = matVecDots(primaryProto, numCls, dim, embCrop);
+      cropTop1Idx = 0;
+      for (let i = 1; i < numCls; i += 1) if (cropSims[i] > cropSims[cropTop1Idx]) cropTop1Idx = i;
+      const blended = new Float32Array(dim);
+      for (let i = 0; i < dim; i += 1) blended[i] = 0.65 * embFull[i] + 0.35 * embCrop[i];
+      emb = l2Normalize(blended);
+      rawSims = matVecDots(primaryProto, totalRows, dim, emb);
+      clsZ = zScore(rawSims.subarray(0, numCls));
+    }
 
     // Check cooking probes
     const cookSims = rawSims.subarray(numCls, numCls + numCook);
@@ -429,18 +464,30 @@ export async function analyzeFoodPhotoLocal({
     // Check packaged & non-food OOD probes
     const specOffset = numCls + numCook;
     let maxClsSim = -Infinity;
-    for (let i = 0; i < numCls; i += 1) if (rawSims[i] > maxClsSim) maxClsSim = rawSims[i];
+    let primTop1 = 0;
+    for (let i = 0; i < numCls; i += 1) {
+      if (rawSims[i] > maxClsSim) {
+        maxClsSim = rawSims[i];
+        primTop1 = i;
+      }
+    }
     const pkgSim = rawSims[specOffset];
     const oodSim = rawSims[specOffset + 1];
     const isPackaged = pkgSim > maxClsSim - 0.005;
     const isNonFood = oodSim > maxClsSim + 0.015;
 
     const combined = new Float32Array(numCls);
+    let modelsAgree = cropTop1Idx >= 0 ? cropTop1Idx === primTop1 : true;
     if (secondarySess && secondaryProto) {
       const emb2 = await runImageEncoder(secondarySess, meta.secondaryEncoder, canvas);
       const raw2 = matVecDots(secondaryProto, meta.rows, meta.secondaryEncoder.dim, emb2);
       const clsZ2 = zScore(raw2.subarray(0, numCls));
-      for (let i = 0; i < numCls; i += 1) combined[i] = 0.56 * clsZ[i] + 0.44 * clsZ2[i];
+      let secTop1 = 0;
+      for (let i = 1; i < numCls; i += 1) if (clsZ2[i] > clsZ2[secTop1]) secTop1 = i;
+      modelsAgree = primTop1 === secTop1;
+      const wP = cal.primaryWeight ?? 0.32;
+      const wS = cal.secondaryWeight ?? 0.68;
+      for (let i = 0; i < numCls; i += 1) combined[i] = wP * clsZ[i] + wS * clsZ2[i];
     } else {
       for (let i = 0; i < numCls; i += 1) combined[i] = clsZ[i];
     }
@@ -448,17 +495,31 @@ export async function analyzeFoodPhotoLocal({
     if (swinSess && !isNonFood) {
       const probs = await runSwinSpecialist(swinSess, meta.specialist, canvas);
       const id2lbl = meta.specialist.id2label || {};
+      const minP = cal.specialistMinProb ?? 0.72;
+      const boostW = cal.specialistBoost ?? 0.30;
       const boostByCid = new Map();
       for (let i = 0; i < probs.length; i += 1) {
-        if (probs[i] > 0.60) {
+        if (probs[i] > minP) {
           const cid = f101ToTax.get(id2lbl[String(i)]);
           if (cid) boostByCid.set(cid, Math.max(boostByCid.get(cid) || 0, probs[i]));
         }
       }
       for (let i = 0; i < numCls; i += 1) {
         const b = boostByCid.get(meta.classIds[i]);
-        if (b) combined[i] += 0.35 * b;
+        if (b) combined[i] += boostW * b;
       }
+    }
+
+    // Stage-4 Region Re-Analysis if top-1 margin is ambiguous
+    let idxs = Array.from({ length: numCls }, (_, i) => i).sort((a, b) => combined[b] - combined[a]);
+    let margin = combined[idxs[0]] - combined[idxs[1]];
+    if (!useTta && margin < (cal.ambiguousMargin ?? 0.38) && canvas.width >= 48 && canvas.height >= 48) {
+      const innerCanvas = makeCenterFocusCanvas(canvas, 0.72);
+      const embInner = await runImageEncoder(primarySess, meta.encoder, innerCanvas);
+      const innerZ = zScore(matVecDots(primaryProto, numCls, dim, embInner));
+      for (let i = 0; i < numCls; i += 1) combined[i] = 0.72 * combined[i] + 0.28 * innerZ[i];
+      idxs = Array.from({ length: numCls }, (_, i) => i).sort((a, b) => combined[b] - combined[a]);
+      margin = combined[idxs[0]] - combined[idxs[1]];
     }
 
     // Personal self-learning k-NN memory check
@@ -468,8 +529,6 @@ export async function analyzeFoodPhotoLocal({
       if (hits.length && hits[0].similarity >= 0.86) personalHit = hits[0];
     }
 
-    // Convert top z-scores to top-K classes + calibrated confidence (softmax over top-15 z-scores)
-    const idxs = Array.from({ length: numCls }, (_, i) => i).sort((a, b) => combined[b] - combined[a]);
     const top15 = idxs.slice(0, 15);
     const maxZ = combined[top15[0]];
     let zExpSum = 0;
@@ -478,7 +537,29 @@ export async function analyzeFoodPhotoLocal({
       zExpSum += e;
       return e;
     });
-    const conf1 = Math.min(0.95, Math.max(0.28, exps[0] / (zExpSum || 1) + Math.min(0.28, (maxClsSim - 0.14) * 1.6)));
+
+    // Platt logistic confidence calibration (empirically fitted on benchmark_results_v3)
+    const logit =
+      (cal.intercept ?? 0.19) +
+      (cal.wMargin ?? 0.95) * margin +
+      (cal.wSim ?? 0.60) * maxClsSim +
+      (cal.wAgree ?? 0.70) * (modelsAgree ? 1 : 0);
+    let conf1 = 1 / (1 + Math.exp(-Math.max(-20, Math.min(20, logit))));
+    if (!modelsAgree && margin < 0.85) {
+      conf1 = Math.min(conf1, cal.disagreeConfCap ?? 0.72);
+    }
+    conf1 = Math.min(0.96, Math.max(0.25, conf1));
+
+    const topTax = clsMap.get(meta.classIds[top15[0]]);
+    const secondTax = clsMap.get(meta.classIds[top15[1]]);
+    const isConfusablePair = Boolean(
+      margin < (cal.confusableMargin ?? 0.55) &&
+      (topTax?.confusableWith?.includes(secondTax?.id) || secondTax?.confusableWith?.includes(topTax?.id))
+    );
+    const needsConfirmation =
+      conf1 < (cal.uncertainThreshold ?? 0.65) ||
+      isConfusablePair ||
+      (!modelsAgree && margin < 0.60);
 
     return {
       embedding: emb,
@@ -489,6 +570,10 @@ export async function analyzeFoodPhotoLocal({
         prob: Number((exps[pos] / (zExpSum || 1)).toFixed(2))
       })),
       confidence: Number(conf1.toFixed(2)),
+      margin: Number(margin.toFixed(2)),
+      modelsAgree,
+      isConfusablePair,
+      needsConfirmation,
       detectedCooking,
       isPackaged,
       isNonFood,
@@ -496,8 +581,8 @@ export async function analyzeFoodPhotoLocal({
     };
   }
 
-  // Classify full plate + individual regions
-  const fullRes = await scoreCanvas(normCanvas);
+  // Classify full plate (+ TTA multi-crop) and individual segmented regions
+  const fullRes = await scoreCanvas(normCanvas, { useTta: true });
 
   // If strong personal memory hit (>= 0.90) with matching ingredients, offer instant personalized recall!
   if (fullRes.personalHit && fullRes.personalHit.similarity >= 0.90 && fullRes.personalHit.ingredients?.length) {
@@ -656,10 +741,17 @@ export async function analyzeFoodPhotoLocal({
     };
   }
 
-  // Multi-region plate consolidation: deduplicate same predicted class ID
+  // Stage 4 Culinary Coherence & Multi-region Plate Consolidation
+  const fullIsSavoryPlate = ['protein', 'carb', 'composite', 'soup', 'salad'].includes(topFullTax?.mealRole);
   const byClassId = new Map();
   for (const { reg, score } of segResults) {
-    const top = score.topClasses[0];
+    let ranked = score.topClasses;
+    // Suppress illogical dessert/drink false-positives on small regions of a savory plate unless margin is overwhelming
+    if (fullIsSavoryPlate && reg.areaRatio < 0.28 && ranked[0]?.tax && (ranked[0].tax.mealRole === 'dessert' || ranked[0].tax.mealRole === 'drink') && (score.margin || 0) < 0.90) {
+      const coherent = ranked.filter(t => t.tax && t.tax.mealRole !== 'dessert' && t.tax.mealRole !== 'drink');
+      if (coherent.length) ranked = coherent;
+    }
+    const top = ranked[0];
     if (!top?.tax) continue;
     const cid = top.classId;
     if (byClassId.has(cid)) {
@@ -676,7 +768,7 @@ export async function analyzeFoodPhotoLocal({
         areaRatio: reg.areaRatio,
         estHeightFactor: reg.estHeightFactor,
         confidence: score.confidence,
-        alternatives: score.topClasses.slice(1, 5).map(t => ({ classId: t.classId, nameRu: t.tax.nameRu })),
+        alternatives: ranked.slice(1, 5).map(t => ({ classId: t.classId, nameRu: t.tax.nameRu })),
         confusable: (top.tax.confusableWith || []).map(id => clsMap.get(id)).filter(Boolean).map(x => ({ classId: x.id, nameRu: x.nameRu }))
       });
     }
@@ -751,18 +843,37 @@ export async function analyzeFoodPhotoLocal({
     clarifiers.unshift('Фото немного смазано — проверьте распознанный состав.');
   }
 
+  const dualCandidates = fullRes.topClasses.slice(0, 3).map(t => ({
+    classId: t.classId,
+    nameRu: t.tax?.nameRu || t.classId,
+    prob: t.prob
+  }));
+  const needsConfirmation = Boolean(fullRes.needsConfirmation || avgConf < (cal.uncertainThreshold ?? 0.65));
+  const uncertaintyReason = fullRes.isConfusablePair
+    ? `Блюда визуально очень похожи («${dualCandidates[0]?.nameRu}» и «${dualCandidates[1]?.nameRu}») — подтвердите верный вариант.`
+    : !fullRes.modelsAgree
+    ? 'Кроп и общий кадр дали близкие оценки — проверьте альтернативы ниже.'
+    : needsConfirmation
+    ? 'Откалиброванная уверенность невысока — рекомендуем подтвердить блюдо или альтернативу.'
+    : '';
+
   const dishTitle =
     mergedSegs.length === 1
       ? mergedSegs[0].nameRu
-      : (fullRes.confidence >= 0.62 && topFullTax ? topFullTax.nameRu : mergedSegs.map(s => s.nameRu.split(' ')[0]).slice(0, 3).join(' + '));
+      : (fullRes.confidence >= 0.65 && topFullTax ? topFullTax.nameRu : mergedSegs.map(s => s.nameRu.split(' ')[0]).slice(0, 3).join(' + '));
 
   return {
-    source: useEnsemble ? 'local_ensemble' : 'local_mobileclip',
+    source: useEnsemble ? 'local_ensemble_v3' : 'local_mobileclip_v3',
+    calibrationVersion: meta.version || 3,
     runtimeBackend: activeBackend,
     latencyMs: Math.round(performance.now() - tStart),
     dishName: dishTitle,
     cookingMethod: cookingMethodHint !== 'unknown' ? cookingMethodHint : fullRes.detectedCooking,
-    confidence: Number(avgConf.toFixed(2)),
+    confidence: Number(Math.min(fullRes.confidence, avgConf + 0.08).toFixed(2)),
+    modelsAgree: fullRes.modelsAgree,
+    needsConfirmation,
+    uncertaintyReason,
+    dualCandidates,
     quality,
     isBlurryOrUnreadable: fullRes.isNonFood,
     unreadableReason: fullRes.isNonFood ? 'Объект на фото не похож на еду. Попробуйте снять тарелку ближе.' : '',

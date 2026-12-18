@@ -284,9 +284,14 @@ export default {
         if (!body.imageBase64 || !Number.isFinite(totalGrams) || totalGrams <= 0) {
           return jsonResponse({ error: 'Необходимо передать изображение и массу порции (totalGrams > 0).' }, 400, env, request);
         }
+        const hyp = body.localHypothesis && typeof body.localHypothesis === 'object' ? body.localHypothesis : null;
+        const hypText = hyp?.dishName
+          ? `Локальная гипотеза на устройстве: «${hyp.dishName}» (уверенность ${hyp.confidence ?? '?'}, альтернативы: ${(hyp.alternatives || []).slice(0, 4).join(', ')}). Проверь критически по фото и исправь, если модель ошиблась.`
+          : '';
         const prompt = [
           'Ты эксперт по кулинарии и визуальному анализу блюд. Не выдумывай точные граммы или калории с потолка.',
           `Пользователь указал общую массу порции на тарелке: ${totalGrams} г. Предпочтение способа приготовления: ${body.cookingMethodHint || 'не указано'}. Доп. текст с упаковки/контекст: ${body.packagingHint || 'нет'}.`,
+          hypText,
           'Задачи:',
           '1. Определи блюдо на русском языке, его категорию и вероятный способ приготовления.',
           '2. Если изображение размыто, тёмное, нечитаемое или на нём не еда — выставь isBlurryOrUnreadable=true и опиши причину.',

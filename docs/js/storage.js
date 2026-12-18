@@ -48,6 +48,7 @@ export function defaultSettings() {
     allowFoodPhotoAI: false,
     visionMode: 'offline',
     allowVisionSelfLearning: true,
+    saveVisionPhotoThumbnails: false,
     useEnsembleModel: true,
     usdaEnabled: true,
     aiBackendURL: '',
@@ -86,6 +87,9 @@ export function defaultUserState() {
     savedRecognizedDishes: [],
     savedMealPlans: [],
     shoppingList: [],
+    fridgeItems: [],
+    excludedIngredients: [],
+    recentCookedRecipes: [],
     bodyMeasurements: [],
     aiMessages: [
       {

@@ -10,6 +10,7 @@ struct FoodDiaryView: View {
 
     @State private var selectedDate: Date = Date()
     @State private var addingToSlot: MealSlot?
+    @State private var scanningForSlot: MealSlot?
 
     private var profile: UserProfile { profiles.first ?? UserProfile() }
     private var dayKey: String { NutritionCalculator.dayKey(for: selectedDate) }
@@ -51,6 +52,9 @@ struct FoodDiaryView: View {
         .navigationTitle("Дневник питания")
         .sheet(item: $addingToSlot) { slot in
             AddFoodEntryView(mealSlot: slot, dayKey: dayKey)
+        }
+        .sheet(item: $scanningForSlot) { slot in
+            FoodCameraAnalyzerView(mealSlot: slot, dayKey: dayKey)
         }
     }
 
@@ -163,6 +167,15 @@ struct FoodDiaryView: View {
                             .font(.caption)
                     }
                     .accessibilityLabel("Копировать вчерашний приём пищи")
+
+                    Button {
+                        scanningForSlot = slot
+                    } label: {
+                        Image(systemName: "camera.viewfinder")
+                            .font(.subheadline)
+                            .foregroundStyle(Color.atletInfo)
+                    }
+                    .accessibilityLabel("Распознать блюдо по фото")
 
                     Button {
                         addingToSlot = slot

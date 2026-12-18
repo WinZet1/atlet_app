@@ -158,9 +158,9 @@ CLASSES = [
       components=[("bell_pepper", "Перец сладкий", 0.38, "baked"), ("beef_cooked", "Фарш мясной", 0.36, "boiled"), ("white_rice_cooked", "Рис отварной", 0.18, "cooked"), ("smetana_15", "Соус / сметана", 0.08, "ready")],
       density=0.94, height_cm=4.5, shape=0.78, state="boiled"),
     c("makarony_po_flotski", "Макароны по-флотски с фаршем", "russian_home",
-      ["pasta macaroni mixed with fried ground beef and onions", "Russian naval style pasta with minced meat", "макароны по-флотски с мясным фаршем"],
+      ["short elbow or tubular dry macaroni pasta tossed with sautéed brown ground meat and onions without red tomato sauce", "макароны по-флотски с обжаренным фаршем без томатной пасты"],
       components=[("pasta_durum_cooked", "Макароны отварные", 0.62, "cooked"), ("beef_mince_lean", "Фарш обжаренный с луком", 0.34, "fried"), ("sunflower_oil", "Масло", 0.04, "ready")],
-      density=0.86, height_cm=3.2, shape=0.74, state="fried", clarify_hidden=["butter_or_oil"]),
+      density=0.86, height_cm=3.2, shape=0.74, state="fried", confusable=["spaghetti_bolognese", "pasta_plain_cooked"], clarify_hidden=["butter_or_oil"]),
     c("befstroganov", "Бефстроганов / Гуляш говяжий", "russian_home",
       ["Russian beef stroganoff strips in creamy brown gravy sauce", "beef goulash stew in rich dark sauce", "бефстроганов или гуляш в подливке"],
       components=[("beef_cooked", "Говядина тушёная", 0.68, "cooked"), ("cream_10", "Сливочно-сметанный соус", 0.24, "ready"), ("champignons", "Лук / грибы", 0.08, "fried")],
@@ -178,9 +178,9 @@ CLASSES = [
       components=[("potato_boiled", "Картофель отварной", 0.28, "boiled"), ("chicken_egg_boiled", "Яйца и морковь", 0.20, "boiled"), ("chicken_breast_cooked", "Отварная курица / колбаса", 0.22, "boiled"), ("green_pea_canned", "Зелёный горошек и огурцы", 0.16, "ready"), ("mayonnaise_classic", "Майонез / заправка", 0.14, "ready")],
       density=0.96, height_cm=3.2, shape=0.78, state="ready", confusable=["crab_salad", "herring_under_fur"], clarify_hidden=["mayo"]),
     c("vinaigrette_salad", "Салат Винегрет", "salad",
-      ["Russian red beetroot salad vinaigrette with diced boiled vegetables, beans and sunflower oil", "салат винегрет со свёклой и горошком"],
+      ["Russian chopped vinaigrette salad of ruby-red diced boiled beets mixed with potato cubes, diced carrots, pickles and green peas", "салат винегрет кусочками со свёклой, картофелем и горошком"],
       components=[("beetroot_boiled", "Свёкла отварная", 0.34, "boiled"), ("potato_boiled", "Картофель отварной", 0.28, "boiled"), ("carrot_fresh", "Морковь, огурцы и горошек", 0.30, "boiled"), ("sunflower_oil", "Масло растительное", 0.08, "ready")],
-      density=0.94, height_cm=3.0, shape=0.78, state="ready", clarify_hidden=["butter_or_oil"]),
+      density=0.94, height_cm=3.0, shape=0.78, state="ready", confusable=["beetroot_garnet"], clarify_hidden=["butter_or_oil"]),
     c("herring_under_fur", "Сельдь под шубой", "salad",
       ["layered Russian purple beetroot herring salad covered with grated beet and mayonnaise", "селёдка под шубой слоёная"],
       components=[("herring_fillet", "Сельдь солёная", 0.24, "ready"), ("beetroot_boiled", "Свёкла", 0.26, "boiled"), ("potato_boiled", "Картофель и морковь", 0.30, "boiled"), ("mayonnaise_classic", "Майонез", 0.20, "ready")],
@@ -282,7 +282,7 @@ CLASSES = [
       food_id="pasta_durum_cooked", density=0.74, height_cm=2.8, shape=0.66, state="cooked",
       confusable=["pasta_bolognese", "pasta_carbonara"], clarify_hidden=["butter_or_oil", "cheese"]),
     c("spaghetti_bolognese", "Спагетти Болоньезе", "pasta",
-      ["spaghetti noodles pasta topped with red ground beef tomato bolognese sauce", "спагетти с томатным соусом и мясом болоньезе"],
+      ["long thin spaghetti noodles piled high and topped with thick bright-red tomato meat ragu sauce and grated parmesan", "спагетти в красном томатном соусе болоньезе с пармезаном"],
       components=[("pasta_durum_cooked", "Спагетти отварные", 0.58, "cooked"), ("beef_mince_lean", "Соус с говяжьим фаршем", 0.28, "cooked"), ("tomato_paste", "Томатный соус", 0.14, "ready")],
       density=0.92, height_cm=3.2, shape=0.74, state="cooked", confusable=["makarony_po_flotski", "pasta_plain_cooked"], food101=["spaghetti_bolognese"]),
     c("pasta_carbonara", "Паста Карбонара со сливочным соусом и беконом", "pasta",
@@ -312,7 +312,7 @@ CLASSES = [
       food_id="chicken_breast_cooked", density=1.04, height_cm=2.2, shape=0.78, state="boiled",
       confusable=["turkey_breast_cooked", "chicken_breast_grilled"]),
     c("chicken_breast_grilled", "Куриная грудка гриль / запечённая", "meat",
-      ["grilled or oven baked chicken breast fillet with golden sear grill marks", "куриное филе на гриле или запечённое с полосками"],
+      ["single whole or sliced white poultry chicken breast fillet on a plate with golden brown grill marks", "крупное белое филе куриной грудки на гриле с полосками"],
       food_id="chicken_breast_cooked", density=1.04, height_cm=2.2, shape=0.78, state="grilled",
       confusable=["chicken_breast_boiled", "turkey_breast_cooked", "pork_steak"], clarify_hidden=["butter_or_oil"]),
     c("chicken_thigh_baked", "Куриное бедро / голень запечённые", "meat",
@@ -327,9 +327,9 @@ CLASSES = [
       ["crispy golden breaded fried chicken nuggets or tenders", "куриные наггетсы в панировке"],
       food_id="chicken_nuggets", density=0.82, height_cm=2.0, shape=0.72, state="fried", clarify_hidden=["butter_or_oil", "mayo"]),
     c("beef_steak", "Стейк из говядины", "meat",
-      ["grilled dark brown beef steak ribeye or sirloin seared meat", "говяжий стейк жареный кусочек"],
+      ["thick grilled charred dark crust ribeye or sirloin beef steak with juicy pink center slice", "толстый жареный стейк из говядины рибай или стриплойн"],
       food_id="beef_cooked", density=1.06, height_cm=2.4, shape=0.80, state="grilled",
-      confusable=["pork_steak", "liver_cooked"], clarify_hidden=["butter_or_oil"], food101=["steak", "filet_mignon"]),
+      confusable=["pork_steak", "veal_medallion", "liver_cooked"], clarify_hidden=["butter_or_oil"], food101=["steak", "filet_mignon"]),
     c("pork_steak", "Свинина запечённая / эскалоп / отбивная", "meat",
       ["pan seared or baked light brown pork chop or loin steak", "свиная отбивная или корейка"],
       food_id="pork_cooked", density=1.03, height_cm=2.2, shape=0.78, state="fried",
@@ -348,7 +348,7 @@ CLASSES = [
       ["boiled or grilled cylindrical frankfurter sausages", "сосиски отварные или жареные"],
       food_id="chicken_sausage", density=0.98, height_cm=2.4, shape=0.76, state="boiled"),
     c("fried_eggs", "Яичница-глазунья", "breakfast",
-      ["sunny side up fried eggs with bright yellow yolk and white egg white in pan or plate", "яичница глазунья"],
+      ["pan fried eggs sunny side up spread flat with wide white and unbroken round bright orange yellow yolk", "яичница глазунья на тарелке с жидким целым желтком"],
       food_id="scrambled_egg_cooked", density=0.96, height_cm=1.0, shape=0.78, state="fried",
       confusable=["omelet", "boiled_egg"], clarify_hidden=["butter_or_oil"]),
     c("boiled_egg", "Яйцо куриное варёное", "breakfast",
@@ -506,9 +506,9 @@ CLASSES = [
       components=[("burger_bun", "Булочка пшеничная", 0.34, "baked"), ("beef_cooked", "Котлета говяжья", 0.36, "grilled"), ("cheddar_cheese", "Сыр Чеддер", 0.10, "ready"), ("tomato_fresh", "Салат и томаты", 0.12, "raw"), ("mayonnaise_classic", "Соус", 0.08, "ready")],
       density=0.72, height_cm=5.2, shape=0.76, state="grilled", clarify_hidden=["mayo"], food101=["hamburger"]),
     c("shawarma_wrap", "Шаурма / Ролл в лаваше", "fastfood",
-      ["grilled toasted tortilla lavash wrap sandwich shawarma burrito cut in half showing chicken cabbage and sauce", "шаурма в лаваше или тортилья ролл в разрезе"],
+      ["cylindrical rolled toasted tortilla lavash wrap sandwich shawarma cut in half showing folded meat and veggies inside", "скрученный рулет шаурма в лаваше"],
       components=[("pita_shawarma", "Лаваш / тортилья", 0.26, "grilled"), ("chicken_breast_cooked", "Курица гриль", 0.34, "grilled"), ("white_cabbage", "Овощи и капуста", 0.26, "raw"), ("mayonnaise_classic", "Соус", 0.14, "ready")],
-      density=0.78, height_cm=4.2, shape=0.80, state="grilled", clarify_hidden=["mayo"], food101=["breakfast_burrito"]),
+      density=0.78, height_cm=4.2, shape=0.80, state="grilled", confusable=["shawarma_plate"], clarify_hidden=["mayo"], food101=["breakfast_burrito"]),
     c("club_sandwich", "Сэндвич / Брускетта", "fastfood",
       ["sliced toasted triangle club sandwich with turkey cheese lettuce and tomato", "сэндвич с курицей и сыром на тостах"],
       components=[("whole_grain_bread", "Хлеб / тост", 0.42, "baked"), ("turkey_breast_cooked", "Индейка / курица", 0.28, "ready"), ("cheese_russian", "Сыр и овощи", 0.22, "ready"), ("mayonnaise_classic", "Соус", 0.08, "ready")],
@@ -570,7 +570,7 @@ EXTRA_SINGLE_FOODS = [
     ("rye_bread_slice", "Хлеб ржаной / бородинский", "bakery", "rye_bread", 0.48, 1.4, 0.86, "ready", ["dark brown dense Russian rye borodinsky bread slices", "чёрный ржаной бородинский хлеб"]),
     ("carrot_salad_korean", "Морковь по-корейски", "salad", "carrot_fresh", 0.78, 2.0, 0.70, "ready", ["spiced shredded orange Korean carrot salad", "морковь по-корейски"]),
     ("sauerkraut", "Капуста квашеная", "salad", "sauerkraut", 0.74, 2.2, 0.70, "ready", ["fermented shredded sour white cabbage sauerkraut with carrots and cranberries", "квашеная капуста"]),
-    ("beetroot_garnet", "Свёкла тёртая с чесноком / орехами", "salad", "beetroot_boiled", 0.96, 2.4, 0.76, "ready", ["grated red boiled beetroot salad", "салат из тёртой свёклы"]),
+    ("beetroot_garnet", "Свёкла тёртая с чесноком / гранатом", "salad", "beetroot_boiled", 0.96, 2.4, 0.76, "ready", ["finely shredded purple boiled beetroot salad mound topped with walnut or pomegranate", "тёртая отварная свёкла в салате"]),
     ("zucchini_fried", "Кабачки жареные / оладьи из кабачков", "produce", "zucchini_fresh", 0.86, 1.4, 0.78, "fried", ["golden pan-fried zucchini squash medallions or fritters", "кабачки кружочками обжаренные"]),
     ("eggplant_rolls", "Баклажаны запечённые с сыром", "produce", "eggplant_fresh", 0.90, 2.0, 0.76, "baked", ["roasted eggplant slices stuffed with cheese and tomatoes", "баклажаны с сыром и помидором"]),
     ("spinach_cooked", "Шпинат тушёный / свежие листья", "produce", "spinach_fresh", 0.42, 1.6, 0.62, "raw", ["fresh dark green baby spinach leaves or sautéed spinach", "шпинат свежий или тушёный"]),
@@ -616,7 +616,7 @@ MORE_PRODUCTS = [
     ("turkey_ham_roll", "Рулет / пастрома из индейки", "meat", "turkey_ham_roll", 1.04, 1.4, 0.84, "cooked", ["sliced roasted turkey breast roll pastrami slices", "пастрома или рулет из индейки"]),
     ("chicken_liver_saute", "Куриная печень тушёная", "meat", "chicken_liver", 1.04, 2.2, 0.76, "cooked", ["cooked chicken liver bites in onion gravy", "печень куриная тушёная"]),
     ("beef_jerky_snack", "Вяленое мясо / Джерки", "semifinished", "beef_jerky", 0.78, 0.6, 0.80, "ready", ["dried cured dark red beef jerky meat strips", "вяленое мясо джерки"]),
-    ("veal_medallion", "Телятина запечённая", "meat", "veal_lean", 1.05, 2.2, 0.78, "baked", ["tender cooked lean veal medallions", "телятина медальоны"]),
+    ("veal_medallion", "Медальоны из телятины", "meat", "veal_lean", 1.05, 2.2, 0.78, "baked", ["small round pale seared veal tenderloin medallions in cream mushroom glaze", "медальоны из телятины в сливочном соусе"]),
     ("lamb_chops", "Баранина запечённая / каре ягнёнка", "meat", "lamb_lean", 1.03, 2.8, 0.74, "grilled", ["grilled lamb chops or roasted lamb meat", "баранина на гриле"], ["lamb_chops"]),
     ("trout_baked", "Форель запечённая", "fish", "trout_fillet", 1.02, 2.4, 0.78, "baked", ["baked pink rainbow trout fish fillet with lemon", "форель запечённая с лимоном"]),
     ("dorado_baked", "Дорадо / Сибас целиком запечённый", "fish", "dorado_fillet", 1.00, 3.0, 0.72, "baked", ["whole oven roasted Mediterranean white fish sea bream or sea bass", "дорадо или сибас запечённый целиком"]),
@@ -752,7 +752,7 @@ EXTRA_BATCH_2 = [
 
 # Add 40 more everyday products & dishes so total >= 220 distinct classes
 EXTRA_BATCH_3 = [
-    ("chicken_hearts", "Сердечки куриные тушёные", "meat", "chicken_hearts", 1.04, 2.2, 0.74, "cooked", ["braised dark chicken hearts in onion cream sauce", "сердечки куриные тушёные"]),
+    ("chicken_hearts", "Сердечки куриные тушёные", "meat", "chicken_hearts", 1.04, 2.2, 0.74, "cooked", ["many small dark brown oval chicken hearts organ meat stewed in onion gravy", "мелкие тушёные куриные сердечки в соусе"]),
     ("rabbit_stew", "Кролик тушёный в сметане", "meat", "rabbit_meat", 1.02, 2.6, 0.78, "cooked", ["braised tender rabbit meat pieces in white cream sauce", "кролик тушёный"]),
     ("pink_salmon_baked", "Горбуша запечённая", "fish", "pink_salmon", 1.01, 2.4, 0.78, "baked", ["baked pink salmon humpback fillet with herbs", "горбуша запечённая"]),
     ("tilapia_fried", "Тилапия / пангасиус жареная", "fish", "tilapia_fillet", 1.00, 2.0, 0.78, "fried", ["pan-seared golden white tilapia fish fillet", "тилапия жареная"]),
@@ -792,7 +792,55 @@ EXTRA_BATCH_3 = [
     ("fish_soup_tomato", "Буйабес / Томатный рыбный суп", "soup", "salmon_cooked", 1.01, 4.0, 0.88, "boiled", ["red tomato fish seafood soup with salmon mussels and herbs", "рыбный суп томатный"]),
     ("rice_noodles_beef", "Лапша соба / рисовая с говядиной", "asian", "beef_cooked", 0.86, 3.0, 0.74, "fried", ["stir-fried brown noodles with beef strips broccoli and soy glaze", "лапша с говядиной"]),
     ("seitan_veggie_bowl", "Вегетарианский боул с тофу и нутом", "ready_meal", "tofu_firm", 0.86, 3.0, 0.74, "cooked", ["vegan Buddha bowl with roasted chickpeas tofu sweet potato spinach and hummus", "боул с тофу и нутом"]),
+    # === EXTRA BATCH 4: RUSSIAN HOME PLATES, SAUCES & ESSENTIALS (+22 -> 353) ===
+    ("smetana_sauce", "Сметана (соус / заправка)", "sauce", "smetana_15", 1.02, 1.4, 0.84, "ready", ["thick smooth spoonful or ramekin of white Russian sour cream smetana", "белая густая сметана в пиале"]),
+    ("mayo_dressing", "Майонез / белый чесночный соус", "sauce", "mayonnaise_classic", 0.94, 1.2, 0.84, "ready", ["creamy pale ivory mayonnaise or garlic white dipping sauce drizzle", "майонез или белый соус"]),
+    ("ketchup_sauce", "Кетчуп / томатный соус", "sauce", "ketchup_tomato", 1.06, 1.0, 0.84, "ready", ["glossy bright red thick tomato ketchup sauce", "томатный кетчуп соус"]),
+    ("gravy_brown", "Мясная подлива / соус демиглас", "sauce", "soy_sauce", 1.02, 0.8, 0.84, "cooked", ["glossy brown savory meat gravy sauce poured over food", "коричневая мясная подлива"]),
+    ("kompot_berry", "Компот ягодный / морс", "drink", "kvass_bread", 1.01, 7.5, 0.90, "ready", ["clear glass of ruby berry compote fruit drink kompot or mors", "стакан ягодного компота или морса"]),
+    ("cheese_sandwich", "Бутерброд / тост с сыром", "breakfast", "cheese_russian", 0.68, 2.2, 0.82, "ready", ["open-faced sliced bread topped with yellow semi-hard cheese slices and butter", "бутерброд с сыром"]),
+    ("tvorog_smetana_bowl", "Творог со сметаной", "breakfast", "tvorog_5", 0.98, 2.6, 0.78, "ready", ["white crumbly Russian cottage cheese tvorog topped with a spoon of creamy sour cream", "творог со сметаной в тарелке"]),
+    ("herring_fur_coat", "Салат Селёдка под шубой", "russian_home", "herring_fillet", 0.96, 3.8, 0.84, "ready", ["Russian layered herring under a fur coat salad shuba with bright pink beetroot mayo top", "салат сельдь под шубой"]),
+    ("solyanka_soup", "Солянка сборная мясная", "soup", "beef_cooked", 1.02, 4.2, 0.88, "boiled", ["Russian meat solyanka soup with sliced meats pickles black olives lemon slice and sour cream", "солянка мясная с лимоном и маслинами"]),
+    ("rassolnik_soup", "Рассольник с перловкой и огурцами", "soup", "beef_cooked", 1.01, 4.2, 0.88, "boiled", ["Russian rassolnik soup with pearl barley diced pickles potato and meat broth", "суп рассольник с перловкой"]),
+    ("golubtsy_stuffed", "Голубцы с мясом и рисом", "russian_home", "white_cabbage", 0.96, 3.6, 0.80, "cooked", ["Russian stuffed cabbage rolls golubtsy simmered in orange tomato sour cream sauce", "голубцы в томатно-сметанном соусе"]),
+    ("draniki_potato", "Драники картофельные со сметаной", "russian_home", "potato_fried", 0.88, 1.6, 0.80, "fried", ["golden crispy grated potato pancakes latkes draniki served with white sour cream", "картофельные драники со сметаной"]),
+    ("chicken_noodle_soup_home", "Куриный суп с лапшой", "soup", "chicken_breast_cooked", 1.00, 4.2, 0.88, "boiled", ["golden clear chicken noodle soup with carrots herbs and shredded chicken breast", "куриный суп с лапшой и морковью"]),
+    ("chicken_buckwheat_plate", "Куриная грудка с гречкой", "russian_home", "chicken_breast_cooked", 0.95, 2.8, 0.78, "cooked", ["plate of brown buckwheat kasha served beside sliced chicken breast fillet and fresh vegetables", "куриная грудка с гречкой на тарелке"]),
+    ("turkey_rice_plate", "Индейка с рисом и овощами", "russian_home", "turkey_breast_cooked", 0.94, 2.8, 0.78, "cooked", ["plate of white steamed rice served with cooked turkey fillet pieces and colorful vegetables", "индейка с рисом и овощами на тарелке"]),
+    ("beef_potato_stew", "Жаркое из говядины с картофелем", "russian_home", "beef_cooked", 1.00, 3.2, 0.80, "cooked", ["Russian hearty beef and chunked potato stew with carrots herbs in pot or bowl", "жаркое с говядиной и картошкой"]),
+    ("meat_cutlet_buckwheat", "Котлеты с гречневой кашей", "russian_home", "chicken_breast_cooked", 0.96, 3.0, 0.78, "fried", ["pan-fried meat cutlets served next to dark brown boiled buckwheat kasha", "котлеты с гречкой на тарелке"]),
+    ("fish_rice_plate", "Белая рыба с рисом и овощами", "fish", "cod_cooked", 0.95, 2.6, 0.78, "baked", ["baked flaky white cod or pollock fish fillet served with white rice and steamed broccoli", "белая рыба с рисом на тарелке"]),
+    ("pork_baked_veg", "Свинина запечённая с овощами", "meat", "pork_cooked", 0.98, 2.8, 0.78, "baked", ["roasted pork tenderloin slices with baked carrots bell pepper and potatoes", "свинина запечённая с овощами"]),
+    ("befstroganov_mash", "Бефстроганов с картофельным пюре", "russian_home", "beef_cooked", 0.98, 3.2, 0.80, "cooked", ["Russian beef stroganoff creamy strip sauce served next to smooth mashed potatoes", "бефстроганов с пюре"]),
+    ("salmon_buckwheat_plate", "Лосось запечённый с гречкой / бурым рисом", "fish", "salmon_cooked", 0.96, 2.8, 0.78, "baked", ["grilled orange salmon fillet beside brown grains or buckwheat and greens", "лосось с гречкой на тарелке"]),
+    ("turkey_kotleta_veg", "Котлета из индейки с салатом", "russian_home", "turkey_breast_cooked", 0.94, 2.8, 0.78, "baked", ["golden steamed or baked turkey cutlet patty served with fresh cucumber tomato salad", "котлета из индейки с овощами"]),
 ]
+
+ROLE_BY_CAT = {
+    "meat": "protein",
+    "fish": "protein",
+    "dairy": "protein",
+    "semifinished": "protein",
+    "soup": "soup",
+    "salad": "salad",
+    "sauce": "sauce",
+    "drink": "drink",
+    "dessert": "dessert",
+    "produce": "veg",
+    "grain": "carb",
+    "pasta": "carb",
+    "bakery": "carb",
+    "breakfast": "breakfast",
+    "russian_home": "composite",
+    "european": "composite",
+    "asian": "composite",
+    "fastfood": "composite",
+    "ready_meal": "composite",
+    "snack": "snack",
+    "nuts_oils": "fat",
+    "packaged": "packaged",
+}
 
 seen_ids = {x["id"] for x in CLASSES}
 for row in [*EXTRA_BATCH_2, *EXTRA_BATCH_3]:
@@ -802,6 +850,15 @@ for row in [*EXTRA_BATCH_2, *EXTRA_BATCH_3]:
         continue
     seen_ids.add(cid)
     CLASSES.append(c(cid, name_ru, cat, pr, food_id=fid, density=dens, height_cm=hcm, shape=sh, state=st, food101=f101))
+
+for item in CLASSES:
+    item["mealRole"] = ROLE_BY_CAT.get(item.get("category", ""), "composite")
+    if item["id"] in ("potato_baked", "potato_fried", "mashed_potatoes", "sweet_potato", "french_fries", "buckwheat_cooked", "white_rice_cooked"):
+        item["mealRole"] = "carb"
+    elif item["id"] in ("apple_fresh", "banana", "orange_fresh", "strawberries", "blueberries", "grapes_fresh", "watermelon", "pear_fresh"):
+        item["mealRole"] = "fruit"
+    elif item["id"] in ("boiled_egg", "fried_eggs", "omelet", "egg_whites_cooked"):
+        item["mealRole"] = "protein"
 
 COOKING_PROBES = [
     {"id": "boiled", "nameRu": "Варка / на пару", "prompts": ["boiled steamed moist food with no charred crust or oil sheen", "варёная пища без поджаристой корочки"]},

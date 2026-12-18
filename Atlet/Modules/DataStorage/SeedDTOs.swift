@@ -17,6 +17,8 @@ struct SeedExerciseDTO: Codable, Identifiable {
     let commonMistakes: [String]
     let safetyNotes: String
     let alternativeIds: [String]
+    var startImage: String? = nil
+    var endImage: String? = nil
 }
 
 struct SeedProgramDTO: Codable, Identifiable {
@@ -34,6 +36,7 @@ struct SeedProgramDTO: Codable, Identifiable {
     let progressionPrinciple: String
     let adultOnly: Bool
     let days: [SeedProgramDayDTO]
+    var coverImage: String? = nil
 }
 
 struct SeedProgramDayDTO: Codable {
@@ -67,9 +70,9 @@ struct SeedFoodDTO: Codable, Identifiable {
     let isVegetarian: Bool
     let isVegan: Bool
     let isBudgetFriendly: Bool
-    let state: String?
-    let yieldFactor: Double?
-    let nutritionSource: String?
+    var state: String? = nil
+    var yieldFactor: Double? = nil
+    var nutritionSource: String? = nil
 }
 
 struct RecipeIngredientItem: Codable, Hashable, Identifiable {
@@ -82,9 +85,15 @@ struct RecipeIngredientItem: Codable, Hashable, Identifiable {
 struct SeedRecipeDTO: Codable, Identifiable {
     let id: String
     let name: String
+    let description: String?
     let categories: [RecipeCategory]
     let servings: Int
     let prepTimeMinutes: Int
+    let prepMinutes: Int?
+    let cookMinutes: Int?
+    let difficulty: String?
+    let equipment: [String]?
+    let storageAdvice: String?
     let budgetTier: BudgetTier
     let ingredients: [RecipeIngredientItem]
     let steps: [String]
@@ -230,6 +239,50 @@ struct AtletBackupBundle: Codable {
     var customFoods: [SeedFoodDTO]
     var nutritionEntries: [BackupNutritionEntry]
     var bodyMeasurements: [BackupBodyMeasurement]
+    var preferences: BackupAppPreferences? = nil
+}
+
+struct BackupAppPreferences: Codable {
+    var enableHaptics: Bool = true
+    var foodVisionModeRaw: String = "hybrid"
+    var foodVisionCloudConsent: Bool = false
+    var fridgeItems: [FridgeIngredientItem] = []
+    var personalFoodMemory: [PersonalFoodMemoryItem] = []
+    var recentlyCookedRecipeKeys: [String] = []
+}
+
+struct FridgeIngredientItem: Codable, Identifiable, Hashable {
+    var id: UUID = UUID()
+    var name: String
+    var grams: Double = 200
+    var category: String = "Прочее"
+    var addedAt: Date = Date()
+}
+
+struct PersonalFoodMemoryComponent: Codable, Identifiable, Hashable {
+    var id: UUID = UUID()
+    var name: String
+    var foodKey: String?
+    var proportion: Double
+    var cookingMethod: String = "cooked"
+}
+
+struct PersonalFoodMemoryItem: Codable, Identifiable, Hashable {
+    var id: UUID = UUID()
+    var dishName: String
+    var featurePrintData: Data?
+    var colorSignature: [Float] = []
+    var components: [PersonalFoodMemoryComponent]
+    var confirmedCount: Int = 1
+    var updatedAt: Date = Date()
+}
+
+struct SavedProfileSlot: Codable, Identifiable, Hashable {
+    var id: UUID = UUID()
+    var label: String
+    var goalSummary: String
+    var updatedAt: Date = Date()
+    var backupPayloadData: Data
 }
 
 struct BackupUserProfile: Codable {

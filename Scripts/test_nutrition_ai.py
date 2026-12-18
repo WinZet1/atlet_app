@@ -154,11 +154,17 @@ class NutritionAITests(unittest.TestCase):
         meta_path = os.path.join(ROOT, "docs", "data", "food_prototypes_meta.json")
         bin_path = os.path.join(ROOT, "docs", "data", "food_prototypes_f16.bin")
 
-        tax = json.load(open(tax_path, encoding="utf-8"))
-        meta = json.load(open(meta_path, encoding="utf-8"))
+        with open(tax_path, encoding="utf-8") as f1:
+            tax = json.load(f1)
+        with open(meta_path, encoding="utf-8") as f2:
+            meta = json.load(f2)
         food_ids = {f["id"] for f in self.foods}
 
-        self.assertGreaterEqual(len(tax["classes"]), 220)
+        self.assertGreaterEqual(len(tax["classes"]), 350)
+        self.assertGreaterEqual(meta.get("version", 0), 3)
+        cal = meta.get("calibration", {})
+        for k in ("intercept", "wMargin", "wSim", "wAgree", "primaryWeight", "secondaryWeight"):
+            self.assertIn(k, cal)
         self.assertEqual(len({c["id"] for c in tax["classes"]}), len(tax["classes"]))
         for cl in tax["classes"]:
             if "foodId" in cl:
@@ -167,12 +173,45 @@ class NutritionAITests(unittest.TestCase):
                 for comp in cl["components"]:
                     self.assertIn(comp["foodId"], food_ids)
 
-        raw_bytes = open(bin_path, "rb").read()
+        with open(bin_path, "rb") as bf:
+            raw_bytes = bf.read()
         arr = np.frombuffer(raw_bytes, dtype=np.float16).astype(np.float32)
         self.assertEqual(arr.size, meta["rows"] * meta["dim"])
         mat = arr.reshape(meta["rows"], meta["dim"])
         norms = np.linalg.norm(mat, axis=1)
         self.assertTrue(np.all((norms > 0.98) & (norms < 1.02)))
+
+        # Test hybrid cloud endpoint accepting localHypothesis
+        captured_prompts = []
+        def mock_hyp_caller(prompt, **kw):
+            captured_prompts.append(prompt)
+            return {
+                "dishName": "Курица с гречкой",
+                "dishCategory": "russian_home",
+                "cookingMethod": "baked",
+                "confidence": 0.91,
+                "isBlurryOrUnreadable": False,
+                "hasHiddenOilOrSauce": False,
+                "ingredients": [
+                    {"nameRu": "Куриная грудка", "canonicalFoodIdHint": "chicken_breast_cooked", "estimatedSharePercent": 50, "state": "cooked"},
+                    {"nameRu": "Гречка отварная", "canonicalFoodIdHint": "buckwheat_cooked", "estimatedSharePercent": 50, "state": "cooked"},
+                ],
+                "alternatives": [],
+                "clarifyingQuestions": [],
+            }
+        code_h, out_h = backend.analyze_photo_request(
+            {
+                "consentGranted": True,
+                "imageBase64": "ZmFrZQ==",
+                "totalGrams": 350,
+                "localHypothesis": {"dishName": "Индейка с гречкой", "confidence": 0.61, "alternatives": ["Курица с гречкой"]},
+            },
+            model_caller=mock_hyp_caller,
+            foods=self.foods,
+        )
+        self.assertEqual(code_h, 200)
+        self.assertIn("Индейка с гречкой", captured_prompts[0])
+        self.assertEqual(round(sum(x["grams"] for x in out_h["ingredients"])), 350)
 
     def test_cloud_profile_sync_and_pull(self):
         import hashlib

@@ -27,48 +27,116 @@ struct ProgramDetailView: View {
         )
     }
 
+    private var muscleSetDistribution: [(muscle: MuscleGroup, sets: Int)] {
+        var counts: [MuscleGroup: Int] = [:]
+        for day in program.days {
+            for ex in day.exercises {
+                counts[ex.primaryMuscle, default: 0] += ex.workingSets
+            }
+        }
+        return counts.map { ($0.key, $0.value) }.sorted { $0.sets > $1.sets }
+    }
+
+    private var shareTextSummary: String {
+        let dayLines = program.days.enumerated().map { idx, d in
+            let list = d.exercises.map { "• \($0.exerciseName): \($0.workingSets)×\($0.repMin)-\($0.repMax)" }.joined(separator: "\n")
+            return "День \(idx + 1): \(d.name)\n\(list)"
+        }.joined(separator: "\n\n")
+        return "\(program.name)\n\(program.daysPerWeek) дн/нед • \(program.durationWeeks) нед.\n\n\(program.programDescription)\n\n\(dayLines)"
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: AtletMetrics.sectionSpacing) {
-                // Summary card
-                AtletCard {
-                    VStack(alignment: .leading, spacing: 10) {
-                        HStack(spacing: 8) {
-                            badge(program.difficulty.displayName, color: .atletAccent)
-                            badge("\(program.daysPerWeek) дн/нед", color: .atletInfo)
-                            badge("\(program.durationWeeks) нед.", color: .atletSuccess)
+                // Hero cover card
+                AtletCard(padding: 0) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        ZStack(alignment: .bottomLeading) {
+                            RetinaBundleImage(
+                                relativePath: SeedMediaCatalog.shared.programCover(for: program),
+                                fallbackSymbol: "dumbbell.fill",
+                                maxPixelSize: 960,
+                                contentMode: .fill
+                            )
+                            .frame(height: 185)
+                            .frame(maxWidth: .infinity)
+                            .clipped()
+
+                            LinearGradient(
+                                colors: [.clear, .black.opacity(0.76)],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+
+                            HStack(spacing: 8) {
+                                heroBadge(program.difficulty.displayName)
+                                heroBadge("\(program.daysPerWeek) дн/нед")
+                                heroBadge("\(program.durationWeeks) нед.")
+                            }
+                            .padding(14)
                         }
 
-                        Text(program.programDescription)
-                            .font(.subheadline)
-                            .foregroundStyle(Color.atletTextPrimary)
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(program.programDescription)
+                                .font(.subheadline)
+                                .foregroundStyle(Color.atletTextPrimary)
 
-                        if !program.rationale.isEmpty {
+                            if !program.rationale.isEmpty {
+                                Divider()
+                                Text("Почему подходит")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(Color.atletTextSecondary)
+                                Text(program.rationale)
+                                    .font(.caption)
+                                    .foregroundStyle(Color.atletTextSecondary)
+                            }
+
                             Divider()
-                            Text("Почему подходит")
-                                .font(.caption.weight(.bold))
-                                .foregroundStyle(Color.atletTextSecondary)
-                            Text(program.rationale)
+
+                            LabeledContent("Цель", value: program.goal.displayName)
                                 .font(.caption)
-                                .foregroundStyle(Color.atletTextSecondary)
+                            LabeledContent("Система", value: program.splitType.displayName)
+                                .font(.caption)
+                            LabeledContent("Оборудование", value: program.requiredEquipment.map(\.displayName).joined(separator: ", "))
+                                .font(.caption)
                         }
-
-                        Divider()
-
-                        LabeledContent("Цель", value: program.goal.displayName)
-                            .font(.caption)
-                        LabeledContent("Система", value: program.splitType.displayName)
-                            .font(.caption)
-                        LabeledContent("Оборудование", value: program.requiredEquipment.map(\.displayName).joined(separator: ", "))
-                            .font(.caption)
+                        .padding(14)
                     }
                 }
 
-                // Periodization status
+                // Muscle Volume Breakdown
+                if !muscleSetDistribution.isEmpty {
+                    AtletCard {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Недельный объём по мышцам")
+                                .font(.headline)
+                            let maxSets = max(1, muscleSetDistribution.first?.sets ?? 1)
+                            ForEach(muscleSetDistribution.prefix(6), id: \.muscle) { item in
+                                HStack(spacing: 8) {
+                                    Text(item.muscle.shortName)
+                                        .font(.caption)
+                                        .frame(width: 104, alignment: .leading)
+                                    GeometryReader { g in
+                                        RoundedRectangle(cornerRadius: 5)
+                                            .fill(Color.atletAccent.opacity(0.85))
+                                            .frame(width: g.size.width * CGFloat(item.sets) / CGFloat(maxSets), height: 8)
+                                            .frame(maxHeight: .infinity, alignment: .center)
+                                    }
+                                    .frame(height: 14)
+                                    Text("\(item.sets) подх.")
+                                        .font(.caption2.weight(.semibold).monospacedDigit())
+                                        .foregroundStyle(Color.atletTextSecondary)
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Periodization status & progress
                 AtletCard {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
-                            Text("Периодизация и цикл")
+                            Text("Прогресс цикла")
                                 .font(.headline)
                             Spacer()
                             Stepper("Неделя \(program.currentCycleWeek)/\(program.durationWeeks)", value: Binding(
@@ -77,10 +145,14 @@ struct ProgramDetailView: View {
                                     program.currentCycleWeek = min(program.durationWeeks, max(1, newVal))
                                     program.updatedAt = Date()
                                     try? modelContext.save()
+                                    HapticManager.shared.selection()
                                 }
                             ))
                             .labelsHidden()
                         }
+
+                        ProgressView(value: Double(program.currentCycleWeek) / Double(max(1, program.durationWeeks)))
+                            .tint(cyclePrescription.isDeloadWeek ? Color.atletWarning : Color.atletAccent)
 
                         Text("Неделя \(cyclePrescription.weekNumber) из \(cyclePrescription.totalWeeks): \(cyclePrescription.phaseName)")
                             .font(.subheadline.weight(.semibold))
@@ -117,7 +189,7 @@ struct ProgramDetailView: View {
                     }
 
                     HStack(spacing: 10) {
-                        AtletSecondaryButton(title: program.sourceType == .builtIn ? "Клонировать и изменить" : "Редактировать", systemImage: "pencil") {
+                        AtletSecondaryButton(title: program.sourceType == .builtIn ? "Клонировать" : "Редактировать", systemImage: "pencil") {
                             if program.sourceType == .builtIn {
                                 editingProgram = cloneProgram(makeActive: false)
                             } else {
@@ -134,7 +206,7 @@ struct ProgramDetailView: View {
                     }
                 }
 
-                // Days list
+                // Days list with exercise thumbnails
                 SectionHeaderView(title: "Тренировочные дни")
 
                 ForEach(program.days) { day in
@@ -145,6 +217,7 @@ struct ProgramDetailView: View {
                                     .font(.headline)
                                 Spacer()
                                 Button {
+                                    HapticManager.shared.primaryButton()
                                     workoutManager.startWorkout(
                                         program: program,
                                         day: day,
@@ -165,14 +238,21 @@ struct ProgramDetailView: View {
                             }
 
                             ForEach(Array(day.exercises.enumerated()), id: \.element.id) { idx, ex in
-                                HStack(alignment: .top, spacing: 8) {
-                                    Text("\(idx + 1).")
-                                        .font(.caption.weight(.bold))
-                                        .foregroundStyle(Color.atletTextSecondary)
-                                        .frame(width: 20, alignment: .leading)
+                                let media = SeedMediaCatalog.shared.exerciseMedia(forKey: ex.exerciseKey)
+                                HStack(spacing: 10) {
+                                    RetinaBundleImage(
+                                        relativePath: media.start,
+                                        fallbackSymbol: ex.equipment.systemImage,
+                                        maxPixelSize: 200,
+                                        contentMode: .fill
+                                    )
+                                    .frame(width: 48, height: 40)
+                                    .clipShape(RoundedRectangle(cornerRadius: 8))
+
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text(ex.exerciseName)
+                                        Text("\(idx + 1). \(ex.exerciseName)")
                                             .font(.subheadline.weight(.medium))
+                                            .lineLimit(1)
                                         Text("\(ex.workingSets) × \(ex.repMin)–\(ex.repMax) повт. • отдых \(ex.restSeconds) с • RIR \(ex.targetRIR)")
                                             .font(.caption)
                                             .foregroundStyle(Color.atletTextSecondary)
@@ -189,6 +269,13 @@ struct ProgramDetailView: View {
         .background(Color.atletBackground)
         .navigationTitle(program.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                ShareLink(item: shareTextSummary) {
+                    Image(systemName: "square.and.arrow.up")
+                }
+            }
+        }
         .sheet(item: $editingProgram) { prog in
             ProgramBuilderView(program: prog)
         }
@@ -200,13 +287,13 @@ struct ProgramDetailView: View {
         ) { _ in }
     }
 
-    private func badge(_ text: String, color: Color) -> some View {
+    private func heroBadge(_ text: String) -> some View {
         Text(text)
-            .font(.caption2.weight(.semibold))
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .background(color.opacity(0.14))
-            .foregroundStyle(color)
+            .font(.caption2.weight(.bold))
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
+            .background(.ultraThinMaterial)
+            .foregroundStyle(.white)
             .clipShape(Capsule())
     }
 

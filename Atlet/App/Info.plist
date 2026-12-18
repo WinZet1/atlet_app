@@ -27,7 +27,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Камера используется для сканирования штрихкодов продуктов при добавлении в дневник питания.</string>
+	<string>Камера используется для распознавания блюд, этикеток с пищевой ценностью и сканирования штрихкодов продуктов.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Доступ к фотогалерее позволяет выбрать снимок блюда или упаковки для расчёта пищевой ценности.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Разрешение позволяет учитывать шаги, сон и общую активность в аналитике тренировок.</string>
 	<key>NSHealthUpdateUsageDescription</key>
@@ -42,7 +44,7 @@
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
-		<string></string>
+		<string>LaunchBackground</string>
 	</dict>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>

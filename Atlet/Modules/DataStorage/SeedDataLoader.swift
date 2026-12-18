@@ -39,12 +39,13 @@ final class SeedDataLoader {
 
     @MainActor
     private func seedExercises(context: ModelContext, bundle: Bundle) throws {
+        let existingCount = try context.fetchCount(FetchDescriptor<ExerciseRecord>())
+        if existingCount >= 212 { return }
+
         let existing = try context.fetch(FetchDescriptor<ExerciseRecord>())
         let existingKeys = Set(existing.map(\.key))
         let seedItems: [SeedExerciseDTO] = decodeSeedArray("exercises", bundle: bundle)
-        var exerciseMap: [String: SeedExerciseDTO] = [:]
         for item in seedItems {
-            exerciseMap[item.id] = item
             guard !existingKeys.contains(item.id) else { continue }
             let record = ExerciseRecord()
             record.key = item.id
@@ -64,12 +65,13 @@ final class SeedDataLoader {
             record.isCustom = false
             context.insert(record)
         }
-        // If exercises were freshly inserted, keep cache ready for program seeding
-        let _ = exerciseMap
     }
 
     @MainActor
     private func seedPrograms(context: ModelContext, bundle: Bundle) throws {
+        let existingCount = try context.fetchCount(FetchDescriptor<WorkoutProgramRecord>())
+        if existingCount >= 24 { return }
+
         let existing = try context.fetch(FetchDescriptor<WorkoutProgramRecord>())
         let existingKeys = Set(existing.map(\.key))
         let allExercises = try context.fetch(FetchDescriptor<ExerciseRecord>())
@@ -121,6 +123,9 @@ final class SeedDataLoader {
 
     @MainActor
     private func seedFoods(context: ModelContext, bundle: Bundle) throws {
+        let existingCount = try context.fetchCount(FetchDescriptor<FoodProductRecord>())
+        if existingCount >= 280 { return }
+
         let existing = try context.fetch(FetchDescriptor<FoodProductRecord>())
         let existingKeys = Set(existing.map(\.key))
         let seedItems: [SeedFoodDTO] = decodeSeedArray("foods_ru", bundle: bundle)
@@ -149,6 +154,9 @@ final class SeedDataLoader {
 
     @MainActor
     private func seedRecipes(context: ModelContext, bundle: Bundle) throws {
+        let existingCount = try context.fetchCount(FetchDescriptor<RecipeRecord>())
+        if existingCount >= 1066 { return }
+
         let existing = try context.fetch(FetchDescriptor<RecipeRecord>())
         let existingKeys = Set(existing.map(\.key))
         let seedItems: [SeedRecipeDTO] = decodeSeedArray("recipes", bundle: bundle)

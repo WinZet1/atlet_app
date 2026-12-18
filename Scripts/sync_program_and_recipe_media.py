@@ -327,37 +327,44 @@ def main():
     os.makedirs(REC_MEDIA_DIR, exist_ok=True)
     raw_dir = tempfile.mkdtemp(prefix="atlet_media_")
 
-    # 1. Prepare PowerShell System.Drawing batch processor for program covers (800x450) & dishes (640x426)
+    # 1. Only resize/download covers or dishes if missing on disk (preserves optimized local media offline!)
     batch_lines = []
     for key, (src_path, mode) in RAW_COVERS.items():
+        dst = os.path.join(PROG_MEDIA_DIR, f"{key}.jpg")
+        if os.path.isfile(dst) and os.path.getsize(dst) > 2000:
+            continue
         if not os.path.isfile(src_path):
             raise FileNotFoundError(f"Missing generated cover: {src_path}")
-        dst = os.path.join(PROG_MEDIA_DIR, f"{key}.jpg")
         batch_lines.append(f"{src_path}\t{dst}\t800\t450\t82\t{mode}")
 
-    # Download 24 dish photos concurrently
-    def dl_dish(kv):
-        key, url = kv
-        raw_p = os.path.join(raw_dir, f"{key}.jpg")
-        req = urllib.request.Request(url, headers={"User-Agent": "Atlet-Builder/1.0"})
-        with urllib.request.urlopen(req, timeout=25) as r:
-            with open(raw_p, "wb") as f:
-                f.write(r.read())
-        dst_p = os.path.join(REC_MEDIA_DIR, f"{key}.jpg")
-        return f"{raw_p}\t{dst_p}\t520\t346\t78\tfull"
+    missing_dishes = [
+        (k, u) for k, u in DISH_SOURCES.items()
+        if not (os.path.isfile(os.path.join(REC_MEDIA_DIR, f"{k}.jpg")) and os.path.getsize(os.path.join(REC_MEDIA_DIR, f"{k}.jpg")) > 2000)
+    ]
+    if missing_dishes:
+        def dl_dish(kv):
+            key, url = kv
+            raw_p = os.path.join(raw_dir, f"{key}.jpg")
+            req = urllib.request.Request(url, headers={"User-Agent": "Atlet-Builder/1.0"})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                with open(raw_p, "wb") as f:
+                    f.write(r.read())
+            dst_p = os.path.join(REC_MEDIA_DIR, f"{key}.jpg")
+            return f"{raw_p}\t{dst_p}\t520\t346\t78\tfull"
 
-    print(f"Downloading {len(DISH_SOURCES)} dish photos...")
-    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
-        dish_lines = list(pool.map(dl_dish, DISH_SOURCES.items()))
-    batch_lines.extend(dish_lines)
+        print(f"Downloading {len(missing_dishes)} missing dish photos...")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+            dish_lines = list(pool.map(dl_dish, missing_dishes))
+        batch_lines.extend(dish_lines)
 
-    manifest_txt = os.path.join(raw_dir, "media_batch.tsv")
-    with open(manifest_txt, "w", encoding="utf-8") as mf:
-        mf.write("\n".join(batch_lines))
+    if batch_lines:
+        manifest_txt = os.path.join(raw_dir, "media_batch.tsv")
+        with open(manifest_txt, "w", encoding="utf-8") as mf:
+            mf.write("\n".join(batch_lines))
 
-    ps_script = os.path.join(raw_dir, "process.ps1")
-    with open(ps_script, "w", encoding="utf-8") as pf:
-        pf.write(f"""
+        ps_script = os.path.join(raw_dir, "process.ps1")
+        with open(ps_script, "w", encoding="utf-8") as pf:
+            pf.write(f"""
 Add-Type -AssemblyName System.Drawing
 $encoder = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object {{ $_.MimeType -eq 'image/jpeg' }}
 
@@ -374,7 +381,6 @@ Get-Content -Encoding UTF8 "{manifest_txt}" | ForEach-Object {{
     $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
     $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
 
-    # Center-crop aspect fill
     $srcRatio = $img.Width / [double]$img.Height
     $dstRatio = $w / [double]$h
     if ($srcRatio -gt $dstRatio) {{
@@ -398,7 +404,7 @@ Get-Content -Encoding UTF8 "{manifest_txt}" | ForEach-Object {{
     $g.Dispose(); $bmp.Dispose(); $img.Dispose()
 }}
 """)
-    subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_script], check=True)
+        subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps_script], check=True)
 
     # 2. Enrich programs.json & save program_media_map.json
     with open(PROGRAMS_PATHS[0], "r", encoding="utf-8") as f:

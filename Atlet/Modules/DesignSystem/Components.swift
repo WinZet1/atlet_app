@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct AtletCard<Content: View>: View {
+    @Environment(\.colorScheme) private var colorScheme
     private let padding: CGFloat
     private let content: Content
 
@@ -17,7 +18,23 @@ struct AtletCard<Content: View>: View {
             .clipShape(RoundedRectangle(cornerRadius: AtletMetrics.cardCornerRadius, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: AtletMetrics.cardCornerRadius, style: .continuous)
-                    .strokeBorder(Color.atletBorder, lineWidth: 0.6)
+                    .strokeBorder(
+                        LinearGradient(
+                            colors: [
+                                Color.white.opacity(colorScheme == .dark ? 0.14 : 0.7),
+                                Color.atletBorder
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 0.75
+                    )
+            )
+            .shadow(
+                color: Color.black.opacity(colorScheme == .dark ? 0.28 : 0.05),
+                radius: 10,
+                x: 0,
+                y: 4
             )
     }
 }
@@ -31,7 +48,7 @@ struct AtletPrimaryButton: View {
 
     var body: some View {
         Button {
-            HapticManager.shared.impact(.medium)
+            HapticManager.shared.primaryButton()
             action()
         } label: {
             HStack(spacing: 8) {
@@ -41,15 +58,30 @@ struct AtletPrimaryButton: View {
                 }
                 Text(title)
                     .font(.headline)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
             }
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity)
             .frame(minHeight: 50)
             .padding(.horizontal, 16)
-            .background(isDisabled ? tint.opacity(0.45) : tint)
+            .background(
+                LinearGradient(
+                    colors: isDisabled
+                        ? [tint.opacity(0.45), tint.opacity(0.45)]
+                        : [tint, tint.opacity(0.85)],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
             .clipShape(RoundedRectangle(cornerRadius: AtletMetrics.buttonCornerRadius, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: AtletMetrics.buttonCornerRadius, style: .continuous)
+                    .strokeBorder(Color.white.opacity(isDisabled ? 0 : 0.26), lineWidth: 0.8)
+            )
+            .shadow(color: isDisabled ? .clear : tint.opacity(0.28), radius: 10, x: 0, y: 4)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(LiquidGlassButtonStyle())
         .disabled(isDisabled)
         .accessibilityLabel(title)
     }
@@ -66,22 +98,28 @@ struct AtletSecondaryButton: View {
             HapticManager.shared.selection()
             action()
         } label: {
-            HStack(spacing: 8) {
+            HStack(spacing: 7) {
                 if let systemImage {
                     Image(systemName: systemImage)
                         .font(.subheadline.weight(.semibold))
                 }
                 Text(title)
                     .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
             .foregroundStyle(tint)
             .frame(maxWidth: .infinity)
-            .frame(minHeight: 44)
-            .padding(.horizontal, 14)
+            .frame(minHeight: AtletMetrics.minTouchTarget)
+            .padding(.horizontal, 12)
             .background(tint.opacity(0.12))
             .clipShape(RoundedRectangle(cornerRadius: AtletMetrics.buttonCornerRadius, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: AtletMetrics.buttonCornerRadius, style: .continuous)
+                    .strokeBorder(tint.opacity(0.24), lineWidth: 0.7)
+            )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(LiquidGlassButtonStyle())
         .accessibilityLabel(title)
     }
 }
@@ -94,23 +132,26 @@ struct MetricTile: View {
     var accent: Color = .atletAccent
 
     var body: some View {
-        AtletCard(padding: 12) {
+        AtletCard(padding: 13) {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
                     if let systemImage {
                         Image(systemName: systemImage)
-                            .font(.caption.weight(.semibold))
+                            .font(.caption.weight(.bold))
                             .foregroundStyle(accent)
+                            .frame(width: 24, height: 24)
+                            .background(accent.opacity(0.14))
+                            .clipShape(Circle())
                     }
                     Text(title)
-                        .font(.caption)
+                        .font(.caption.weight(.medium))
                         .foregroundStyle(Color.atletTextSecondary)
                         .lineLimit(1)
                 }
                 Text(value)
-                    .font(.title3.weight(.bold))
+                    .font(.title3.weight(.bold).monospacedDigit())
                     .foregroundStyle(Color.atletTextPrimary)
-                    .minimumScaleFactor(0.75)
+                    .minimumScaleFactor(0.72)
                     .lineLimit(1)
                 if let subtitle, !subtitle.isEmpty {
                     Text(subtitle)
@@ -141,19 +182,19 @@ struct FilterChip: View {
                         .font(.caption.weight(.semibold))
                 }
                 Text(title)
-                    .font(.subheadline.weight(isSelected ? .semibold : .regular))
+                    .font(.subheadline.weight(isSelected ? .semibold : .medium))
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 13)
             .padding(.vertical, 8)
             .foregroundStyle(isSelected ? .white : Color.atletTextPrimary)
             .background(isSelected ? Color.atletAccent : Color.atletSurface)
             .clipShape(Capsule())
             .overlay(
                 Capsule()
-                    .strokeBorder(isSelected ? Color.clear : Color.atletBorder, lineWidth: 0.7)
+                    .strokeBorder(isSelected ? Color.white.opacity(0.25) : Color.atletBorder, lineWidth: 0.75)
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(LiquidGlassButtonStyle(scale: 0.96))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
@@ -170,9 +211,12 @@ struct SectionHeaderView: View {
                 .foregroundStyle(Color.atletTextPrimary)
             Spacer()
             if let actionTitle, let action {
-                Button(actionTitle, action: action)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.atletAccent)
+                Button(actionTitle) {
+                    HapticManager.shared.selection()
+                    action()
+                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.atletAccent)
             }
         }
     }
@@ -223,10 +267,10 @@ struct InlineBannerView: View {
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(kind.color.opacity(0.11))
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(kind.color.opacity(0.28), lineWidth: 0.7)
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(kind.color.opacity(0.28), lineWidth: 0.75)
         )
     }
 }
@@ -242,8 +286,8 @@ struct EmptyStateCard: View {
         AtletCard {
             VStack(spacing: 12) {
                 Image(systemName: systemImage)
-                    .font(.system(size: 34, weight: .medium))
-                    .foregroundStyle(Color.atletTextSecondary)
+                    .font(.system(size: 36, weight: .medium))
+                    .foregroundStyle(Color.atletAccent.opacity(0.85))
                 Text(title)
                     .font(.headline)
                     .foregroundStyle(Color.atletTextPrimary)
@@ -259,6 +303,47 @@ struct EmptyStateCard: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 12)
+        }
+    }
+}
+
+struct MacroProgressRingView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let progress: Double
+    let centerTitle: String
+    let centerSubtitle: String
+    var tint: Color = .atletAccent
+    var lineWidth: CGFloat = 10
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .stroke(tint.opacity(0.15), lineWidth: lineWidth)
+            Circle()
+                .trim(from: 0, to: min(1.0, max(0.0, progress)))
+                .stroke(
+                    LinearGradient(
+                        colors: [tint, tint.opacity(0.75)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
+                )
+                .rotationEffect(.degrees(-90))
+                .animation(AtletAnimation.spring(reduceMotion: reduceMotion), value: progress)
+
+            VStack(spacing: 1) {
+                Text(centerTitle)
+                    .font(.headline.weight(.bold).monospacedDigit())
+                    .foregroundStyle(Color.atletTextPrimary)
+                    .minimumScaleFactor(0.7)
+                    .lineLimit(1)
+                Text(centerSubtitle)
+                    .font(.caption2)
+                    .foregroundStyle(Color.atletTextSecondary)
+                    .lineLimit(1)
+            }
+            .padding(lineWidth + 4)
         }
     }
 }

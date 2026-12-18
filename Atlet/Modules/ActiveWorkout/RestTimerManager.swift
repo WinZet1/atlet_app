@@ -68,6 +68,11 @@ final class RestTimerManager {
         }
     }
 
+    var progressFraction: Double {
+        guard isRunning, totalSeconds > 0 else { return 0 }
+        return min(1.0, max(0.0, Double(remainingSeconds) / Double(totalSeconds)))
+    }
+
     private func completeTimer() {
         timer?.invalidate()
         timer = nil
@@ -75,7 +80,7 @@ final class RestTimerManager {
         remainingSeconds = 0
         endDate = nil
         NotificationManager.shared.cancelRestTimerNotification()
-        HapticManager.shared.success()
+        HapticManager.shared.restTimerFinished()
         AudioServicesPlaySystemSound(1005)
     }
 

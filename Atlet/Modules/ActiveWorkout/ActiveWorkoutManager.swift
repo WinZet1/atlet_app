@@ -140,13 +140,15 @@ final class ActiveWorkoutManager {
         persistDraftImmediately()
         startElapsedTicker()
         if let first = exercises.first {
+            let nextName = exercises.count > 1 ? exercises[1].exerciseName : nil
             LiveActivityManager.shared.startWorkoutActivity(
                 workoutTitle: dayName,
                 exerciseName: first.exerciseName,
                 setIndex: 1,
                 totalSets: first.sets.count,
                 workoutStartDate: startedAt,
-                totalExercises: exercises.count
+                totalExercises: exercises.count,
+                nextExerciseName: nextName
             )
         }
     }
@@ -154,6 +156,13 @@ final class ActiveWorkoutManager {
     func startQuickEmptyWorkout(settings: UserSettingsRecord?) {
         let emptyDay = PlannedWorkoutDay(name: "Свободная тренировка", exercises: [])
         startWorkout(program: nil, day: emptyDay, exerciseCatalog: [], history: [], settings: settings)
+    }
+
+    func handleAppBecameActive() {
+        guard hasActiveSession else { return }
+        updateElapsed()
+        restTimer.tick()
+        syncLiveActivity()
     }
 
     func toggleSetCompletion(exerciseIndex: Int, setIndex: Int) {
@@ -165,7 +174,34 @@ final class ActiveWorkoutManager {
         currentExerciseIndex = exerciseIndex
 
         if completed {
-            HapticManager.shared.success()
+            let ex = exercises[exerciseIndex]
+            let workingSets = ex.sets.filter { $0.setType != .warmup }
+            let allWorkingDone = !workingSets.isEmpty && workingSets.allSatisfy(\.isCompleted)
+
+            // Detect instant personal record if this set beats existing stored PRs
+            var hitPRNow = false
+            let currentSet = ex.sets[setIndex]
+            if currentSet.setType != .warmup, currentSet.weightKg > 0, currentSet.reps > 0, let context = modelContext {
+                let targetKey = ex.exerciseKey
+                let descriptor = FetchDescriptor<PersonalRecordEntity>(
+                    predicate: #Predicate<PersonalRecordEntity> { pr in
+                        pr.exerciseKey == targetKey
+                    }
+                )
+                let existingPRs = (try? context.fetch(descriptor)) ?? []
+                let prevBestWeight = existingPRs.filter { $0.recordType == .maxWeight }.map(\.value).max() ?? 0
+                if prevBestWeight > 0 && currentSet.weightKg > prevBestWeight {
+                    hitPRNow = true
+                }
+            }
+
+            if hitPRNow {
+                HapticManager.shared.personalRecord()
+            } else if allWorkingDone {
+                HapticManager.shared.exerciseCompleted()
+            } else {
+                HapticManager.shared.setCompleted()
+            }
             restTimer.start(seconds: exercises[exerciseIndex].restSeconds)
         } else {
             HapticManager.shared.selection()
@@ -427,7 +463,7 @@ final class ActiveWorkoutManager {
         isPresentingWorkoutScreen = false
         lastFinishSummary = session
         LiveActivityManager.shared.endWorkoutActivity()
-        HapticManager.shared.success()
+        HapticManager.shared.workoutCompleted()
 
         // Optional Apple Health export if enabled
         let settings = (try? context.fetch(FetchDescriptor<UserSettingsRecord>()))?.first
@@ -526,6 +562,8 @@ final class ActiveWorkoutManager {
             ex.isSkipped || (!ex.sets.isEmpty && ex.sets.allSatisfy(\.isCompleted))
         }.count
 
+        let nextExercise = exercises.indices.contains(idx + 1) ? exercises[idx + 1].exerciseName : nil
+
         LiveActivityManager.shared.updateWorkoutActivity(
             exerciseName: current.exerciseName,
             setIndex: min(current.sets.count, completedSets + 1),
@@ -533,7 +571,8 @@ final class ActiveWorkoutManager {
             restEndDate: restTimer.isRunning ? restTimer.endDate : nil,
             workoutStartDate: startedAt,
             completedExercises: completedEx,
-            totalExercises: exercises.count
+            totalExercises: exercises.count,
+            nextExerciseName: nextExercise
         )
     }
 

@@ -10,11 +10,14 @@ on:
 jobs:
   verify-and-test:
     name: Verify Data & Run Unit Tests
-    runs-on: macos-latest
+    runs-on: macos-15
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Show Xcode environment
+        run: xcodebuild -version
 
       - name: Run Python seed & integrity verifier
         run: python3 Scripts/verify_project.py
@@ -31,14 +34,19 @@ jobs:
           SIM_ID=$(xcrun simctl list devices available -j | python3 -c "
           import json, sys
           data = json.load(sys.stdin)
+          candidates = []
           for runtime, devs in sorted(data.get('devices', {}).items(), reverse=True):
               if 'iOS' not in runtime:
                   continue
               for d in devs:
-                  if 'iPhone' in d.get('name', '') and d.get('isAvailable'):
-                      print(d['udid'])
-                      sys.exit(0)
-          sys.exit(1)
+                  name = d.get('name', '')
+                  if 'iPhone' in name and d.get('isAvailable'):
+                      priority = 0 if '17' in name else (1 if '16 Pro' in name else 2)
+                      candidates.append((priority, runtime, d['udid'], name))
+          if not candidates:
+              sys.exit(1)
+          candidates.sort(key=lambda x: (x[0], x[1]))
+          print(candidates[0][2])
           ")
           echo "SIM_ID=$SIM_ID" >> "$GITHUB_OUTPUT"
           echo "Using simulator UDID: $SIM_ID"
@@ -53,9 +61,9 @@ jobs:
             CODE_SIGNING_ALLOWED=NO
 
   build-ipa:
-    name: Build Unsigned ARM64 IPA (AltStore / Sideloadly)
+    name: Build Unsigned ARM64 IPA (Sideloadly / AltStore)
     needs: verify-and-test
-    runs-on: macos-latest
+    runs-on: macos-15
 
     steps:
       - name: Checkout repository
@@ -84,19 +92,23 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGN_ENTITLEMENTS=""
 
-      - name: Verify ARM64 binary & package IPA
+      - name: Verify ARM64 binary & bundled offline media, then package IPA
         run: |
           APP_PATH="DerivedDataBuild/Build/Products/Release-iphoneos/Atlet.app"
           test -d "$APP_PATH"
           file "$APP_PATH/Atlet"
           lipo -info "$APP_PATH/Atlet" | grep -q "arm64"
+          test -d "$APP_PATH/Media/exercises"
+          test -d "$APP_PATH/Media/programs"
+          test -d "$APP_PATH/Media/recipes"
 
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/
           zip -r -y Atlet-iOS-ARM64.ipa Payload
           rm -rf Payload
+          ls -lh Atlet-iOS-ARM64.ipa
 
-      - name: Compile-check AtletFull (HealthKit + Widgets + Live Activities)
+      - name: Build AtletFull (Widgets + Live Activities + HealthKit)
         run: |
           mkdir -p DerivedDataFull
           xcodebuild build \
@@ -107,14 +119,32 @@ jobs:
             -destination "generic/platform=iOS" \
             -derivedDataPath DerivedDataFull \
             ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGN_ENTITLEMENTS=""
 
-      - name: Upload Atlet-iOS-ARM64.ipa artifact
+          FULL_APP_PATH="DerivedDataFull/Build/Products/Release-iphoneos/Atlet.app"
+          test -d "$FULL_APP_PATH"
+          lipo -info "$FULL_APP_PATH/Atlet" | grep -q "arm64"
+
+          mkdir -p Payload
+          cp -R "$FULL_APP_PATH" Payload/
+          zip -r -y Atlet-Full-iOS-ARM64.ipa Payload
+          rm -rf Payload
+          ls -lh Atlet-Full-iOS-ARM64.ipa
+
+      - name: Upload Atlet-iOS-ARM64.ipa artifact (Free Apple ID compatible)
         uses: actions/upload-artifact@v4
         with:
           name: Atlet-iOS-ARM64-IPA
           path: Atlet-iOS-ARM64.ipa
+          retention-days: 90
+
+      - name: Upload Atlet-Full-iOS-ARM64.ipa artifact (Paid Developer / Extensions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Atlet-Full-iOS-ARM64-IPA
+          path: Atlet-Full-iOS-ARM64.ipa
           retention-days: 90

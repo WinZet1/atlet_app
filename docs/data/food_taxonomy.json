@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 331,
+  "count": 352,
   "classes": [
     {
       "id": "borscht",
@@ -53,7 +53,8 @@
       ],
       "clarifyHidden": [
         "smetana"
-      ]
+      ],
+      "mealRole": "soup"
     },
     {
       "id": "shchi",
@@ -97,7 +98,8 @@
       "confusableWith": [
         "borscht",
         "chicken_noodle_soup"
-      ]
+      ],
+      "mealRole": "soup"
     },
     {
       "id": "solyanka",
@@ -147,7 +149,8 @@
       "confusableWith": [
         "borscht",
         "rassolnik"
-      ]
+      ],
+      "mealRole": "soup"
     },
     {
       "id": "okroshka",
@@ -193,7 +196,8 @@
           "share": 0.1,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "soup"
     },
     {
       "id": "chicken_noodle_soup",
@@ -233,7 +237,8 @@
           "share": 0.3,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "soup"
     },
     {
       "id": "ukha_fish_soup",
@@ -273,7 +278,8 @@
           "share": 0.28,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "soup"
     },
     {
       "id": "cream_mushroom_soup",
@@ -316,7 +322,8 @@
       ],
       "clarifyHidden": [
         "cream"
-      ]
+      ],
+      "mealRole": "soup"
     },
     {
       "id": "pea_soup_smoked",
@@ -350,7 +357,8 @@
           "share": 0.22,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "soup"
     },
     {
       "id": "tom_yum_soup",
@@ -393,7 +401,8 @@
       ],
       "food101Aliases": [
         "hot_and_sour_soup"
-      ]
+      ],
+      "mealRole": "soup"
     },
     {
       "id": "ramen_soup",
@@ -436,7 +445,8 @@
       ],
       "food101Aliases": [
         "ramen"
-      ]
+      ],
+      "mealRole": "soup"
     },
     {
       "id": "miso_soup",
@@ -466,7 +476,8 @@
       ],
       "food101Aliases": [
         "miso_soup"
-      ]
+      ],
+      "mealRole": "soup"
     },
     {
       "id": "pelmeni",
@@ -506,7 +517,8 @@
       "food101Aliases": [
         "dumplings",
         "gyoza"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "vareniki",
@@ -547,7 +559,8 @@
       "clarifyHidden": [
         "butter_or_oil",
         "smetana"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "khinkali",
@@ -577,7 +590,8 @@
       ],
       "confusableWith": [
         "pelmeni"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "syrniki",
@@ -629,7 +643,8 @@
       ],
       "food101Aliases": [
         "pancakes"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "tvorog_casserole",
@@ -667,7 +682,8 @@
       "confusableWith": [
         "syrniki",
         "cheesecake"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "blini_crepes",
@@ -718,7 +734,8 @@
       ],
       "food101Aliases": [
         "crepes"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "oladi_pancakes",
@@ -765,7 +782,8 @@
       ],
       "food101Aliases": [
         "pancakes"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "plov_uzbek",
@@ -811,7 +829,8 @@
       "food101Aliases": [
         "fried_rice",
         "paella"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "kotleta_home",
@@ -833,7 +852,8 @@
       ],
       "clarifyHidden": [
         "butter_or_oil"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "golubtsy",
@@ -872,7 +892,8 @@
           "share": 0.14,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "stuffed_pepper",
@@ -911,16 +932,16 @@
           "share": 0.08,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "makarony_po_flotski",
       "nameRu": "Макароны по-флотски с фаршем",
       "category": "russian_home",
       "prompts": [
-        "pasta macaroni mixed with fried ground beef and onions",
-        "Russian naval style pasta with minced meat",
-        "макароны по-флотски с мясным фаршем"
+        "short elbow or tubular dry macaroni pasta tossed with sautéed brown ground meat and onions without red tomato sauce",
+        "макароны по-флотски с обжаренным фаршем без томатной пасты"
       ],
       "densityGPerCm3": 0.86,
       "typicalHeightCm": 3.2,
@@ -946,9 +967,14 @@
           "cookingState": "ready"
         }
       ],
+      "confusableWith": [
+        "spaghetti_bolognese",
+        "pasta_plain_cooked"
+      ],
       "clarifyHidden": [
         "butter_or_oil"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "befstroganov",
@@ -986,7 +1012,8 @@
       "clarifyHidden": [
         "cream",
         "butter_or_oil"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "draniki",
@@ -1023,7 +1050,8 @@
       "clarifyHidden": [
         "butter_or_oil",
         "smetana"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "stewed_cabbage",
@@ -1056,7 +1084,8 @@
           "share": 0.06,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "olivier_salad",
@@ -1108,15 +1137,16 @@
       ],
       "clarifyHidden": [
         "mayo"
-      ]
+      ],
+      "mealRole": "salad"
     },
     {
       "id": "vinaigrette_salad",
       "nameRu": "Салат Винегрет",
       "category": "salad",
       "prompts": [
-        "Russian red beetroot salad vinaigrette with diced boiled vegetables, beans and sunflower oil",
-        "салат винегрет со свёклой и горошком"
+        "Russian chopped vinaigrette salad of ruby-red diced boiled beets mixed with potato cubes, diced carrots, pickles and green peas",
+        "салат винегрет кусочками со свёклой, картофелем и горошком"
       ],
       "densityGPerCm3": 0.94,
       "typicalHeightCm": 3.0,
@@ -1148,9 +1178,13 @@
           "cookingState": "ready"
         }
       ],
+      "confusableWith": [
+        "beetroot_garnet"
+      ],
       "clarifyHidden": [
         "butter_or_oil"
-      ]
+      ],
+      "mealRole": "salad"
     },
     {
       "id": "herring_under_fur",
@@ -1192,7 +1226,8 @@
       ],
       "clarifyHidden": [
         "mayo"
-      ]
+      ],
+      "mealRole": "salad"
     },
     {
       "id": "crab_salad",
@@ -1237,7 +1272,8 @@
       ],
       "clarifyHidden": [
         "mayo"
-      ]
+      ],
+      "mealRole": "salad"
     },
     {
       "id": "kholodets",
@@ -1264,7 +1300,8 @@
           "share": 0.45,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "tefteli",
@@ -1303,7 +1340,8 @@
       ],
       "food101Aliases": [
         "meatballs"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "julienne",
@@ -1342,7 +1380,8 @@
           "share": 0.16,
           "cookingState": "baked"
         }
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "buckwheat_cooked",
@@ -1365,7 +1404,8 @@
       ],
       "clarifyHidden": [
         "butter_or_oil"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "oatmeal_porridge",
@@ -1389,7 +1429,8 @@
       "clarifyHidden": [
         "butter_or_oil",
         "sugar_syrup"
-      ]
+      ],
+      "mealRole": "breakfast"
     },
     {
       "id": "oatmeal_berries",
@@ -1422,7 +1463,8 @@
           "share": 0.1,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "breakfast"
     },
     {
       "id": "white_rice_cooked",
@@ -1445,7 +1487,8 @@
       ],
       "clarifyHidden": [
         "butter_or_oil"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "brown_rice_cooked",
@@ -1463,7 +1506,8 @@
       "confusableWith": [
         "white_rice_cooked",
         "bulgur_cooked"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "rice_porridge_milk",
@@ -1504,7 +1548,8 @@
       "clarifyHidden": [
         "butter_or_oil",
         "sugar_syrup"
-      ]
+      ],
+      "mealRole": "breakfast"
     },
     {
       "id": "millet_porridge",
@@ -1541,7 +1586,8 @@
       "confusableWith": [
         "corn_porridge",
         "oatmeal_porridge"
-      ]
+      ],
+      "mealRole": "breakfast"
     },
     {
       "id": "mannaya_porridge",
@@ -1578,7 +1624,8 @@
       "confusableWith": [
         "rice_porridge_milk",
         "oatmeal_porridge"
-      ]
+      ],
+      "mealRole": "breakfast"
     },
     {
       "id": "bulgur_cooked",
@@ -1597,7 +1644,8 @@
         "couscous_cooked",
         "quinoa_cooked",
         "buckwheat_cooked"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "quinoa_cooked",
@@ -1615,7 +1663,8 @@
       "confusableWith": [
         "couscous_cooked",
         "bulgur_cooked"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "couscous_cooked",
@@ -1633,7 +1682,8 @@
       "confusableWith": [
         "bulgur_cooked",
         "millet_porridge"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "pearl_barley_cooked",
@@ -1664,7 +1714,8 @@
       "confusableWith": [
         "bulgur_cooked",
         "buckwheat_cooked"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "mashed_potatoes",
@@ -1703,7 +1754,8 @@
       ],
       "clarifyHidden": [
         "butter_or_oil"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "potato_boiled",
@@ -1724,7 +1776,8 @@
       ],
       "clarifyHidden": [
         "butter_or_oil"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "potato_baked",
@@ -1745,7 +1798,8 @@
       ],
       "clarifyHidden": [
         "butter_or_oil"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "french_fries",
@@ -1770,7 +1824,8 @@
       ],
       "food101Aliases": [
         "french_fries"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "sweet_potato_baked",
@@ -1788,7 +1843,8 @@
       "confusableWith": [
         "potato_baked",
         "pumpkin_baked"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "lentils_cooked",
@@ -1806,7 +1862,8 @@
       "confusableWith": [
         "buckwheat_cooked",
         "red_beans"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "chickpeas_cooked",
@@ -1820,7 +1877,8 @@
       "typicalHeightCm": 2.1,
       "shapeFactor": 0.68,
       "cookingState": "cooked",
-      "foodId": "chickpeas_cooked"
+      "foodId": "chickpeas_cooked",
+      "mealRole": "carb"
     },
     {
       "id": "red_beans",
@@ -1834,7 +1892,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.72,
       "cookingState": "cooked",
-      "foodId": "red_beans_cooked"
+      "foodId": "red_beans_cooked",
+      "mealRole": "carb"
     },
     {
       "id": "pasta_plain_cooked",
@@ -1856,15 +1915,16 @@
       "clarifyHidden": [
         "butter_or_oil",
         "cheese"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "spaghetti_bolognese",
       "nameRu": "Спагетти Болоньезе",
       "category": "pasta",
       "prompts": [
-        "spaghetti noodles pasta topped with red ground beef tomato bolognese sauce",
-        "спагетти с томатным соусом и мясом болоньезе"
+        "long thin spaghetti noodles piled high and topped with thick bright-red tomato meat ragu sauce and grated parmesan",
+        "спагетти в красном томатном соусе болоньезе с пармезаном"
       ],
       "densityGPerCm3": 0.92,
       "typicalHeightCm": 3.2,
@@ -1896,7 +1956,8 @@
       ],
       "food101Aliases": [
         "spaghetti_bolognese"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "pasta_carbonara",
@@ -1941,7 +2002,8 @@
       ],
       "food101Aliases": [
         "spaghetti_carbonara"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "pasta_pesto",
@@ -1974,7 +2036,8 @@
           "share": 0.08,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "mac_and_cheese",
@@ -2010,7 +2073,8 @@
       ],
       "food101Aliases": [
         "macaroni_and_cheese"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "lasagna",
@@ -2052,7 +2116,8 @@
       ],
       "food101Aliases": [
         "lasagna"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "soba_udon_wok",
@@ -2097,7 +2162,8 @@
       ],
       "food101Aliases": [
         "pad_thai"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "chicken_breast_boiled",
@@ -2116,15 +2182,16 @@
       "confusableWith": [
         "turkey_breast_cooked",
         "chicken_breast_grilled"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "chicken_breast_grilled",
       "nameRu": "Куриная грудка гриль / запечённая",
       "category": "meat",
       "prompts": [
-        "grilled or oven baked chicken breast fillet with golden sear grill marks",
-        "куриное филе на гриле или запечённое с полосками"
+        "single whole or sliced white poultry chicken breast fillet on a plate with golden brown grill marks",
+        "крупное белое филе куриной грудки на гриле с полосками"
       ],
       "densityGPerCm3": 1.04,
       "typicalHeightCm": 2.2,
@@ -2138,7 +2205,8 @@
       ],
       "clarifyHidden": [
         "butter_or_oil"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "chicken_thigh_baked",
@@ -2156,7 +2224,8 @@
       "confusableWith": [
         "chicken_wings",
         "duck_baked"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "turkey_breast_cooked",
@@ -2175,7 +2244,8 @@
         "chicken_breast_boiled",
         "chicken_breast_grilled",
         "pork_steak"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "chicken_nuggets",
@@ -2193,15 +2263,16 @@
       "clarifyHidden": [
         "butter_or_oil",
         "mayo"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "beef_steak",
       "nameRu": "Стейк из говядины",
       "category": "meat",
       "prompts": [
-        "grilled dark brown beef steak ribeye or sirloin seared meat",
-        "говяжий стейк жареный кусочек"
+        "thick grilled charred dark crust ribeye or sirloin beef steak with juicy pink center slice",
+        "толстый жареный стейк из говядины рибай или стриплойн"
       ],
       "densityGPerCm3": 1.06,
       "typicalHeightCm": 2.4,
@@ -2210,6 +2281,7 @@
       "foodId": "beef_cooked",
       "confusableWith": [
         "pork_steak",
+        "veal_medallion",
         "liver_cooked"
       ],
       "clarifyHidden": [
@@ -2218,7 +2290,8 @@
       "food101Aliases": [
         "steak",
         "filet_mignon"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "pork_steak",
@@ -2243,7 +2316,8 @@
       ],
       "food101Aliases": [
         "pork_chop"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "shashlik_kebab",
@@ -2261,7 +2335,8 @@
       "confusableWith": [
         "beef_steak",
         "pork_steak"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "pork_ribs",
@@ -2278,7 +2353,8 @@
       "foodId": "pork_ribs_cooked",
       "food101Aliases": [
         "baby_back_ribs"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "liver_cooked",
@@ -2295,7 +2371,8 @@
       "foodId": "chicken_liver",
       "confusableWith": [
         "beef_steak"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "sausages_boiled",
@@ -2309,15 +2386,16 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.76,
       "cookingState": "boiled",
-      "foodId": "chicken_sausage"
+      "foodId": "chicken_sausage",
+      "mealRole": "protein"
     },
     {
       "id": "fried_eggs",
       "nameRu": "Яичница-глазунья",
       "category": "breakfast",
       "prompts": [
-        "sunny side up fried eggs with bright yellow yolk and white egg white in pan or plate",
-        "яичница глазунья"
+        "pan fried eggs sunny side up spread flat with wide white and unbroken round bright orange yellow yolk",
+        "яичница глазунья на тарелке с жидким целым желтком"
       ],
       "densityGPerCm3": 0.96,
       "typicalHeightCm": 1.0,
@@ -2330,7 +2408,8 @@
       ],
       "clarifyHidden": [
         "butter_or_oil"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "boiled_egg",
@@ -2347,7 +2426,8 @@
       "foodId": "chicken_egg_boiled",
       "confusableWith": [
         "fried_eggs"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "omelet",
@@ -2373,7 +2453,8 @@
       "food101Aliases": [
         "omelette",
         "huevos_rancheros"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "salmon_grilled",
@@ -2394,7 +2475,8 @@
       ],
       "food101Aliases": [
         "grilled_salmon"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "salmon_salted",
@@ -2411,7 +2493,8 @@
       "foodId": "salmon_salted",
       "confusableWith": [
         "salmon_grilled"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "white_fish_cooked",
@@ -2432,7 +2515,8 @@
       ],
       "food101Aliases": [
         "fish_and_chips"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "shrimp_cooked",
@@ -2446,7 +2530,8 @@
       "typicalHeightCm": 1.8,
       "shapeFactor": 0.66,
       "cookingState": "boiled",
-      "foodId": "shrimp_boiled"
+      "foodId": "shrimp_boiled",
+      "mealRole": "protein"
     },
     {
       "id": "herring_fillet",
@@ -2460,7 +2545,8 @@
       "typicalHeightCm": 1.2,
       "shapeFactor": 0.8,
       "cookingState": "ready",
-      "foodId": "herring_fillet"
+      "foodId": "herring_fillet",
+      "mealRole": "protein"
     },
     {
       "id": "sushi_rolls",
@@ -2502,7 +2588,8 @@
       ],
       "food101Aliases": [
         "sushi"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "poke_bowl",
@@ -2541,7 +2628,8 @@
           "share": 0.14,
           "cookingState": "raw"
         }
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "caesar_salad",
@@ -2592,7 +2680,8 @@
       ],
       "food101Aliases": [
         "caesar_salad"
-      ]
+      ],
+      "mealRole": "salad"
     },
     {
       "id": "greek_salad",
@@ -2637,7 +2726,8 @@
       ],
       "food101Aliases": [
         "greek_salad"
-      ]
+      ],
+      "mealRole": "salad"
     },
     {
       "id": "fresh_veg_salad",
@@ -2680,7 +2770,8 @@
       "clarifyHidden": [
         "butter_or_oil",
         "smetana"
-      ]
+      ],
+      "mealRole": "salad"
     },
     {
       "id": "coleslaw_cabbage_salad",
@@ -2713,7 +2804,8 @@
           "share": 0.08,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "salad"
     },
     {
       "id": "canned_tuna_salad",
@@ -2755,7 +2847,8 @@
       ],
       "food101Aliases": [
         "nicoise_salad"
-      ]
+      ],
+      "mealRole": "salad"
     },
     {
       "id": "tvorog",
@@ -2777,7 +2870,8 @@
       "clarifyHidden": [
         "smetana",
         "sugar_syrup"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "greek_yogurt",
@@ -2796,7 +2890,8 @@
         "smetana",
         "tvorog",
         "mayonnaise"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "smetana",
@@ -2814,7 +2909,8 @@
       "confusableWith": [
         "greek_yogurt",
         "mayonnaise"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "hard_cheese",
@@ -2828,7 +2924,8 @@
       "typicalHeightCm": 1.0,
       "shapeFactor": 0.84,
       "cookingState": "ready",
-      "foodId": "cheese_russian"
+      "foodId": "cheese_russian",
+      "mealRole": "protein"
     },
     {
       "id": "mozzarella_cheese",
@@ -2845,7 +2942,8 @@
       "foodId": "cheese_mozzarella_light",
       "confusableWith": [
         "tvorog"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "butter",
@@ -2859,7 +2957,8 @@
       "typicalHeightCm": 1.2,
       "shapeFactor": 0.88,
       "cookingState": "ready",
-      "foodId": "butter_82"
+      "foodId": "butter_82",
+      "mealRole": "protein"
     },
     {
       "id": "tomatoes_fresh",
@@ -2873,7 +2972,8 @@
       "typicalHeightCm": 2.5,
       "shapeFactor": 0.72,
       "cookingState": "raw",
-      "foodId": "tomato_fresh"
+      "foodId": "tomato_fresh",
+      "mealRole": "veg"
     },
     {
       "id": "cucumbers_fresh",
@@ -2887,7 +2987,8 @@
       "typicalHeightCm": 1.4,
       "shapeFactor": 0.78,
       "cookingState": "raw",
-      "foodId": "cucumber_fresh"
+      "foodId": "cucumber_fresh",
+      "mealRole": "veg"
     },
     {
       "id": "broccoli",
@@ -2904,7 +3005,8 @@
       "foodId": "broccoli_cooked",
       "confusableWith": [
         "cauliflower"
-      ]
+      ],
+      "mealRole": "veg"
     },
     {
       "id": "cauliflower",
@@ -2921,7 +3023,8 @@
       "foodId": "cauliflower",
       "confusableWith": [
         "broccoli"
-      ]
+      ],
+      "mealRole": "veg"
     },
     {
       "id": "bell_pepper",
@@ -2935,7 +3038,8 @@
       "typicalHeightCm": 1.5,
       "shapeFactor": 0.68,
       "cookingState": "raw",
-      "foodId": "bell_pepper"
+      "foodId": "bell_pepper",
+      "mealRole": "veg"
     },
     {
       "id": "grilled_vegetables",
@@ -2977,7 +3081,8 @@
       ],
       "clarifyHidden": [
         "butter_or_oil"
-      ]
+      ],
+      "mealRole": "veg"
     },
     {
       "id": "mushrooms_fried",
@@ -2994,7 +3099,8 @@
       "foodId": "champignons",
       "clarifyHidden": [
         "butter_or_oil"
-      ]
+      ],
+      "mealRole": "veg"
     },
     {
       "id": "green_beans_cooked",
@@ -3008,7 +3114,8 @@
       "typicalHeightCm": 1.8,
       "shapeFactor": 0.68,
       "cookingState": "cooked",
-      "foodId": "green_beans_frozen"
+      "foodId": "green_beans_frozen",
+      "mealRole": "veg"
     },
     {
       "id": "corn_boiled",
@@ -3022,7 +3129,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.72,
       "cookingState": "cooked",
-      "foodId": "corn_canned"
+      "foodId": "corn_canned",
+      "mealRole": "veg"
     },
     {
       "id": "avocado",
@@ -3036,7 +3144,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.74,
       "cookingState": "ready",
-      "foodId": "avocado_fresh"
+      "foodId": "avocado_fresh",
+      "mealRole": "veg"
     },
     {
       "id": "apple_fresh",
@@ -3053,7 +3162,8 @@
       "foodId": "apple_fresh",
       "confusableWith": [
         "pear_fresh"
-      ]
+      ],
+      "mealRole": "fruit"
     },
     {
       "id": "banana",
@@ -3067,7 +3177,8 @@
       "typicalHeightCm": 3.2,
       "shapeFactor": 0.72,
       "cookingState": "ready",
-      "foodId": "banana_peeled"
+      "foodId": "banana_peeled",
+      "mealRole": "fruit"
     },
     {
       "id": "orange_citrus",
@@ -3081,7 +3192,8 @@
       "typicalHeightCm": 5.5,
       "shapeFactor": 0.68,
       "cookingState": "ready",
-      "foodId": "orange_peeled"
+      "foodId": "orange_peeled",
+      "mealRole": "veg"
     },
     {
       "id": "berries_mix",
@@ -3098,7 +3210,8 @@
       "foodId": "blueberries",
       "food101Aliases": [
         "strawberry_shortcake"
-      ]
+      ],
+      "mealRole": "veg"
     },
     {
       "id": "pear_fresh",
@@ -3115,7 +3228,8 @@
       "foodId": "pear_fresh",
       "confusableWith": [
         "apple_fresh"
-      ]
+      ],
+      "mealRole": "fruit"
     },
     {
       "id": "nuts_mix",
@@ -3129,7 +3243,8 @@
       "typicalHeightCm": 1.4,
       "shapeFactor": 0.66,
       "cookingState": "ready",
-      "foodId": "almonds"
+      "foodId": "almonds",
+      "mealRole": "veg"
     },
     {
       "id": "whole_grain_bread",
@@ -3146,7 +3261,8 @@
       "foodId": "whole_grain_bread",
       "confusableWith": [
         "white_bread_toast"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "white_bread_toast",
@@ -3163,7 +3279,8 @@
       "foodId": "white_bread",
       "confusableWith": [
         "whole_grain_bread"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "croissant_pastry",
@@ -3190,7 +3307,8 @@
           "share": 0.15,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "khachapuri_pastry",
@@ -3229,7 +3347,8 @@
           "share": 0.04,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "pirozhki_baked",
@@ -3262,7 +3381,8 @@
           "share": 0.04,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "cheesecake",
@@ -3303,7 +3423,8 @@
         "cheesecake",
         "carrot_cake",
         "chocolate_cake"
-      ]
+      ],
+      "mealRole": "dessert"
     },
     {
       "id": "ice_cream",
@@ -3320,7 +3441,8 @@
       "foodId": "ice_cream_vanilla",
       "food101Aliases": [
         "ice_cream"
-      ]
+      ],
+      "mealRole": "dessert"
     },
     {
       "id": "chocolate_bar",
@@ -3334,7 +3456,8 @@
       "typicalHeightCm": 1.0,
       "shapeFactor": 0.9,
       "cookingState": "ready",
-      "foodId": "dark_chocolate_75"
+      "foodId": "dark_chocolate_75",
+      "mealRole": "dessert"
     },
     {
       "id": "waffles",
@@ -3370,7 +3493,8 @@
       ],
       "food101Aliases": [
         "waffles"
-      ]
+      ],
+      "mealRole": "dessert"
     },
     {
       "id": "pizza",
@@ -3406,7 +3530,8 @@
       ],
       "food101Aliases": [
         "pizza"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "burger",
@@ -3457,15 +3582,16 @@
       ],
       "food101Aliases": [
         "hamburger"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "shawarma_wrap",
       "nameRu": "Шаурма / Ролл в лаваше",
       "category": "fastfood",
       "prompts": [
-        "grilled toasted tortilla lavash wrap sandwich shawarma burrito cut in half showing chicken cabbage and sauce",
-        "шаурма в лаваше или тортилья ролл в разрезе"
+        "cylindrical rolled toasted tortilla lavash wrap sandwich shawarma cut in half showing folded meat and veggies inside",
+        "скрученный рулет шаурма в лаваше"
       ],
       "densityGPerCm3": 0.78,
       "typicalHeightCm": 4.2,
@@ -3497,12 +3623,16 @@
           "cookingState": "ready"
         }
       ],
+      "confusableWith": [
+        "shawarma_plate"
+      ],
       "clarifyHidden": [
         "mayo"
       ],
       "food101Aliases": [
         "breakfast_burrito"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "club_sandwich",
@@ -3545,7 +3675,8 @@
       "food101Aliases": [
         "club_sandwich",
         "grilled_cheese_sandwich"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "hot_dog",
@@ -3581,7 +3712,8 @@
       ],
       "food101Aliases": [
         "hot_dog"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "fried_rice_asian",
@@ -3627,7 +3759,8 @@
       "food101Aliases": [
         "fried_rice",
         "bibimbap"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "dumplings_gyoza",
@@ -3661,7 +3794,8 @@
       "food101Aliases": [
         "gyoza",
         "dumplings"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "steak_salad_bowl",
@@ -3700,7 +3834,8 @@
           "share": 0.06,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "protein_shake",
@@ -3727,7 +3862,8 @@
           "share": 0.14,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "drink"
     },
     {
       "id": "coffee_latte",
@@ -3754,7 +3890,8 @@
           "share": 0.75,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "drink"
     },
     {
       "id": "coffee_black",
@@ -3768,7 +3905,8 @@
       "typicalHeightCm": 7.0,
       "shapeFactor": 0.92,
       "cookingState": "ready",
-      "foodId": "espresso_coffee"
+      "foodId": "espresso_coffee",
+      "mealRole": "drink"
     },
     {
       "id": "kefir_milk_glass",
@@ -3782,7 +3920,8 @@
       "typicalHeightCm": 8.0,
       "shapeFactor": 0.92,
       "cookingState": "ready",
-      "foodId": "kefir_2_5"
+      "foodId": "kefir_2_5",
+      "mealRole": "drink"
     },
     {
       "id": "packaged_yogurt_bottle",
@@ -3796,7 +3935,8 @@
       "typicalHeightCm": 4.5,
       "shapeFactor": 0.88,
       "cookingState": "ready",
-      "foodId": "greek_yogurt_2"
+      "foodId": "greek_yogurt_2",
+      "mealRole": "packaged"
     },
     {
       "id": "turkey_mince_kotleta",
@@ -3810,7 +3950,8 @@
       "typicalHeightCm": 2.5,
       "shapeFactor": 0.76,
       "cookingState": "cooked",
-      "foodId": "turkey_mince_lean"
+      "foodId": "turkey_mince_lean",
+      "mealRole": "protein"
     },
     {
       "id": "beef_stew_gulash",
@@ -3824,7 +3965,8 @@
       "typicalHeightCm": 2.6,
       "shapeFactor": 0.8,
       "cookingState": "cooked",
-      "foodId": "beef_lean_sirloin"
+      "foodId": "beef_lean_sirloin",
+      "mealRole": "protein"
     },
     {
       "id": "chicken_wings",
@@ -3841,7 +3983,8 @@
       "foodId": "chicken_wings",
       "food101Aliases": [
         "chicken_wings"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "duck_breast",
@@ -3858,7 +4001,8 @@
       "foodId": "duck_cooked",
       "food101Aliases": [
         "peking_duck"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "bacon_strips",
@@ -3872,7 +4016,8 @@
       "typicalHeightCm": 0.4,
       "shapeFactor": 0.82,
       "cookingState": "fried",
-      "foodId": "bacon_pork"
+      "foodId": "bacon_pork",
+      "mealRole": "protein"
     },
     {
       "id": "ham_slices",
@@ -3886,7 +4031,8 @@
       "typicalHeightCm": 0.5,
       "shapeFactor": 0.88,
       "cookingState": "ready",
-      "foodId": "ham_lean"
+      "foodId": "ham_lean",
+      "mealRole": "protein"
     },
     {
       "id": "mussels_seafood",
@@ -3903,7 +4049,8 @@
       "foodId": "mussels_boiled",
       "food101Aliases": [
         "mussels"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "squid_rings",
@@ -3917,7 +4064,8 @@
       "typicalHeightCm": 1.5,
       "shapeFactor": 0.72,
       "cookingState": "cooked",
-      "foodId": "squid_fillet"
+      "foodId": "squid_fillet",
+      "mealRole": "protein"
     },
     {
       "id": "mackerel_baked",
@@ -3931,7 +4079,8 @@
       "typicalHeightCm": 2.8,
       "shapeFactor": 0.76,
       "cookingState": "baked",
-      "foodId": "mackerel_raw"
+      "foodId": "mackerel_raw",
+      "mealRole": "protein"
     },
     {
       "id": "canned_tuna_chunk",
@@ -3945,7 +4094,8 @@
       "typicalHeightCm": 1.8,
       "shapeFactor": 0.74,
       "cookingState": "ready",
-      "foodId": "tuna_canned_water"
+      "foodId": "tuna_canned_water",
+      "mealRole": "protein"
     },
     {
       "id": "pasta_spaghetti_sauce",
@@ -3959,7 +4109,8 @@
       "typicalHeightCm": 2.8,
       "shapeFactor": 0.72,
       "cookingState": "cooked",
-      "foodId": "pasta_durum_cooked"
+      "foodId": "pasta_durum_cooked",
+      "mealRole": "carb"
     },
     {
       "id": "pasta_creamy_chicken",
@@ -3973,7 +4124,8 @@
       "typicalHeightCm": 3.0,
       "shapeFactor": 0.74,
       "cookingState": "cooked",
-      "foodId": "pasta_durum_cooked"
+      "foodId": "pasta_durum_cooked",
+      "mealRole": "carb"
     },
     {
       "id": "glass_noodles_salad",
@@ -3987,7 +4139,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.7,
       "cookingState": "cooked",
-      "foodId": "glass_noodles_dry"
+      "foodId": "glass_noodles_dry",
+      "mealRole": "composite"
     },
     {
       "id": "rice_cakes_diet",
@@ -4001,7 +4154,8 @@
       "typicalHeightCm": 1.0,
       "shapeFactor": 0.88,
       "cookingState": "ready",
-      "foodId": "rice_cakes"
+      "foodId": "rice_cakes",
+      "mealRole": "carb"
     },
     {
       "id": "lavash_roll",
@@ -4015,7 +4169,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.78,
       "cookingState": "ready",
-      "foodId": "lavash_thin"
+      "foodId": "lavash_thin",
+      "mealRole": "carb"
     },
     {
       "id": "rye_bread_slice",
@@ -4029,7 +4184,8 @@
       "typicalHeightCm": 1.4,
       "shapeFactor": 0.86,
       "cookingState": "ready",
-      "foodId": "rye_bread"
+      "foodId": "rye_bread",
+      "mealRole": "carb"
     },
     {
       "id": "carrot_salad_korean",
@@ -4043,7 +4199,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.7,
       "cookingState": "ready",
-      "foodId": "carrot_fresh"
+      "foodId": "carrot_fresh",
+      "mealRole": "salad"
     },
     {
       "id": "sauerkraut",
@@ -4057,21 +4214,23 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.7,
       "cookingState": "ready",
-      "foodId": "sauerkraut"
+      "foodId": "sauerkraut",
+      "mealRole": "salad"
     },
     {
       "id": "beetroot_garnet",
-      "nameRu": "Свёкла тёртая с чесноком / орехами",
+      "nameRu": "Свёкла тёртая с чесноком / гранатом",
       "category": "salad",
       "prompts": [
-        "grated red boiled beetroot salad",
-        "салат из тёртой свёклы"
+        "finely shredded purple boiled beetroot salad mound topped with walnut or pomegranate",
+        "тёртая отварная свёкла в салате"
       ],
       "densityGPerCm3": 0.96,
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.76,
       "cookingState": "ready",
-      "foodId": "beetroot_boiled"
+      "foodId": "beetroot_boiled",
+      "mealRole": "salad"
     },
     {
       "id": "zucchini_fried",
@@ -4085,7 +4244,8 @@
       "typicalHeightCm": 1.4,
       "shapeFactor": 0.78,
       "cookingState": "fried",
-      "foodId": "zucchini_fresh"
+      "foodId": "zucchini_fresh",
+      "mealRole": "veg"
     },
     {
       "id": "eggplant_rolls",
@@ -4099,7 +4259,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.76,
       "cookingState": "baked",
-      "foodId": "eggplant_fresh"
+      "foodId": "eggplant_fresh",
+      "mealRole": "veg"
     },
     {
       "id": "spinach_cooked",
@@ -4113,7 +4274,8 @@
       "typicalHeightCm": 1.6,
       "shapeFactor": 0.62,
       "cookingState": "raw",
-      "foodId": "spinach_fresh"
+      "foodId": "spinach_fresh",
+      "mealRole": "veg"
     },
     {
       "id": "baked_pumpkin",
@@ -4127,7 +4289,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.72,
       "cookingState": "baked",
-      "foodId": "pumpkin_baked"
+      "foodId": "pumpkin_baked",
+      "mealRole": "veg"
     },
     {
       "id": "pickles",
@@ -4141,7 +4304,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.74,
       "cookingState": "ready",
-      "foodId": "pickles_cucumber"
+      "foodId": "pickles_cucumber",
+      "mealRole": "veg"
     },
     {
       "id": "kimchi",
@@ -4155,7 +4319,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.72,
       "cookingState": "ready",
-      "foodId": "kimchi"
+      "foodId": "kimchi",
+      "mealRole": "composite"
     },
     {
       "id": "hummus",
@@ -4172,7 +4337,8 @@
       "foodId": "hummus",
       "food101Aliases": [
         "hummus"
-      ]
+      ],
+      "mealRole": "veg"
     },
     {
       "id": "tofu_cooked",
@@ -4186,7 +4352,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.82,
       "cookingState": "fried",
-      "foodId": "tofu_firm"
+      "foodId": "tofu_firm",
+      "mealRole": "composite"
     },
     {
       "id": "kiwi",
@@ -4200,7 +4367,8 @@
       "typicalHeightCm": 1.6,
       "shapeFactor": 0.78,
       "cookingState": "ready",
-      "foodId": "kiwi_peeled"
+      "foodId": "kiwi_peeled",
+      "mealRole": "veg"
     },
     {
       "id": "orange_mandarin",
@@ -4214,7 +4382,8 @@
       "typicalHeightCm": 3.2,
       "shapeFactor": 0.7,
       "cookingState": "ready",
-      "foodId": "tangerine"
+      "foodId": "tangerine",
+      "mealRole": "veg"
     },
     {
       "id": "peach_plum",
@@ -4228,7 +4397,8 @@
       "typicalHeightCm": 4.5,
       "shapeFactor": 0.7,
       "cookingState": "raw",
-      "foodId": "peach_fresh"
+      "foodId": "peach_fresh",
+      "mealRole": "veg"
     },
     {
       "id": "mango",
@@ -4242,7 +4412,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.74,
       "cookingState": "ready",
-      "foodId": "mango_fresh"
+      "foodId": "mango_fresh",
+      "mealRole": "veg"
     },
     {
       "id": "pineapple",
@@ -4256,7 +4427,8 @@
       "typicalHeightCm": 1.8,
       "shapeFactor": 0.76,
       "cookingState": "ready",
-      "foodId": "pineapple_fresh"
+      "foodId": "pineapple_fresh",
+      "mealRole": "veg"
     },
     {
       "id": "grapefruit",
@@ -4270,7 +4442,8 @@
       "typicalHeightCm": 3.5,
       "shapeFactor": 0.72,
       "cookingState": "ready",
-      "foodId": "grapefruit"
+      "foodId": "grapefruit",
+      "mealRole": "veg"
     },
     {
       "id": "peanut_butter",
@@ -4284,7 +4457,8 @@
       "typicalHeightCm": 1.4,
       "shapeFactor": 0.8,
       "cookingState": "ready",
-      "foodId": "peanut_butter"
+      "foodId": "peanut_butter",
+      "mealRole": "protein"
     },
     {
       "id": "ricotta_cheese",
@@ -4298,7 +4472,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.82,
       "cookingState": "ready",
-      "foodId": "cheese_ricotta"
+      "foodId": "cheese_ricotta",
+      "mealRole": "protein"
     },
     {
       "id": "honey_bowl",
@@ -4312,7 +4487,8 @@
       "typicalHeightCm": 1.2,
       "shapeFactor": 0.84,
       "cookingState": "ready",
-      "foodId": "honey"
+      "foodId": "honey",
+      "mealRole": "dessert"
     },
     {
       "id": "muesli_granola",
@@ -4326,7 +4502,8 @@
       "typicalHeightCm": 2.8,
       "shapeFactor": 0.74,
       "cookingState": "ready",
-      "foodId": "oats_rolled_dry"
+      "foodId": "oats_rolled_dry",
+      "mealRole": "breakfast"
     },
     {
       "id": "cheese_toast",
@@ -4343,7 +4520,8 @@
       "foodId": "whole_grain_bread",
       "food101Aliases": [
         "grilled_cheese_sandwich"
-      ]
+      ],
+      "mealRole": "breakfast"
     },
     {
       "id": "avocado_toast",
@@ -4357,7 +4535,8 @@
       "typicalHeightCm": 2.6,
       "shapeFactor": 0.76,
       "cookingState": "ready",
-      "foodId": "avocado_fresh"
+      "foodId": "avocado_fresh",
+      "mealRole": "breakfast"
     },
     {
       "id": "steak_tartare_carpaccio",
@@ -4375,7 +4554,8 @@
       "food101Aliases": [
         "beef_carpaccio",
         "beef_tartare"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "risotto",
@@ -4392,7 +4572,8 @@
       "foodId": "white_rice_cooked",
       "food101Aliases": [
         "risotto"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "paella",
@@ -4409,7 +4590,8 @@
       "foodId": "white_rice_cooked",
       "food101Aliases": [
         "paella"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "tacos_mexican",
@@ -4426,7 +4608,8 @@
       "foodId": "tortilla_corn",
       "food101Aliases": [
         "tacos"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "quesadilla",
@@ -4440,7 +4623,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.82,
       "cookingState": "baked",
-      "foodId": "tortilla_wheat"
+      "foodId": "tortilla_wheat",
+      "mealRole": "composite"
     },
     {
       "id": "nachos_cheese",
@@ -4457,7 +4641,8 @@
       "foodId": "corn_nacho_chips",
       "food101Aliases": [
         "nachos"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "falafel",
@@ -4474,7 +4659,8 @@
       "foodId": "chickpeas_cooked",
       "food101Aliases": [
         "falafel"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "pringles_potato_chips",
@@ -4488,7 +4674,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.54,
       "cookingState": "fried",
-      "foodId": "rye_croutons"
+      "foodId": "rye_croutons",
+      "mealRole": "composite"
     },
     {
       "id": "croutons_bruschetta",
@@ -4505,7 +4692,8 @@
       "foodId": "white_bread",
       "food101Aliases": [
         "bruschetta"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "donuts_pastry",
@@ -4523,7 +4711,8 @@
       "food101Aliases": [
         "donuts",
         "cup_cakes"
-      ]
+      ],
+      "mealRole": "dessert"
     },
     {
       "id": "tiramisu",
@@ -4540,7 +4729,8 @@
       "foodId": "cream_cheese",
       "food101Aliases": [
         "tiramisu"
-      ]
+      ],
+      "mealRole": "dessert"
     },
     {
       "id": "fruit_smoothie",
@@ -4554,7 +4744,8 @@
       "typicalHeightCm": 8.0,
       "shapeFactor": 0.9,
       "cookingState": "ready",
-      "foodId": "strawberry_frozen"
+      "foodId": "strawberry_frozen",
+      "mealRole": "drink"
     },
     {
       "id": "orange_juice_glass",
@@ -4568,7 +4759,8 @@
       "typicalHeightCm": 7.5,
       "shapeFactor": 0.92,
       "cookingState": "ready",
-      "foodId": "orange_juice"
+      "foodId": "orange_juice",
+      "mealRole": "drink"
     },
     {
       "id": "turkey_ham_roll",
@@ -4582,7 +4774,8 @@
       "typicalHeightCm": 1.4,
       "shapeFactor": 0.84,
       "cookingState": "cooked",
-      "foodId": "turkey_ham_roll"
+      "foodId": "turkey_ham_roll",
+      "mealRole": "protein"
     },
     {
       "id": "chicken_liver_saute",
@@ -4596,7 +4789,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.76,
       "cookingState": "cooked",
-      "foodId": "chicken_liver"
+      "foodId": "chicken_liver",
+      "mealRole": "protein"
     },
     {
       "id": "beef_jerky_snack",
@@ -4610,21 +4804,23 @@
       "typicalHeightCm": 0.6,
       "shapeFactor": 0.8,
       "cookingState": "ready",
-      "foodId": "beef_jerky"
+      "foodId": "beef_jerky",
+      "mealRole": "protein"
     },
     {
       "id": "veal_medallion",
-      "nameRu": "Телятина запечённая",
+      "nameRu": "Медальоны из телятины",
       "category": "meat",
       "prompts": [
-        "tender cooked lean veal medallions",
-        "телятина медальоны"
+        "small round pale seared veal tenderloin medallions in cream mushroom glaze",
+        "медальоны из телятины в сливочном соусе"
       ],
       "densityGPerCm3": 1.05,
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.78,
       "cookingState": "baked",
-      "foodId": "veal_lean"
+      "foodId": "veal_lean",
+      "mealRole": "protein"
     },
     {
       "id": "lamb_chops",
@@ -4641,7 +4837,8 @@
       "foodId": "lamb_lean",
       "food101Aliases": [
         "lamb_chops"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "trout_baked",
@@ -4655,7 +4852,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.78,
       "cookingState": "baked",
-      "foodId": "trout_fillet"
+      "foodId": "trout_fillet",
+      "mealRole": "protein"
     },
     {
       "id": "dorado_baked",
@@ -4669,7 +4867,8 @@
       "typicalHeightCm": 3.0,
       "shapeFactor": 0.72,
       "cookingState": "baked",
-      "foodId": "dorado_fillet"
+      "foodId": "dorado_fillet",
+      "mealRole": "protein"
     },
     {
       "id": "pike_perch",
@@ -4683,7 +4882,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.78,
       "cookingState": "baked",
-      "foodId": "perch_pike"
+      "foodId": "perch_pike",
+      "mealRole": "protein"
     },
     {
       "id": "red_caviar_sandwich",
@@ -4697,7 +4897,8 @@
       "typicalHeightCm": 1.8,
       "shapeFactor": 0.78,
       "cookingState": "ready",
-      "foodId": "red_caviar"
+      "foodId": "red_caviar",
+      "mealRole": "protein"
     },
     {
       "id": "egg_whites_cooked",
@@ -4711,7 +4912,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.78,
       "cookingState": "cooked",
-      "foodId": "egg_white"
+      "foodId": "egg_white",
+      "mealRole": "protein"
     },
     {
       "id": "cottage_cheese_soft",
@@ -4725,7 +4927,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.84,
       "cookingState": "ready",
-      "foodId": "cottage_cheese_pancakes_mix"
+      "foodId": "cottage_cheese_pancakes_mix",
+      "mealRole": "protein"
     },
     {
       "id": "adyghe_cheese",
@@ -4739,7 +4942,8 @@
       "typicalHeightCm": 1.6,
       "shapeFactor": 0.82,
       "cookingState": "grilled",
-      "foodId": "adyghe_cheese"
+      "foodId": "adyghe_cheese",
+      "mealRole": "protein"
     },
     {
       "id": "parmesan_grated",
@@ -4753,7 +4957,8 @@
       "typicalHeightCm": 1.2,
       "shapeFactor": 0.65,
       "cookingState": "ready",
-      "foodId": "parmesan_cheese"
+      "foodId": "parmesan_cheese",
+      "mealRole": "protein"
     },
     {
       "id": "yogurt_coconut",
@@ -4767,7 +4972,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.84,
       "cookingState": "ready",
-      "foodId": "coconut_yogurt"
+      "foodId": "coconut_yogurt",
+      "mealRole": "protein"
     },
     {
       "id": "kefir_okroshka_glass",
@@ -4781,7 +4987,8 @@
       "typicalHeightCm": 7.5,
       "shapeFactor": 0.92,
       "cookingState": "ready",
-      "foodId": "kefir_smoothie_base"
+      "foodId": "kefir_smoothie_base",
+      "mealRole": "drink"
     },
     {
       "id": "cauliflower_baked",
@@ -4795,7 +5002,8 @@
       "typicalHeightCm": 2.8,
       "shapeFactor": 0.68,
       "cookingState": "baked",
-      "foodId": "cauliflower"
+      "foodId": "cauliflower",
+      "mealRole": "veg"
     },
     {
       "id": "green_peas_side",
@@ -4809,7 +5017,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.76,
       "cookingState": "cooked",
-      "foodId": "green_peas_cooked"
+      "foodId": "green_peas_cooked",
+      "mealRole": "carb"
     },
     {
       "id": "beans_white_tomato",
@@ -4823,7 +5032,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.74,
       "cookingState": "cooked",
-      "foodId": "white_beans_cooked"
+      "foodId": "white_beans_cooked",
+      "mealRole": "carb"
     },
     {
       "id": "edamame",
@@ -4837,7 +5047,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.7,
       "cookingState": "cooked",
-      "foodId": "edamame_shelled"
+      "foodId": "edamame_shelled",
+      "mealRole": "veg"
     },
     {
       "id": "seaweed_salad",
@@ -4854,7 +5065,8 @@
       "foodId": "nori_sheets",
       "food101Aliases": [
         "seaweed_salad"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "cucumber_radish_salad",
@@ -4868,7 +5080,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.68,
       "cookingState": "raw",
-      "foodId": "radish_fresh"
+      "foodId": "radish_fresh",
+      "mealRole": "salad"
     },
     {
       "id": "olives_cup",
@@ -4882,7 +5095,8 @@
       "typicalHeightCm": 1.8,
       "shapeFactor": 0.72,
       "cookingState": "ready",
-      "foodId": "olives_green"
+      "foodId": "olives_green",
+      "mealRole": "veg"
     },
     {
       "id": "corn_grits_polenta",
@@ -4896,7 +5110,8 @@
       "typicalHeightCm": 2.6,
       "shapeFactor": 0.8,
       "cookingState": "cooked",
-      "foodId": "corn_grits_dry"
+      "foodId": "corn_grits_dry",
+      "mealRole": "carb"
     },
     {
       "id": "soba_buckwheat_noodles",
@@ -4910,7 +5125,8 @@
       "typicalHeightCm": 2.6,
       "shapeFactor": 0.7,
       "cookingState": "cooked",
-      "foodId": "buckwheat_noodles"
+      "foodId": "buckwheat_noodles",
+      "mealRole": "composite"
     },
     {
       "id": "strawberry_bowl",
@@ -4924,7 +5140,8 @@
       "typicalHeightCm": 2.5,
       "shapeFactor": 0.68,
       "cookingState": "ready",
-      "foodId": "strawberries"
+      "foodId": "strawberries",
+      "mealRole": "veg"
     },
     {
       "id": "cherry_bowl",
@@ -4938,7 +5155,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.7,
       "cookingState": "ready",
-      "foodId": "cherry_pitted"
+      "foodId": "cherry_pitted",
+      "mealRole": "veg"
     },
     {
       "id": "walnuts_cup",
@@ -4952,7 +5170,8 @@
       "typicalHeightCm": 1.5,
       "shapeFactor": 0.64,
       "cookingState": "ready",
-      "foodId": "walnuts"
+      "foodId": "walnuts",
+      "mealRole": "veg"
     },
     {
       "id": "dates_dried",
@@ -4966,7 +5185,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.74,
       "cookingState": "ready",
-      "foodId": "dates_dried"
+      "foodId": "dates_dried",
+      "mealRole": "dessert"
     },
     {
       "id": "protein_bar_pack",
@@ -4980,7 +5200,8 @@
       "typicalHeightCm": 1.8,
       "shapeFactor": 0.86,
       "cookingState": "ready",
-      "foodId": "soy_protein_bar"
+      "foodId": "soy_protein_bar",
+      "mealRole": "packaged"
     },
     {
       "id": "condensed_milk_sauce",
@@ -4994,7 +5215,8 @@
       "typicalHeightCm": 1.0,
       "shapeFactor": 0.86,
       "cookingState": "ready",
-      "foodId": "condensed_milk"
+      "foodId": "condensed_milk",
+      "mealRole": "dessert"
     },
     {
       "id": "matcha_latte",
@@ -5008,7 +5230,8 @@
       "typicalHeightCm": 7.0,
       "shapeFactor": 0.9,
       "cookingState": "ready",
-      "foodId": "matcha_powder"
+      "foodId": "matcha_powder",
+      "mealRole": "drink"
     },
     {
       "id": "cocoa_hot",
@@ -5022,7 +5245,8 @@
       "typicalHeightCm": 7.0,
       "shapeFactor": 0.9,
       "cookingState": "ready",
-      "foodId": "cocoa_drink_milk"
+      "foodId": "cocoa_drink_milk",
+      "mealRole": "drink"
     },
     {
       "id": "kvass_drink",
@@ -5036,7 +5260,8 @@
       "typicalHeightCm": 8.0,
       "shapeFactor": 0.92,
       "cookingState": "ready",
-      "foodId": "kvass_bread"
+      "foodId": "kvass_bread",
+      "mealRole": "drink"
     },
     {
       "id": "french_toast_bread",
@@ -5053,7 +5278,8 @@
       "foodId": "white_bread",
       "food101Aliases": [
         "french_toast"
-      ]
+      ],
+      "mealRole": "breakfast"
     },
     {
       "id": "onion_rings_crispy",
@@ -5070,7 +5296,8 @@
       "foodId": "onion_yellow",
       "food101Aliases": [
         "onion_rings"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "spring_rolls_asian",
@@ -5087,7 +5314,8 @@
       "foodId": "rice_paper",
       "food101Aliases": [
         "spring_rolls"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "panna_cotta_pudding",
@@ -5104,7 +5332,8 @@
       "foodId": "chia_seeds",
       "food101Aliases": [
         "panna_cotta"
-      ]
+      ],
+      "mealRole": "dessert"
     },
     {
       "id": "grilled_corn_cob",
@@ -5118,7 +5347,8 @@
       "typicalHeightCm": 4.2,
       "shapeFactor": 0.74,
       "cookingState": "grilled",
-      "foodId": "sweet_corn_cob"
+      "foodId": "sweet_corn_cob",
+      "mealRole": "veg"
     },
     {
       "id": "tomato_soup_gazpacho",
@@ -5132,7 +5362,8 @@
       "typicalHeightCm": 3.8,
       "shapeFactor": 0.9,
       "cookingState": "ready",
-      "foodId": "tomatoes_canned"
+      "foodId": "tomatoes_canned",
+      "mealRole": "soup"
     },
     {
       "id": "pumpkin_cream_soup",
@@ -5146,7 +5377,8 @@
       "typicalHeightCm": 3.6,
       "shapeFactor": 0.9,
       "cookingState": "boiled",
-      "foodId": "pumpkin_puree"
+      "foodId": "pumpkin_puree",
+      "mealRole": "soup"
     },
     {
       "id": "chicken_kebab_lula",
@@ -5160,7 +5392,8 @@
       "typicalHeightCm": 3.0,
       "shapeFactor": 0.74,
       "cookingState": "grilled",
-      "foodId": "chicken_kebab_skew"
+      "foodId": "chicken_kebab_skew",
+      "mealRole": "protein"
     },
     {
       "id": "sausages_baked_potato",
@@ -5174,7 +5407,8 @@
       "typicalHeightCm": 3.6,
       "shapeFactor": 0.78,
       "cookingState": "baked",
-      "foodId": "beef_cooked"
+      "foodId": "beef_cooked",
+      "mealRole": "composite"
     },
     {
       "id": "eggs_benedict",
@@ -5191,7 +5425,8 @@
       "foodId": "chicken_egg_boiled",
       "food101Aliases": [
         "eggs_benedict"
-      ]
+      ],
+      "mealRole": "breakfast"
     },
     {
       "id": "gnocchi_pasta",
@@ -5208,7 +5443,8 @@
       "foodId": "potato_boiled",
       "food101Aliases": [
         "gnocchi"
-      ]
+      ],
+      "mealRole": "carb"
     },
     {
       "id": "baked_fish_potatoes",
@@ -5222,7 +5458,8 @@
       "typicalHeightCm": 2.6,
       "shapeFactor": 0.8,
       "cookingState": "baked",
-      "foodId": "hake_fillet"
+      "foodId": "hake_fillet",
+      "mealRole": "protein"
     },
     {
       "id": "rice_pudding_casserole",
@@ -5236,7 +5473,8 @@
       "typicalHeightCm": 3.2,
       "shapeFactor": 0.84,
       "cookingState": "baked",
-      "foodId": "white_rice_cooked"
+      "foodId": "white_rice_cooked",
+      "mealRole": "breakfast"
     },
     {
       "id": "watermelon_melon",
@@ -5250,7 +5488,8 @@
       "typicalHeightCm": 3.0,
       "shapeFactor": 0.72,
       "cookingState": "raw",
-      "foodId": "pineapple_fresh"
+      "foodId": "pineapple_fresh",
+      "mealRole": "veg"
     },
     {
       "id": "grapes_bowl",
@@ -5264,7 +5503,8 @@
       "typicalHeightCm": 3.0,
       "shapeFactor": 0.68,
       "cookingState": "ready",
-      "foodId": "raisins"
+      "foodId": "raisins",
+      "mealRole": "veg"
     },
     {
       "id": "sunflower_pumpkin_seeds",
@@ -5278,7 +5518,8 @@
       "typicalHeightCm": 0.8,
       "shapeFactor": 0.65,
       "cookingState": "ready",
-      "foodId": "pumpkin_seeds"
+      "foodId": "pumpkin_seeds",
+      "mealRole": "veg"
     },
     {
       "id": "olive_oil_dressing",
@@ -5292,7 +5533,8 @@
       "typicalHeightCm": 0.5,
       "shapeFactor": 0.85,
       "cookingState": "ready",
-      "foodId": "olive_oil"
+      "foodId": "olive_oil",
+      "mealRole": "protein"
     },
     {
       "id": "ketchup_tomato_sauce",
@@ -5306,7 +5548,8 @@
       "typicalHeightCm": 0.9,
       "shapeFactor": 0.82,
       "cookingState": "ready",
-      "foodId": "ketchup_tomato"
+      "foodId": "ketchup_tomato",
+      "mealRole": "protein"
     },
     {
       "id": "mayonnaise_sauce",
@@ -5320,7 +5563,8 @@
       "typicalHeightCm": 1.0,
       "shapeFactor": 0.82,
       "cookingState": "ready",
-      "foodId": "mayonnaise_classic"
+      "foodId": "mayonnaise_classic",
+      "mealRole": "protein"
     },
     {
       "id": "soy_sauce_dip",
@@ -5334,7 +5578,8 @@
       "typicalHeightCm": 0.6,
       "shapeFactor": 0.9,
       "cookingState": "ready",
-      "foodId": "teriyaki_sauce"
+      "foodId": "teriyaki_sauce",
+      "mealRole": "composite"
     },
     {
       "id": "pita_pocket",
@@ -5348,7 +5593,8 @@
       "typicalHeightCm": 3.2,
       "shapeFactor": 0.78,
       "cookingState": "ready",
-      "foodId": "pita_bread"
+      "foodId": "pita_bread",
+      "mealRole": "composite"
     },
     {
       "id": "protein_pancakes",
@@ -5365,7 +5611,8 @@
       "foodId": "oat_flour",
       "food101Aliases": [
         "pancakes"
-      ]
+      ],
+      "mealRole": "breakfast"
     },
     {
       "id": "baked_potato_whole",
@@ -5379,7 +5626,8 @@
       "typicalHeightCm": 4.4,
       "shapeFactor": 0.76,
       "cookingState": "baked",
-      "foodId": "potato_baked"
+      "foodId": "potato_baked",
+      "mealRole": "composite"
     },
     {
       "id": "potato_puree_cutlet",
@@ -5412,7 +5660,8 @@
           "share": 0.08,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "chicken_buckwheat_plate",
@@ -5445,7 +5694,8 @@
           "share": 0.04,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "pasta_cheese_plate",
@@ -5478,7 +5728,8 @@
           "share": 0.12,
           "cookingState": "ready"
         }
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "shchi_green",
@@ -5492,7 +5743,8 @@
       "typicalHeightCm": 3.8,
       "shapeFactor": 0.88,
       "cookingState": "boiled",
-      "foodId": "spinach_fresh"
+      "foodId": "spinach_fresh",
+      "mealRole": "soup"
     },
     {
       "id": "okroshka_kvass",
@@ -5506,7 +5758,8 @@
       "typicalHeightCm": 3.8,
       "shapeFactor": 0.88,
       "cookingState": "ready",
-      "foodId": "beetroot_boiled"
+      "foodId": "beetroot_boiled",
+      "mealRole": "soup"
     },
     {
       "id": "chicken_liver_pate",
@@ -5520,7 +5773,8 @@
       "typicalHeightCm": 1.8,
       "shapeFactor": 0.84,
       "cookingState": "ready",
-      "foodId": "chicken_liver"
+      "foodId": "chicken_liver",
+      "mealRole": "protein"
     },
     {
       "id": "chicken_schnitzel",
@@ -5534,7 +5788,8 @@
       "typicalHeightCm": 1.6,
       "shapeFactor": 0.82,
       "cookingState": "fried",
-      "foodId": "chicken_nuggets"
+      "foodId": "chicken_nuggets",
+      "mealRole": "protein"
     },
     {
       "id": "chicken_teriyaki",
@@ -5548,7 +5803,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.78,
       "cookingState": "fried",
-      "foodId": "chicken_breast_cooked"
+      "foodId": "chicken_breast_cooked",
+      "mealRole": "composite"
     },
     {
       "id": "beef_wellington_pastry",
@@ -5562,7 +5818,8 @@
       "typicalHeightCm": 3.6,
       "shapeFactor": 0.76,
       "cookingState": "baked",
-      "foodId": "puff_pastry"
+      "foodId": "puff_pastry",
+      "mealRole": "carb"
     },
     {
       "id": "cheburek",
@@ -5576,7 +5833,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.76,
       "cookingState": "fried",
-      "foodId": "dumpling_dough"
+      "foodId": "dumpling_dough",
+      "mealRole": "composite"
     },
     {
       "id": "charlotte_apple_pie",
@@ -5593,7 +5851,8 @@
       "foodId": "apple_fresh",
       "food101Aliases": [
         "apple_pie"
-      ]
+      ],
+      "mealRole": "dessert"
     },
     {
       "id": "meringue_pavlova",
@@ -5607,7 +5866,8 @@
       "typicalHeightCm": 4.0,
       "shapeFactor": 0.7,
       "cookingState": "baked",
-      "foodId": "egg_white"
+      "foodId": "egg_white",
+      "mealRole": "dessert"
     },
     {
       "id": "chocolate_muffin",
@@ -5624,7 +5884,8 @@
       "foodId": "dark_chocolate_75",
       "food101Aliases": [
         "chocolate_mousse"
-      ]
+      ],
+      "mealRole": "dessert"
     },
     {
       "id": "creme_brulee_custard",
@@ -5641,7 +5902,8 @@
       "foodId": "cream_20",
       "food101Aliases": [
         "creme_brulee"
-      ]
+      ],
+      "mealRole": "dessert"
     },
     {
       "id": "croutons_garlic",
@@ -5655,7 +5917,8 @@
       "typicalHeightCm": 2.6,
       "shapeFactor": 0.78,
       "cookingState": "fried",
-      "foodId": "cottage_cheese_pancakes_mix"
+      "foodId": "cottage_cheese_pancakes_mix",
+      "mealRole": "composite"
     },
     {
       "id": "baked_apples",
@@ -5669,7 +5932,8 @@
       "typicalHeightCm": 5.5,
       "shapeFactor": 0.72,
       "cookingState": "baked",
-      "foodId": "apple_fresh"
+      "foodId": "apple_fresh",
+      "mealRole": "dessert"
     },
     {
       "id": "oat_pancakes",
@@ -5683,7 +5947,8 @@
       "typicalHeightCm": 1.0,
       "shapeFactor": 0.82,
       "cookingState": "fried",
-      "foodId": "oats_rolled_dry"
+      "foodId": "oats_rolled_dry",
+      "mealRole": "breakfast"
     },
     {
       "id": "tuna_toast",
@@ -5697,7 +5962,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.8,
       "cookingState": "ready",
-      "foodId": "tuna_canned_water"
+      "foodId": "tuna_canned_water",
+      "mealRole": "breakfast"
     },
     {
       "id": "shakshuka",
@@ -5711,7 +5977,8 @@
       "typicalHeightCm": 2.6,
       "shapeFactor": 0.84,
       "cookingState": "fried",
-      "foodId": "tomatoes_canned"
+      "foodId": "tomatoes_canned",
+      "mealRole": "breakfast"
     },
     {
       "id": "ratatouille",
@@ -5725,7 +5992,8 @@
       "typicalHeightCm": 2.6,
       "shapeFactor": 0.78,
       "cookingState": "baked",
-      "foodId": "zucchini_fresh"
+      "foodId": "zucchini_fresh",
+      "mealRole": "composite"
     },
     {
       "id": "baked_beet_salad",
@@ -5742,7 +6010,8 @@
       "foodId": "beetroot_boiled",
       "food101Aliases": [
         "beet_salad"
-      ]
+      ],
+      "mealRole": "salad"
     },
     {
       "id": "caprese_salad",
@@ -5759,7 +6028,8 @@
       "foodId": "cheese_mozzarella_light",
       "food101Aliases": [
         "caprese_salad"
-      ]
+      ],
+      "mealRole": "salad"
     },
     {
       "id": "edamame_poke",
@@ -5773,7 +6043,8 @@
       "typicalHeightCm": 3.0,
       "shapeFactor": 0.74,
       "cookingState": "ready",
-      "foodId": "shrimp_boiled"
+      "foodId": "shrimp_boiled",
+      "mealRole": "composite"
     },
     {
       "id": "pho_bo_soup",
@@ -5790,7 +6061,8 @@
       "foodId": "rice_noodles_dry",
       "food101Aliases": [
         "pho"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "udon_soup",
@@ -5804,7 +6076,8 @@
       "typicalHeightCm": 3.0,
       "shapeFactor": 0.74,
       "cookingState": "cooked",
-      "foodId": "rice_noodles_dry"
+      "foodId": "rice_noodles_dry",
+      "mealRole": "composite"
     },
     {
       "id": "bibimbap_bowl",
@@ -5821,7 +6094,8 @@
       "foodId": "white_rice_cooked",
       "food101Aliases": [
         "bibimbap"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "ceviche_fish",
@@ -5838,7 +6112,8 @@
       "foodId": "salmon_raw",
       "food101Aliases": [
         "ceviche"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "crab_cakes",
@@ -5855,7 +6130,8 @@
       "foodId": "cod_fillet",
       "food101Aliases": [
         "crab_cakes"
-      ]
+      ],
+      "mealRole": "protein"
     },
     {
       "id": "fish_sticks",
@@ -5869,7 +6145,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.76,
       "cookingState": "fried",
-      "foodId": "pollock_fillet"
+      "foodId": "pollock_fillet",
+      "mealRole": "protein"
     },
     {
       "id": "baked_potato_mash",
@@ -5883,7 +6160,8 @@
       "typicalHeightCm": 3.8,
       "shapeFactor": 0.84,
       "cookingState": "baked",
-      "foodId": "potato_baked"
+      "foodId": "potato_baked",
+      "mealRole": "composite"
     },
     {
       "id": "buckwheat_milk",
@@ -5897,7 +6175,8 @@
       "typicalHeightCm": 2.8,
       "shapeFactor": 0.84,
       "cookingState": "cooked",
-      "foodId": "buckwheat_cooked"
+      "foodId": "buckwheat_cooked",
+      "mealRole": "breakfast"
     },
     {
       "id": "bread_butter_cheese",
@@ -5911,7 +6190,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.82,
       "cookingState": "ready",
-      "foodId": "white_bread"
+      "foodId": "white_bread",
+      "mealRole": "breakfast"
     },
     {
       "id": "ryazhenka_glass",
@@ -5925,7 +6205,8 @@
       "typicalHeightCm": 7.5,
       "shapeFactor": 0.92,
       "cookingState": "ready",
-      "foodId": "ryazhenka_2_5"
+      "foodId": "ryazhenka_2_5",
+      "mealRole": "drink"
     },
     {
       "id": "oat_milk_coffee",
@@ -5939,7 +6220,8 @@
       "typicalHeightCm": 7.0,
       "shapeFactor": 0.9,
       "cookingState": "ready",
-      "foodId": "oat_milk"
+      "foodId": "oat_milk",
+      "mealRole": "drink"
     },
     {
       "id": "blueberry_pancakes",
@@ -5953,7 +6235,8 @@
       "typicalHeightCm": 3.0,
       "shapeFactor": 0.78,
       "cookingState": "fried",
-      "foodId": "blueberries"
+      "foodId": "blueberries",
+      "mealRole": "breakfast"
     },
     {
       "id": "raspberry_snack",
@@ -5967,7 +6250,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.68,
       "cookingState": "ready",
-      "foodId": "raspberries"
+      "foodId": "raspberries",
+      "mealRole": "veg"
     },
     {
       "id": "hazelnuts_cashew",
@@ -5981,7 +6265,8 @@
       "typicalHeightCm": 1.5,
       "shapeFactor": 0.66,
       "cookingState": "ready",
-      "foodId": "cashew_nuts"
+      "foodId": "cashew_nuts",
+      "mealRole": "veg"
     },
     {
       "id": "pumpkin_soup_bread",
@@ -5995,7 +6280,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.78,
       "cookingState": "ready",
-      "foodId": "salmon_salted"
+      "foodId": "salmon_salted",
+      "mealRole": "carb"
     },
     {
       "id": "sausage_omelet",
@@ -6009,7 +6295,8 @@
       "typicalHeightCm": 2.6,
       "shapeFactor": 0.8,
       "cookingState": "fried",
-      "foodId": "scrambled_egg_cooked"
+      "foodId": "scrambled_egg_cooked",
+      "mealRole": "breakfast"
     },
     {
       "id": "baked_pepper_cheese",
@@ -6023,7 +6310,8 @@
       "typicalHeightCm": 2.6,
       "shapeFactor": 0.74,
       "cookingState": "ready",
-      "foodId": "eggplant_fresh"
+      "foodId": "eggplant_fresh",
+      "mealRole": "salad"
     },
     {
       "id": "mussels_pasta",
@@ -6037,7 +6325,8 @@
       "typicalHeightCm": 3.0,
       "shapeFactor": 0.74,
       "cookingState": "cooked",
-      "foodId": "pasta_durum_cooked"
+      "foodId": "pasta_durum_cooked",
+      "mealRole": "carb"
     },
     {
       "id": "lasagna_veg",
@@ -6051,7 +6340,8 @@
       "typicalHeightCm": 3.6,
       "shapeFactor": 0.84,
       "cookingState": "baked",
-      "foodId": "zucchini_fresh"
+      "foodId": "zucchini_fresh",
+      "mealRole": "composite"
     },
     {
       "id": "bread_garlic",
@@ -6068,7 +6358,8 @@
       "foodId": "rye_croutons",
       "food101Aliases": [
         "garlic_bread"
-      ]
+      ],
+      "mealRole": "composite"
     },
     {
       "id": "croissant_sandwich",
@@ -6082,7 +6373,8 @@
       "typicalHeightCm": 4.2,
       "shapeFactor": 0.72,
       "cookingState": "baked",
-      "foodId": "puff_pastry"
+      "foodId": "puff_pastry",
+      "mealRole": "carb"
     },
     {
       "id": "yogurt_parfait",
@@ -6096,7 +6388,8 @@
       "typicalHeightCm": 4.5,
       "shapeFactor": 0.84,
       "cookingState": "ready",
-      "foodId": "yogurt_greek_5"
+      "foodId": "yogurt_greek_5",
+      "mealRole": "breakfast"
     },
     {
       "id": "canned_corn_cup",
@@ -6110,7 +6403,8 @@
       "typicalHeightCm": 1.8,
       "shapeFactor": 0.72,
       "cookingState": "ready",
-      "foodId": "green_peas_frozen"
+      "foodId": "green_peas_frozen",
+      "mealRole": "veg"
     },
     {
       "id": "boiled_potato_herring",
@@ -6124,7 +6418,8 @@
       "typicalHeightCm": 2.6,
       "shapeFactor": 0.76,
       "cookingState": "ready",
-      "foodId": "herring_fillet"
+      "foodId": "herring_fillet",
+      "mealRole": "composite"
     },
     {
       "id": "grilled_chicken_salad",
@@ -6138,7 +6433,8 @@
       "typicalHeightCm": 3.2,
       "shapeFactor": 0.7,
       "cookingState": "ready",
-      "foodId": "chicken_breast_cooked"
+      "foodId": "chicken_breast_cooked",
+      "mealRole": "salad"
     },
     {
       "id": "buckwheat_mushrooms",
@@ -6152,7 +6448,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.72,
       "cookingState": "cooked",
-      "foodId": "buckwheat_cooked"
+      "foodId": "buckwheat_cooked",
+      "mealRole": "composite"
     },
     {
       "id": "potato_mushrooms",
@@ -6166,7 +6463,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.72,
       "cookingState": "fried",
-      "foodId": "potato_fried"
+      "foodId": "potato_fried",
+      "mealRole": "composite"
     },
     {
       "id": "taco_bowl",
@@ -6180,7 +6478,8 @@
       "typicalHeightCm": 3.4,
       "shapeFactor": 0.76,
       "cookingState": "cooked",
-      "foodId": "white_rice_cooked"
+      "foodId": "white_rice_cooked",
+      "mealRole": "composite"
     },
     {
       "id": "pork_goulash",
@@ -6194,7 +6493,8 @@
       "typicalHeightCm": 2.8,
       "shapeFactor": 0.78,
       "cookingState": "cooked",
-      "foodId": "beef_cooked"
+      "foodId": "beef_cooked",
+      "mealRole": "composite"
     },
     {
       "id": "frozen_berry_mix",
@@ -6208,21 +6508,23 @@
       "typicalHeightCm": 2.6,
       "shapeFactor": 0.78,
       "cookingState": "ready",
-      "foodId": "strawberry_frozen"
+      "foodId": "strawberry_frozen",
+      "mealRole": "dessert"
     },
     {
       "id": "chicken_hearts",
       "nameRu": "Сердечки куриные тушёные",
       "category": "meat",
       "prompts": [
-        "braised dark chicken hearts in onion cream sauce",
-        "сердечки куриные тушёные"
+        "many small dark brown oval chicken hearts organ meat stewed in onion gravy",
+        "мелкие тушёные куриные сердечки в соусе"
       ],
       "densityGPerCm3": 1.04,
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.74,
       "cookingState": "cooked",
-      "foodId": "chicken_hearts"
+      "foodId": "chicken_hearts",
+      "mealRole": "protein"
     },
     {
       "id": "rabbit_stew",
@@ -6236,7 +6538,8 @@
       "typicalHeightCm": 2.6,
       "shapeFactor": 0.78,
       "cookingState": "cooked",
-      "foodId": "rabbit_meat"
+      "foodId": "rabbit_meat",
+      "mealRole": "protein"
     },
     {
       "id": "pink_salmon_baked",
@@ -6250,7 +6553,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.78,
       "cookingState": "baked",
-      "foodId": "pink_salmon"
+      "foodId": "pink_salmon",
+      "mealRole": "protein"
     },
     {
       "id": "tilapia_fried",
@@ -6264,7 +6568,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.78,
       "cookingState": "fried",
-      "foodId": "tilapia_fillet"
+      "foodId": "tilapia_fillet",
+      "mealRole": "protein"
     },
     {
       "id": "pollock_steamed",
@@ -6278,7 +6583,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.78,
       "cookingState": "boiled",
-      "foodId": "pollock_fillet"
+      "foodId": "pollock_fillet",
+      "mealRole": "protein"
     },
     {
       "id": "pork_loin_roll",
@@ -6292,7 +6598,8 @@
       "typicalHeightCm": 1.6,
       "shapeFactor": 0.84,
       "cookingState": "baked",
-      "foodId": "pork_tenderloin"
+      "foodId": "pork_tenderloin",
+      "mealRole": "protein"
     },
     {
       "id": "boiled_potato_dill",
@@ -6306,7 +6613,8 @@
       "typicalHeightCm": 3.0,
       "shapeFactor": 0.7,
       "cookingState": "boiled",
-      "foodId": "potato_boiled"
+      "foodId": "potato_boiled",
+      "mealRole": "carb"
     },
     {
       "id": "pearl_barley_mushrooms",
@@ -6320,7 +6628,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.72,
       "cookingState": "cooked",
-      "foodId": "pearl_barley_dry"
+      "foodId": "pearl_barley_dry",
+      "mealRole": "composite"
     },
     {
       "id": "bulgur_vegetables",
@@ -6334,7 +6643,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.72,
       "cookingState": "cooked",
-      "foodId": "bulgur_cooked"
+      "foodId": "bulgur_cooked",
+      "mealRole": "carb"
     },
     {
       "id": "quinoa_avocado_bowl",
@@ -6348,7 +6658,8 @@
       "typicalHeightCm": 2.8,
       "shapeFactor": 0.74,
       "cookingState": "ready",
-      "foodId": "quinoa_cooked"
+      "foodId": "quinoa_cooked",
+      "mealRole": "salad"
     },
     {
       "id": "couscous_veg",
@@ -6362,7 +6673,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.72,
       "cookingState": "cooked",
-      "foodId": "bulgur_tomato"
+      "foodId": "bulgur_tomato",
+      "mealRole": "carb"
     },
     {
       "id": "lentil_soup",
@@ -6376,7 +6688,8 @@
       "typicalHeightCm": 3.8,
       "shapeFactor": 0.9,
       "cookingState": "boiled",
-      "foodId": "lentils_red_dry"
+      "foodId": "lentils_red_dry",
+      "mealRole": "soup"
     },
     {
       "id": "green_bean_salad",
@@ -6390,7 +6703,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.7,
       "cookingState": "cooked",
-      "foodId": "green_beans_frozen"
+      "foodId": "green_beans_frozen",
+      "mealRole": "veg"
     },
     {
       "id": "celery_cucumber_snack",
@@ -6404,7 +6718,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.66,
       "cookingState": "raw",
-      "foodId": "celery_stalk"
+      "foodId": "celery_stalk",
+      "mealRole": "veg"
     },
     {
       "id": "sauerkraut_salad",
@@ -6418,7 +6733,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.7,
       "cookingState": "ready",
-      "foodId": "sauerkraut"
+      "foodId": "sauerkraut",
+      "mealRole": "salad"
     },
     {
       "id": "pita_egg_cheese",
@@ -6432,7 +6748,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.8,
       "cookingState": "baked",
-      "foodId": "tortilla_wheat"
+      "foodId": "tortilla_wheat",
+      "mealRole": "breakfast"
     },
     {
       "id": "cheese_plate_assorted",
@@ -6446,7 +6763,8 @@
       "typicalHeightCm": 1.6,
       "shapeFactor": 0.76,
       "cookingState": "ready",
-      "foodId": "cheese_russian"
+      "foodId": "cheese_russian",
+      "mealRole": "protein"
     },
     {
       "id": "cottage_cheese_raisins",
@@ -6460,7 +6778,8 @@
       "typicalHeightCm": 3.0,
       "shapeFactor": 0.76,
       "cookingState": "ready",
-      "foodId": "tvorog_5"
+      "foodId": "tvorog_5",
+      "mealRole": "breakfast"
     },
     {
       "id": "milk_oatmeal_butter",
@@ -6474,7 +6793,8 @@
       "typicalHeightCm": 2.8,
       "shapeFactor": 0.84,
       "cookingState": "cooked",
-      "foodId": "oats_cooked"
+      "foodId": "oats_cooked",
+      "mealRole": "breakfast"
     },
     {
       "id": "peanuts_roasted",
@@ -6488,7 +6808,8 @@
       "typicalHeightCm": 1.4,
       "shapeFactor": 0.66,
       "cookingState": "cooked",
-      "foodId": "peanuts_roasted"
+      "foodId": "peanuts_roasted",
+      "mealRole": "veg"
     },
     {
       "id": "pumpkin_seeds_snack",
@@ -6502,7 +6823,8 @@
       "typicalHeightCm": 1.0,
       "shapeFactor": 0.65,
       "cookingState": "ready",
-      "foodId": "sunflower_seeds"
+      "foodId": "sunflower_seeds",
+      "mealRole": "veg"
     },
     {
       "id": "cranberries_cherries",
@@ -6516,7 +6838,8 @@
       "typicalHeightCm": 2.0,
       "shapeFactor": 0.68,
       "cookingState": "ready",
-      "foodId": "cranberries"
+      "foodId": "cranberries",
+      "mealRole": "veg"
     },
     {
       "id": "kiwi_banana_salad",
@@ -6530,7 +6853,8 @@
       "typicalHeightCm": 3.2,
       "shapeFactor": 0.74,
       "cookingState": "raw",
-      "foodId": "kiwi_peeled"
+      "foodId": "kiwi_peeled",
+      "mealRole": "veg"
     },
     {
       "id": "protein_waffles",
@@ -6544,7 +6868,8 @@
       "typicalHeightCm": 2.4,
       "shapeFactor": 0.82,
       "cookingState": "baked",
-      "foodId": "tvorog_5"
+      "foodId": "tvorog_5",
+      "mealRole": "breakfast"
     },
     {
       "id": "chocolate_oat_mugcake",
@@ -6558,7 +6883,8 @@
       "typicalHeightCm": 3.8,
       "shapeFactor": 0.84,
       "cookingState": "baked",
-      "foodId": "cocoa_powder"
+      "foodId": "cocoa_powder",
+      "mealRole": "dessert"
     },
     {
       "id": "ice_cream_berry",
@@ -6572,7 +6898,8 @@
       "typicalHeightCm": 3.6,
       "shapeFactor": 0.72,
       "cookingState": "ready",
-      "foodId": "ice_cream_vanilla"
+      "foodId": "ice_cream_vanilla",
+      "mealRole": "dessert"
     },
     {
       "id": "green_tea_cup",
@@ -6586,7 +6913,8 @@
       "typicalHeightCm": 7.0,
       "shapeFactor": 0.92,
       "cookingState": "ready",
-      "foodId": "black_green_tea"
+      "foodId": "black_green_tea",
+      "mealRole": "drink"
     },
     {
       "id": "yogurt_bottle_drink",
@@ -6600,7 +6928,8 @@
       "typicalHeightCm": 7.5,
       "shapeFactor": 0.92,
       "cookingState": "ready",
-      "foodId": "yogurt_drinking_plain"
+      "foodId": "yogurt_drinking_plain",
+      "mealRole": "drink"
     },
     {
       "id": "hot_cocoa_cup",
@@ -6614,7 +6943,8 @@
       "typicalHeightCm": 7.0,
       "shapeFactor": 0.9,
       "cookingState": "ready",
-      "foodId": "cocoa_drink_milk"
+      "foodId": "cocoa_drink_milk",
+      "mealRole": "drink"
     },
     {
       "id": "shawarma_plate",
@@ -6628,7 +6958,8 @@
       "typicalHeightCm": 3.2,
       "shapeFactor": 0.74,
       "cookingState": "grilled",
-      "foodId": "chicken_breast_cooked"
+      "foodId": "chicken_breast_cooked",
+      "mealRole": "composite"
     },
     {
       "id": "pasta_cheese_baked",
@@ -6642,7 +6973,8 @@
       "typicalHeightCm": 3.4,
       "shapeFactor": 0.82,
       "cookingState": "baked",
-      "foodId": "pasta_durum_cooked"
+      "foodId": "pasta_durum_cooked",
+      "mealRole": "carb"
     },
     {
       "id": "risotto_seafood",
@@ -6656,7 +6988,8 @@
       "typicalHeightCm": 2.8,
       "shapeFactor": 0.8,
       "cookingState": "cooked",
-      "foodId": "white_rice_cooked"
+      "foodId": "white_rice_cooked",
+      "mealRole": "composite"
     },
     {
       "id": "dumplings_vareniki_cherry",
@@ -6670,7 +7003,8 @@
       "typicalHeightCm": 2.8,
       "shapeFactor": 0.74,
       "cookingState": "boiled",
-      "foodId": "cherry_pitted"
+      "foodId": "cherry_pitted",
+      "mealRole": "composite"
     },
     {
       "id": "draniki_sour_cream",
@@ -6684,7 +7018,8 @@
       "typicalHeightCm": 1.8,
       "shapeFactor": 0.78,
       "cookingState": "fried",
-      "foodId": "zucchini_fresh"
+      "foodId": "zucchini_fresh",
+      "mealRole": "composite"
     },
     {
       "id": "mushroom_julienne_toast",
@@ -6698,7 +7033,8 @@
       "typicalHeightCm": 2.2,
       "shapeFactor": 0.78,
       "cookingState": "cooked",
-      "foodId": "champignons"
+      "foodId": "champignons",
+      "mealRole": "composite"
     },
     {
       "id": "cabbage_pie",
@@ -6712,7 +7048,8 @@
       "typicalHeightCm": 3.6,
       "shapeFactor": 0.84,
       "cookingState": "baked",
-      "foodId": "puff_pastry"
+      "foodId": "puff_pastry",
+      "mealRole": "carb"
     },
     {
       "id": "buckwheat_cutlet",
@@ -6726,7 +7063,8 @@
       "typicalHeightCm": 2.6,
       "shapeFactor": 0.78,
       "cookingState": "fried",
-      "foodId": "buckwheat_cooked"
+      "foodId": "buckwheat_cooked",
+      "mealRole": "composite"
     },
     {
       "id": "fish_soup_tomato",
@@ -6740,7 +7078,8 @@
       "typicalHeightCm": 4.0,
       "shapeFactor": 0.88,
       "cookingState": "boiled",
-      "foodId": "salmon_cooked"
+      "foodId": "salmon_cooked",
+      "mealRole": "soup"
     },
     {
       "id": "rice_noodles_beef",
@@ -6754,7 +7093,8 @@
       "typicalHeightCm": 3.0,
       "shapeFactor": 0.74,
       "cookingState": "fried",
-      "foodId": "beef_cooked"
+      "foodId": "beef_cooked",
+      "mealRole": "composite"
     },
     {
       "id": "seitan_veggie_bowl",
@@ -6768,7 +7108,323 @@
       "typicalHeightCm": 3.0,
       "shapeFactor": 0.74,
       "cookingState": "cooked",
-      "foodId": "tofu_firm"
+      "foodId": "tofu_firm",
+      "mealRole": "composite"
+    },
+    {
+      "id": "smetana_sauce",
+      "nameRu": "Сметана (соус / заправка)",
+      "category": "sauce",
+      "prompts": [
+        "thick smooth spoonful or ramekin of white Russian sour cream smetana",
+        "белая густая сметана в пиале"
+      ],
+      "densityGPerCm3": 1.02,
+      "typicalHeightCm": 1.4,
+      "shapeFactor": 0.84,
+      "cookingState": "ready",
+      "foodId": "smetana_15",
+      "mealRole": "sauce"
+    },
+    {
+      "id": "mayo_dressing",
+      "nameRu": "Майонез / белый чесночный соус",
+      "category": "sauce",
+      "prompts": [
+        "creamy pale ivory mayonnaise or garlic white dipping sauce drizzle",
+        "майонез или белый соус"
+      ],
+      "densityGPerCm3": 0.94,
+      "typicalHeightCm": 1.2,
+      "shapeFactor": 0.84,
+      "cookingState": "ready",
+      "foodId": "mayonnaise_classic",
+      "mealRole": "sauce"
+    },
+    {
+      "id": "ketchup_sauce",
+      "nameRu": "Кетчуп / томатный соус",
+      "category": "sauce",
+      "prompts": [
+        "glossy bright red thick tomato ketchup sauce",
+        "томатный кетчуп соус"
+      ],
+      "densityGPerCm3": 1.06,
+      "typicalHeightCm": 1.0,
+      "shapeFactor": 0.84,
+      "cookingState": "ready",
+      "foodId": "ketchup_tomato",
+      "mealRole": "sauce"
+    },
+    {
+      "id": "gravy_brown",
+      "nameRu": "Мясная подлива / соус демиглас",
+      "category": "sauce",
+      "prompts": [
+        "glossy brown savory meat gravy sauce poured over food",
+        "коричневая мясная подлива"
+      ],
+      "densityGPerCm3": 1.02,
+      "typicalHeightCm": 0.8,
+      "shapeFactor": 0.84,
+      "cookingState": "cooked",
+      "foodId": "soy_sauce",
+      "mealRole": "sauce"
+    },
+    {
+      "id": "kompot_berry",
+      "nameRu": "Компот ягодный / морс",
+      "category": "drink",
+      "prompts": [
+        "clear glass of ruby berry compote fruit drink kompot or mors",
+        "стакан ягодного компота или морса"
+      ],
+      "densityGPerCm3": 1.01,
+      "typicalHeightCm": 7.5,
+      "shapeFactor": 0.9,
+      "cookingState": "ready",
+      "foodId": "kvass_bread",
+      "mealRole": "drink"
+    },
+    {
+      "id": "cheese_sandwich",
+      "nameRu": "Бутерброд / тост с сыром",
+      "category": "breakfast",
+      "prompts": [
+        "open-faced sliced bread topped with yellow semi-hard cheese slices and butter",
+        "бутерброд с сыром"
+      ],
+      "densityGPerCm3": 0.68,
+      "typicalHeightCm": 2.2,
+      "shapeFactor": 0.82,
+      "cookingState": "ready",
+      "foodId": "cheese_russian",
+      "mealRole": "breakfast"
+    },
+    {
+      "id": "tvorog_smetana_bowl",
+      "nameRu": "Творог со сметаной",
+      "category": "breakfast",
+      "prompts": [
+        "white crumbly Russian cottage cheese tvorog topped with a spoon of creamy sour cream",
+        "творог со сметаной в тарелке"
+      ],
+      "densityGPerCm3": 0.98,
+      "typicalHeightCm": 2.6,
+      "shapeFactor": 0.78,
+      "cookingState": "ready",
+      "foodId": "tvorog_5",
+      "mealRole": "breakfast"
+    },
+    {
+      "id": "herring_fur_coat",
+      "nameRu": "Салат Селёдка под шубой",
+      "category": "russian_home",
+      "prompts": [
+        "Russian layered herring under a fur coat salad shuba with bright pink beetroot mayo top",
+        "салат сельдь под шубой"
+      ],
+      "densityGPerCm3": 0.96,
+      "typicalHeightCm": 3.8,
+      "shapeFactor": 0.84,
+      "cookingState": "ready",
+      "foodId": "herring_fillet",
+      "mealRole": "composite"
+    },
+    {
+      "id": "solyanka_soup",
+      "nameRu": "Солянка сборная мясная",
+      "category": "soup",
+      "prompts": [
+        "Russian meat solyanka soup with sliced meats pickles black olives lemon slice and sour cream",
+        "солянка мясная с лимоном и маслинами"
+      ],
+      "densityGPerCm3": 1.02,
+      "typicalHeightCm": 4.2,
+      "shapeFactor": 0.88,
+      "cookingState": "boiled",
+      "foodId": "beef_cooked",
+      "mealRole": "soup"
+    },
+    {
+      "id": "rassolnik_soup",
+      "nameRu": "Рассольник с перловкой и огурцами",
+      "category": "soup",
+      "prompts": [
+        "Russian rassolnik soup with pearl barley diced pickles potato and meat broth",
+        "суп рассольник с перловкой"
+      ],
+      "densityGPerCm3": 1.01,
+      "typicalHeightCm": 4.2,
+      "shapeFactor": 0.88,
+      "cookingState": "boiled",
+      "foodId": "beef_cooked",
+      "mealRole": "soup"
+    },
+    {
+      "id": "golubtsy_stuffed",
+      "nameRu": "Голубцы с мясом и рисом",
+      "category": "russian_home",
+      "prompts": [
+        "Russian stuffed cabbage rolls golubtsy simmered in orange tomato sour cream sauce",
+        "голубцы в томатно-сметанном соусе"
+      ],
+      "densityGPerCm3": 0.96,
+      "typicalHeightCm": 3.6,
+      "shapeFactor": 0.8,
+      "cookingState": "cooked",
+      "foodId": "white_cabbage",
+      "mealRole": "composite"
+    },
+    {
+      "id": "draniki_potato",
+      "nameRu": "Драники картофельные со сметаной",
+      "category": "russian_home",
+      "prompts": [
+        "golden crispy grated potato pancakes latkes draniki served with white sour cream",
+        "картофельные драники со сметаной"
+      ],
+      "densityGPerCm3": 0.88,
+      "typicalHeightCm": 1.6,
+      "shapeFactor": 0.8,
+      "cookingState": "fried",
+      "foodId": "potato_fried",
+      "mealRole": "composite"
+    },
+    {
+      "id": "chicken_noodle_soup_home",
+      "nameRu": "Куриный суп с лапшой",
+      "category": "soup",
+      "prompts": [
+        "golden clear chicken noodle soup with carrots herbs and shredded chicken breast",
+        "куриный суп с лапшой и морковью"
+      ],
+      "densityGPerCm3": 1.0,
+      "typicalHeightCm": 4.2,
+      "shapeFactor": 0.88,
+      "cookingState": "boiled",
+      "foodId": "chicken_breast_cooked",
+      "mealRole": "soup"
+    },
+    {
+      "id": "turkey_rice_plate",
+      "nameRu": "Индейка с рисом и овощами",
+      "category": "russian_home",
+      "prompts": [
+        "plate of white steamed rice served with cooked turkey fillet pieces and colorful vegetables",
+        "индейка с рисом и овощами на тарелке"
+      ],
+      "densityGPerCm3": 0.94,
+      "typicalHeightCm": 2.8,
+      "shapeFactor": 0.78,
+      "cookingState": "cooked",
+      "foodId": "turkey_breast_cooked",
+      "mealRole": "composite"
+    },
+    {
+      "id": "beef_potato_stew",
+      "nameRu": "Жаркое из говядины с картофелем",
+      "category": "russian_home",
+      "prompts": [
+        "Russian hearty beef and chunked potato stew with carrots herbs in pot or bowl",
+        "жаркое с говядиной и картошкой"
+      ],
+      "densityGPerCm3": 1.0,
+      "typicalHeightCm": 3.2,
+      "shapeFactor": 0.8,
+      "cookingState": "cooked",
+      "foodId": "beef_cooked",
+      "mealRole": "composite"
+    },
+    {
+      "id": "meat_cutlet_buckwheat",
+      "nameRu": "Котлеты с гречневой кашей",
+      "category": "russian_home",
+      "prompts": [
+        "pan-fried meat cutlets served next to dark brown boiled buckwheat kasha",
+        "котлеты с гречкой на тарелке"
+      ],
+      "densityGPerCm3": 0.96,
+      "typicalHeightCm": 3.0,
+      "shapeFactor": 0.78,
+      "cookingState": "fried",
+      "foodId": "chicken_breast_cooked",
+      "mealRole": "composite"
+    },
+    {
+      "id": "fish_rice_plate",
+      "nameRu": "Белая рыба с рисом и овощами",
+      "category": "fish",
+      "prompts": [
+        "baked flaky white cod or pollock fish fillet served with white rice and steamed broccoli",
+        "белая рыба с рисом на тарелке"
+      ],
+      "densityGPerCm3": 0.95,
+      "typicalHeightCm": 2.6,
+      "shapeFactor": 0.78,
+      "cookingState": "baked",
+      "foodId": "cod_cooked",
+      "mealRole": "protein"
+    },
+    {
+      "id": "pork_baked_veg",
+      "nameRu": "Свинина запечённая с овощами",
+      "category": "meat",
+      "prompts": [
+        "roasted pork tenderloin slices with baked carrots bell pepper and potatoes",
+        "свинина запечённая с овощами"
+      ],
+      "densityGPerCm3": 0.98,
+      "typicalHeightCm": 2.8,
+      "shapeFactor": 0.78,
+      "cookingState": "baked",
+      "foodId": "pork_cooked",
+      "mealRole": "protein"
+    },
+    {
+      "id": "befstroganov_mash",
+      "nameRu": "Бефстроганов с картофельным пюре",
+      "category": "russian_home",
+      "prompts": [
+        "Russian beef stroganoff creamy strip sauce served next to smooth mashed potatoes",
+        "бефстроганов с пюре"
+      ],
+      "densityGPerCm3": 0.98,
+      "typicalHeightCm": 3.2,
+      "shapeFactor": 0.8,
+      "cookingState": "cooked",
+      "foodId": "beef_cooked",
+      "mealRole": "composite"
+    },
+    {
+      "id": "salmon_buckwheat_plate",
+      "nameRu": "Лосось запечённый с гречкой / бурым рисом",
+      "category": "fish",
+      "prompts": [
+        "grilled orange salmon fillet beside brown grains or buckwheat and greens",
+        "лосось с гречкой на тарелке"
+      ],
+      "densityGPerCm3": 0.96,
+      "typicalHeightCm": 2.8,
+      "shapeFactor": 0.78,
+      "cookingState": "baked",
+      "foodId": "salmon_cooked",
+      "mealRole": "protein"
+    },
+    {
+      "id": "turkey_kotleta_veg",
+      "nameRu": "Котлета из индейки с салатом",
+      "category": "russian_home",
+      "prompts": [
+        "golden steamed or baked turkey cutlet patty served with fresh cucumber tomato salad",
+        "котлета из индейки с овощами"
+      ],
+      "densityGPerCm3": 0.94,
+      "typicalHeightCm": 2.8,
+      "shapeFactor": 0.78,
+      "cookingState": "baked",
+      "foodId": "turkey_breast_cooked",
+      "mealRole": "composite"
     }
   ],
   "cookingProbes": [

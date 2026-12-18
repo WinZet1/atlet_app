@@ -1517,12 +1517,78 @@ def _convert_tuple_dish(row):
     }
 
 
+def _derive_rich_recipe_meta(name, categories, prep_min, ing_names, steps):
+    joined_steps = " ".join(steps).lower()
+    low_name = name.lower()
+    cat_set = set(categories)
+
+    # Prep vs Cook split
+    total_m = max(5, int(prep_min))
+    if "drinks" in cat_set or ("salad" in cat_set and "запеч" not in low_name):
+        prep_m = max(3, int(round(total_m * 0.8)))
+        cook_m = max(0, total_m - prep_m)
+    else:
+        prep_m = max(3, min(15, int(round(total_m * 0.3))))
+        cook_m = max(2, total_m - prep_m)
+
+    # Difficulty
+    if total_m <= 18 and len(steps) <= 3:
+        difficulty = "easy"
+    elif total_m >= 40 or len(steps) >= 4:
+        difficulty = "hard"
+    else:
+        difficulty = "medium"
+
+    # Equipment extracted faithfully from steps & category
+    eq = []
+    if any(w in joined_steps for w in ("духовк", "выпека", "запека", "форм")):
+        eq.append("Духовка и форма")
+    if any(w in joined_steps for w in ("сковород", "обжар", "припуст", "пассе", "туш")):
+        eq.append("Сковорода")
+    if any(w in joined_steps for w in ("гриль", "шампур")):
+        eq.append("Гриль / сковорода-гриль")
+    if any(w in joined_steps for w in ("вари", "отвар", "бульон", "кастрюл", "кипят", "том")):
+        eq.append("Кастрюля / сотейник")
+    if any(w in joined_steps for w in ("блендер", "пюрир", "взбей")):
+        eq.append("Блендер или венчик")
+    if not eq:
+        eq.append("Глубокая миска и нож")
+    else:
+        eq.append("Нож и разделочная доска")
+
+    # Storage advice aligned with dish type
+    if "soup" in cat_set:
+        storage = "До 3–4 дней в холодильнике при +2…+4°C в закрытом контейнере; разогревайте порционно."
+    elif "salad" in cat_set or "omelet" in low_name or "омлет" in low_name or "скрэмбл" in low_name or "яичниц" in low_name:
+        storage = "Лучше подавать сразу после приготовления; заправленный салат хранится не более 12 часов."
+    elif "drinks" in cat_set or "smoothie" in cat_set:
+        storage = "Рекомендуется употребить свежим в течение 2–4 часов (в холодильнике до 24 часов)."
+    else:
+        storage = "До 2–3 дней в герметичном контейнере при +2…+4°C; подходит для заготовки на несколько дней."
+
+    top_ings = ", ".join(ing_names[:3])
+    focus = "высокобелковое сбалансированное блюдо" if "highProtein" in cat_set else "домашнее сбалансированное блюдо"
+    desc = f"{focus.capitalize()} на основе: {top_ings}. Время активной подготовки — {prep_m} мин."
+    return {
+        "description": desc,
+        "prepMinutes": prep_m,
+        "cookMinutes": cook_m,
+        "difficulty": difficulty,
+        "equipment": eq[:3],
+        "storageAdvice": storage,
+    }
+
+
 def build_recipes(food_map):
     from dishes import (
         dishes_russian_home,
         dishes_european_pasta_meat,
         dishes_asian_world,
         dishes_bakery_fastfood_drinks,
+        dishes_meat_garnish_fitness,
+        dishes_fish_seafood_meals,
+        dishes_breakfasts_casseroles,
+        dishes_soups_salads_legumes_world,
     )
 
     all_raw = list(RAW_RECIPES)
@@ -1531,6 +1597,10 @@ def build_recipes(food_map):
         dishes_european_pasta_meat,
         dishes_asian_world,
         dishes_bakery_fastfood_drinks,
+        dishes_meat_garnish_fitness,
+        dishes_fish_seafood_meals,
+        dishes_breakfasts_casseroles,
+        dishes_soups_salads_legumes_world,
     ):
         all_raw.extend(_convert_tuple_dish(row) for row in mod.DISHES)
 
@@ -1607,13 +1677,27 @@ def build_recipes(food_map):
         if "dairy" not in allergens:
             dietary_tags.append("lactoseFree")
 
+        rich = _derive_rich_recipe_meta(
+            raw["name"],
+            categories,
+            raw["prepTimeMinutes"],
+            [x["foodName"] for x in ing_list],
+            raw["steps"],
+        )
+
         recipes.append(
             {
                 "id": rid,
                 "name": raw["name"],
+                "description": raw.get("description") or rich["description"],
                 "categories": categories,
                 "servings": servings,
                 "prepTimeMinutes": raw["prepTimeMinutes"],
+                "prepMinutes": raw.get("prepMinutes", rich["prepMinutes"]),
+                "cookMinutes": raw.get("cookMinutes", rich["cookMinutes"]),
+                "difficulty": raw.get("difficulty") or rich["difficulty"],
+                "equipment": raw.get("equipment") or rich["equipment"],
+                "storageAdvice": raw.get("storageAdvice") or rich["storageAdvice"],
                 "budgetTier": raw["budgetTier"],
                 "ingredients": ing_list,
                 "steps": raw["steps"],

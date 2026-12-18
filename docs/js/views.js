@@ -21,7 +21,8 @@ import {
   COOKING_METHOD_LABELS,
   PantryRecipeMatcher,
   PopularFoodsTracker,
-  calculateWithUncertainty
+  calculateWithUncertainty,
+  parseStepTimerMinutes
 } from './foodVision.js';
 import {
   NutritionCalculator,
@@ -659,6 +660,11 @@ function renderNutritionTab(ui, state, seed, allFoods) {
 
   const allRecipes = [...(state.customRecipes || []), ...seed.recipes];
   const featuredRecipes = allRecipes.slice(0, 4);
+  const recById = new Map(allRecipes.map((r) => [r.id, r]));
+  const recentRecipes = (state.recentCookedRecipes || [])
+    .map((x) => recById.get(x.recipeId))
+    .filter(Boolean)
+    .slice(0, 6);
   const quickFoods = PopularFoodsTracker.getQuickFoods(state, allFoods, 8);
   const savedVision = (state.savedRecognizedDishes || []).slice(0, 4);
 
@@ -673,13 +679,14 @@ function renderNutritionTab(ui, state, seed, allFoods) {
         <button type="button" class="lg-pill-btn accent" data-action="open-food-vision">📷 Распознать блюдо</button>
       </div>
       <div class="xs" style="color:rgba(255,255,255,0.78);position:relative;z-index:1">
-        ИИ определяет состав и способ приготовления, вы задаёте общий вес, а пищевая база рассчитывает БЖУ с диапазоном точности.
+        Мультимодельный офлайн-ИИ определяет состав, способ готовки и диапазон точности; доступно 1 060+ рецептов и пошаговая готовка.
       </div>
       <div class="row-wrap" style="gap:7px;position:relative;z-index:1">
+        <button type="button" class="lg-pill-btn" style="background:rgba(255,255,255,0.22);color:#fff;border-color:rgba(255,255,255,0.30);font-size:12px;min-height:32px;padding:4px 10px" data-action="open-modal" data-modal="recipe-advisor">🧑‍🍳 ИИ-шеф</button>
+        <button type="button" class="lg-pill-btn" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.24);font-size:12px;min-height:32px;padding:4px 10px" data-action="open-modal" data-modal="fridge">🧊 Холодильник${state.fridgeItems?.length ? ` (${state.fridgeItems.length})` : ''}</button>
         <button type="button" class="lg-pill-btn" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.22);font-size:12px;min-height:32px;padding:4px 10px" data-action="open-modal" data-modal="label-scan">🏷 Этикетка</button>
         <button type="button" class="lg-pill-btn" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.22);font-size:12px;min-height:32px;padding:4px 10px" data-action="open-modal" data-modal="text-meal">✍️ Текстом</button>
         <button type="button" class="lg-pill-btn" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.22);font-size:12px;min-height:32px;padding:4px 10px" data-action="open-modal" data-modal="barcode">📷 Штрихкод</button>
-        <button type="button" class="lg-pill-btn" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.22);font-size:12px;min-height:32px;padding:4px 10px" data-action="open-fridge-recipes">🧊 Продукты дома</button>
       </div>
     </div>
 
@@ -759,6 +766,27 @@ function renderNutritionTab(ui, state, seed, allFoods) {
         ${waterMl >= 250 ? '<button type="button" class="btn btn-sm btn-neutral" data-action="add-water" data-delta="-250">−250 мл</button>' : ''}
       </div>
     </div>
+
+    <!-- Recently Cooked Strip -->
+    ${
+      recentRecipes.length
+        ? `<div class="stack-sm">
+             <div class="section-header"><h2>Недавно приготовленные</h2></div>
+             <div class="popular-strip">
+               ${recentRecipes
+                 .map(
+                   (r) => `
+                 <button type="button" class="popular-chip" data-action="open-recipe-detail" data-id="${escapeHTML(r.id)}">
+                   <span class="xs bold" style="color:var(--success)">✓ Готовили</span>
+                   <span class="small bold" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(r.name)}</span>
+                   <span class="xs muted">${r.prepTimeMinutes} мин • Б ${Math.round(r.proteinPerServing)} г</span>
+                 </button>`
+                 )
+                 .join('')}
+             </div>
+           </div>`
+        : ''
+    }
 
     <!-- 20 Recipe Categories Scroll Strip -->
     <div class="section-header">
@@ -1687,7 +1715,7 @@ export function renderActiveModal(ui, state, seed, { animateModal = true } = {})
             <span class="status-dot ${eng.primaryCached ? 'ok' : ''}"></span>
             ${eng.primaryCached ? `Офлайн ИИ кэширован (${eng.totalMB} МБ • ${eng.runtimeBackend})` : `Нужна разовая загрузка ИИ (${eng.primarySizeMB} МБ)`}
           </div>
-          <span class="xs bold" style="color:var(--accent)">Память: ${eng.memoryCount}</span>
+          <button type="button" class="btn btn-sm btn-neutral" style="min-height:26px;padding:2px 8px;color:var(--accent)" data-action="open-modal" data-modal="personal-memory">🧠 Память: ${eng.memoryCount}</button>
         </div>
         ${
           v.downloadProgress > 0 && v.downloadProgress < 100
@@ -1754,19 +1782,35 @@ export function renderActiveModal(ui, state, seed, { animateModal = true } = {})
         </label>
       </div>
 
-      <!-- Optional 2nd Side-Angle Photo for Volume/Height -->
+      <!-- Optional 2nd & 3rd Side-Angle Photos for Volume/Height -->
       <div class="side-photo-strip">
         ${
           v.sideImageDataUrl
-            ? `<img class="side-photo-thumb" src="${escapeHTML(v.sideImageDataUrl)}" alt="Вид сбоку" />
-               <div class="xs bold" style="flex:1">Второй ракурс сбоку учтён для оценки высоты</div>
+            ? `<img class="side-photo-thumb" src="${escapeHTML(v.sideImageDataUrl)}" alt="Ракурс 2" />
+               <div class="xs bold" style="flex:1">2-й ракурс сбоку учтён для оценки высоты</div>
                <button type="button" class="icon-btn xs" data-action="vision-clear-side-photo">✕</button>`
             : `<div class="xs muted" style="flex:1">Опционально: 2-е фото сбоку уточнит высоту порции</div>
-               <label class="btn btn-sm btn-neutral" style="cursor:pointer;flex-shrink:0">📐 + Сбоку
+               <label class="btn btn-sm btn-neutral" style="cursor:pointer;flex-shrink:0">📐 + Ракурс 2
                  <input type="file" accept="image/*" style="display:none" data-action="vision-side-photo-file" />
                </label>`
         }
       </div>
+      ${
+        v.sideImageDataUrl || v.side2ImageDataUrl
+          ? `<div class="side-photo-strip">
+               ${
+                 v.side2ImageDataUrl
+                   ? `<img class="side-photo-thumb" src="${escapeHTML(v.side2ImageDataUrl)}" alt="Ракурс 3" />
+                      <div class="xs bold" style="flex:1">3-й ракурс учтён для перекрёстной проверки</div>
+                      <button type="button" class="icon-btn xs" data-action="vision-clear-side2-photo">✕</button>`
+                   : `<div class="xs muted" style="flex:1">Опционально: 3-й ракурс для сложного блюда</div>
+                      <label class="btn btn-sm btn-neutral" style="cursor:pointer;flex-shrink:0">📐 + Ракурс 3
+                        <input type="file" accept="image/*" style="display:none" data-action="vision-side2-photo-file" />
+                      </label>`
+               }
+             </div>`
+          : ''
+      }
 
       <div class="card stack-sm">
         <div class="row-between">
@@ -1808,6 +1852,22 @@ export function renderActiveModal(ui, state, seed, { animateModal = true } = {})
           ? `<div class="banner banner-warning">
                <div class="banner-title">${v.isBlurry ? 'Неоднозначное или плохо распознанное фото' : 'Требуется внимание'}</div>
                <div class="banner-body">${escapeHTML(v.error || v.unreadableReason || 'Попробуйте переснять при лучшем свете, выберите вариант ниже или введите текстом.')}</div>
+             </div>`
+          : ''
+      }
+
+      ${
+        v.needsConfirmation && v.dualCandidates?.length >= 2 && v.ingredients.length
+          ? `<div class="dual-choice-banner">
+               <div class="bold small">🤔 Требуется подтверждение (похожие варианты)</div>
+               <div class="xs">${escapeHTML(v.uncertaintyReason || 'Уточните, какое блюдо на фото — это исключит ошибку и обучит личную память.')}</div>
+               <div class="chips-row">
+                 ${v.dualCandidates
+                   .map(
+                     (cand, cIdx) => `<button type="button" class="chip ${cIdx === 0 ? 'active' : ''}" data-action="vision-pick-calibrated" data-cid="${escapeHTML(cand.classId)}">${cIdx === 0 ? '✓ ' : ''}${escapeHTML(cand.nameRu)} (${Math.round((cand.prob || 0.5) * 100)}%)</button>`
+                   )
+                   .join('')}
+               </div>
              </div>`
           : ''
       }
@@ -2137,14 +2197,37 @@ export function renderActiveModal(ui, state, seed, { animateModal = true } = {})
       const p100P = Number(r.proteinPer100g ?? ((r.proteinPerServing * Math.max(1, r.servings)) / totalWeight) * 100);
       const p100F = Number(r.fatPer100g ?? ((r.fatPerServing * Math.max(1, r.servings)) / totalWeight) * 100);
       const p100C = Number(r.carbsPer100g ?? ((r.carbsPerServing * Math.max(1, r.servings)) / totalWeight) * 100);
+      const diffMap = { easy: 'Лёгкий', medium: 'Средний', hard: 'Сложный' };
+      const prepMin = r.prepMinutes ?? Math.max(3, Math.round((r.prepTimeMinutes || 20) * 0.3));
+      const cookMin = r.cookMinutes ?? Math.max(0, (r.prepTimeMinutes || 20) - prepMin);
 
       body = `
         <div class="recipe-hero img-frame">
           <img src="${escapeHTML(r.dishImage || './media/recipes/dish_chicken_buckwheat.jpg')}" alt="${escapeHTML(r.name)}" fetchpriority="high" />
           <div class="recipe-photo-overlay" style="padding:12px">
-            <span class="glass-pill">⏱ ${r.prepTimeMinutes} мин • ${BUDGET_TIERS[r.budgetTier]?.name || ''}</span>
+            <span class="glass-pill">⏱ ${r.prepTimeMinutes} мин · ${diffMap[r.difficulty] || 'Средний'}</span>
             <button type="button" class="glass-pill" style="cursor:pointer" data-action="toggle-fav-recipe" data-id="${escapeHTML(r.id)}">${isFav ? '❤️ В избранном' : '🤍 Избранное'}</button>
           </div>
+        </div>
+
+        ${
+          r.description || (r.equipment && r.equipment.length)
+            ? `<div class="card stack-sm">
+                 ${r.description ? `<div class="small">${escapeHTML(r.description)}</div>` : ''}
+                 <div class="row-wrap" style="gap:6px">
+                   <span class="badge">Подготовка: ${prepMin} мин</span>
+                   <span class="badge">Готовка: ${cookMin} мин</span>
+                   ${r.budgetTier ? `<span class="badge">${BUDGET_TIERS[r.budgetTier]?.name || ''}</span>` : ''}
+                 </div>
+                 ${r.equipment?.length ? `<div class="xs muted"><b>Посуда:</b> ${escapeHTML(r.equipment.join(', '))}</div>` : ''}
+                 ${r.storageAdvice ? `<div class="xs muted"><b>Хранение:</b> ${escapeHTML(r.storageAdvice)}</div>` : ''}
+               </div>`
+            : ''
+        }
+
+        <div class="grid-2">
+          <button type="button" class="btn btn-primary" data-action="start-cooking-mode" data-id="${escapeHTML(r.id)}">👨‍🍳 Готовить по шагам</button>
+          <button type="button" class="btn btn-secondary" data-action="recipe-to-shopping" data-id="${escapeHTML(r.id)}">🛒 В покупки</button>
         </div>
 
         <div class="card stack-sm">
@@ -2191,6 +2274,15 @@ export function renderActiveModal(ui, state, seed, { animateModal = true } = {})
           ${r.steps.map((st, i) => `<div class="small">${i + 1}. ${escapeHTML(st)}</div>`).join('')}
         </div>
 
+        ${
+          r.substitutions?.length
+            ? `<div class="card stack-sm">
+                 <div class="bold small">Варианты замены ингредиентов</div>
+                 ${r.substitutions.map((sb) => `<div class="xs muted">• ${escapeHTML(sb)}</div>`).join('')}
+               </div>`
+            : ''
+        }
+
         ${r.allergens?.length ? `<div class="banner banner-warning"><div class="banner-title">Аллергены</div><div class="banner-body">${r.allergens.map((a) => ALLERGENS[a] || a).join(', ')}</div></div>` : ''}
 
         <div class="card stack-sm">
@@ -2201,6 +2293,266 @@ export function renderActiveModal(ui, state, seed, { animateModal = true } = {})
         </div>
       `;
     }
+  } else if (modal === 'cooking-mode') {
+    const allRecipes = [...(state.customRecipes || []), ...seed.recipes];
+    const cook = ui.cooking || {};
+    const r = allRecipes.find((x) => x.id === cook.recipeId);
+    title = r ? r.name : 'Пошаговая готовка';
+    if (r) {
+      const steps = r.steps?.length ? r.steps : ['Подготовьте все ингредиенты и доведите до готовности.'];
+      const idx = Math.max(0, Math.min(steps.length - 1, Number(cook.stepIdx) || 0));
+      const stepText = steps[idx];
+      const detectedMins = parseStepTimerMinutes(stepText);
+      const serv = cook.servings || 1;
+      const factor = serv / Math.max(1, r.servings);
+      const mm = String(Math.floor((cook.timerLeftSec || 0) / 60)).padStart(2, '0');
+      const ss = String((cook.timerLeftSec || 0) % 60).padStart(2, '0');
+      const pct = Math.round(((idx + 1) / steps.length) * 100);
+
+      body = `
+        <div class="stack-sm">
+          <div class="row-between xs muted">
+            <span class="bold">Шаг ${idx + 1} из ${steps.length}</span>
+            <span class="mono">${pct}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+
+        <div class="cook-step-card">
+          <div class="xs bold" style="color:var(--accent);text-transform:uppercase">Инструкция шага</div>
+          <div style="font-size:16px;line-height:1.5;font-weight:600">${escapeHTML(stepText)}</div>
+          <div class="kitchen-timer-bar">
+            <div>
+              <div class="xs muted">Кухонный таймер</div>
+              <div class="bold mono" style="font-size:22px">${mm}:${ss}</div>
+            </div>
+            <div class="row-wrap" style="gap:6px">
+              ${
+                cook.timerRunning
+                  ? '<button type="button" class="btn btn-sm btn-warning" data-action="cook-timer-pause">⏸ Пауза</button>'
+                  : `<button type="button" class="btn btn-sm btn-primary" data-action="cook-timer-start" data-mins="${detectedMins || 5}">▶ ${cook.timerLeftSec > 0 ? 'Продолжить' : `${detectedMins || 5} мин`}</button>`
+              }
+              <button type="button" class="btn btn-sm btn-neutral" data-action="cook-timer-add" data-secs="60">+1м</button>
+              ${cook.timerLeftSec > 0 ? '<button type="button" class="btn btn-sm btn-neutral" data-action="cook-timer-reset">↺</button>' : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="card stack-sm">
+          <div class="bold small">Ингредиенты (на ${serv} порц.)</div>
+          ${r.ingredients
+            .map((i) => `<div class="row-between xs"><span>${escapeHTML(i.foodName)}</span><span class="mono bold">${Math.round(i.grams * factor)} г</span></div>`)
+            .join('')}
+        </div>
+
+        <div class="grid-2">
+          <button type="button" class="btn btn-neutral" data-action="cook-step-prev" ${idx === 0 ? 'disabled' : ''}>← Назад</button>
+          ${
+            idx < steps.length - 1
+              ? '<button type="button" class="btn btn-primary" data-action="cook-step-next">Следующий шаг →</button>'
+              : '<button type="button" class="btn btn-success" data-action="finish-cooking-log">✓ Готово — в дневник</button>'
+          }
+        </div>
+      `;
+    }
+  } else if (modal === 'fridge') {
+    title = 'Продукты в холодильнике';
+    const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+    const allRecipes = [...(state.customRecipes || []), ...seed.recipes];
+    const items = state.fridgeItems || [];
+    const excluded = state.excludedIngredients || [];
+    const pantryText = items.map((x) => x.name).join(', ');
+    const matched = (items.length || excluded.length)
+      ? PantryRecipeMatcher.sortAndAnnotate(allRecipes, pantryText, {
+          excludedList: excluded,
+          allergies: state.profile?.allergies || []
+        }).slice(0, 18)
+      : [];
+    const staples = ['Куриная грудка', 'Гречка', 'Рис', 'Яйцо', 'Творог', 'Помидор', 'Картофель', 'Овсянка'];
+
+    body = `
+      <div class="card stack-sm">
+        <div class="bold small">Что есть дома (${items.length})</div>
+        <div class="row-between" style="gap:6px">
+          <input class="input" id="fridge-item-name" list="fridge-foods-dl" placeholder="Например: куриная грудка" style="min-height:36px;padding:5px 9px;font-size:13px" />
+          <input class="input mono" id="fridge-item-grams" type="number" value="300" min="10" max="5000" style="width:74px;min-height:36px;padding:5px 7px;font-size:13px" />
+          <button type="button" class="btn btn-sm btn-primary" data-action="fridge-add-item">+</button>
+        </div>
+        <datalist id="fridge-foods-dl">${allFoods.slice(0, 280).map((f) => `<option value="${escapeHTML(f.name)}"></option>`).join('')}</datalist>
+        <div class="chips-row">
+          ${staples.map((st) => `<button type="button" class="chip" data-action="fridge-quick-add" data-val="${escapeHTML(st)}">+ ${escapeHTML(st)}</button>`).join('')}
+        </div>
+        <div class="grid-2">
+          <label class="btn btn-sm btn-secondary" style="cursor:pointer;text-align:center">📷 Добавить по фото
+            <input type="file" accept="image/*" style="display:none" data-action="fridge-photo-file" />
+          </label>
+          <button type="button" class="btn btn-sm btn-neutral" data-action="open-modal" data-modal="barcode">📷 Штрихкод / Упаковка</button>
+        </div>
+        ${
+          items.length
+            ? `<div class="row-wrap" style="gap:6px">
+                 ${items
+                   .map(
+                     (it) => `<span class="fridge-chip">${escapeHTML(it.name)} ${it.grams ? `(${it.grams} г)` : ''}<button type="button" class="icon-btn xs" style="width:18px;height:18px" data-action="fridge-remove-item" data-id="${escapeHTML(it.id)}">✕</button></span>`
+                   )
+                   .join('')}
+               </div>`
+            : '<div class="xs muted">Добавьте продукты выше — приложение сразу подберёт рецепты и покажет, что нужно докупить.</div>'
+        }
+      </div>
+
+      <div class="card stack-sm">
+        <div class="bold small">Исключить ингредиенты</div>
+        <div class="row-between" style="gap:6px">
+          <input class="input" id="fridge-exclude-input" placeholder="Например: грибы, лук, свинина" style="min-height:34px;padding:4px 8px;font-size:13px" />
+          <button type="button" class="btn btn-sm btn-neutral" data-action="fridge-add-exclude">Исключить</button>
+        </div>
+        ${
+          excluded.length
+            ? `<div class="row-wrap" style="gap:6px">
+                 ${excluded
+                   .map(
+                     (ex, idx) => `<span class="fridge-chip exclude">✕ ${escapeHTML(ex)}<button type="button" class="icon-btn xs" style="width:18px;height:18px" data-action="fridge-remove-exclude" data-idx="${idx}">×</button></span>`
+                   )
+                   .join('')}
+               </div>`
+            : ''
+        }
+      </div>
+
+      <div class="card stack-sm">
+        <div class="bold small">Подходящие рецепты (${matched.length})</div>
+        ${
+          matched.length
+            ? matched
+                .map(({ recipe: r, match }) => {
+                  const miss = match?.missingIngredients || [];
+                  return `
+                    <div class="card stack-sm" style="padding:10px;background:var(--surface-2)">
+                      <div class="row-between" style="gap:8px;cursor:pointer" data-action="open-recipe-detail" data-id="${escapeHTML(r.id)}">
+                        <div style="min-width:0">
+                          <div class="small bold">${escapeHTML(r.name)}</div>
+                          <div class="xs muted">Есть ${match?.matched || 0} из ${match?.total || 0} (${match?.pct || 0}%) · ⏱ ${r.prepTimeMinutes} мин · Б ${Math.round(r.proteinPerServing)} г</div>
+                        </div>
+                        <span class="badge ${match?.pct >= 65 ? 'badge-success' : 'badge-accent'}">${match?.pct || 0}%</span>
+                      </div>
+                      ${
+                        miss.length
+                          ? `<div class="row-between" style="gap:8px">
+                               <div class="xs muted" style="min-width:0">Докупить: ${escapeHTML(miss.slice(0, 3).map((m) => m.foodName).join(', '))}${miss.length > 3 ? ` + ещё ${miss.length - 3}` : ''}</div>
+                               <button type="button" class="btn btn-sm btn-secondary" style="flex-shrink:0" data-action="fridge-add-missing-shopping" data-id="${escapeHTML(r.id)}">+ Докупить</button>
+                             </div>`
+                          : '<div class="xs" style="color:var(--success)">✓ Все ингредиенты уже есть дома!</div>'
+                      }
+                    </div>`;
+                })
+                .join('')
+            : '<div class="xs muted">Добавьте 1–2 продукта в холодильник, чтобы увидеть ранжированные блюда.</div>'
+        }
+      </div>
+    `;
+  } else if (modal === 'recipe-advisor') {
+    title = 'ИИ-шеф: подбор блюд';
+    const prompts = [
+      'Что приготовить из курицы, риса и помидоров?',
+      'Подбери полноценный ужин после тренировки',
+      'Что можно приготовить из продуктов, которые есть дома?',
+      'Предложи несколько мясных блюд с гарниром',
+      'Найди рецепт, который можно приготовить за 20 минут',
+      'Составь разнообразное меню на неделю'
+    ];
+    const hist = ui.advisorHistory || [];
+    body = `
+      <div class="xs muted">Подбор по базе 1 066+ проверенных рецептов (офлайн, с учётом вашего возраста, аллергий и продуктов дома).</div>
+      <div class="chips-row">
+        ${prompts.map((q) => `<button type="button" class="chip" data-action="advisor-quick" data-q="${escapeHTML(q)}">${escapeHTML(q)}</button>`).join('')}
+      </div>
+      <div class="row-between" style="gap:8px">
+        <input class="input" id="advisor-input" placeholder="Спросите, что приготовить…" />
+        <button type="button" class="btn btn-primary" data-action="advisor-send">Найти</button>
+      </div>
+      <div class="stack-sm">
+        ${
+          hist.length
+            ? hist
+                .slice(-6)
+                .map(
+                  (msg) => `
+                <div class="card stack-sm" style="background:${msg.isUser ? 'var(--accent-soft)' : 'var(--surface)'}">
+                  <div class="small ${msg.isUser ? 'bold' : ''}">${escapeHTML(msg.text)}</div>
+                  ${
+                    msg.needsWeeklyRedirect
+                      ? '<button type="button" class="btn btn-sm btn-primary" data-action="advisor-open-week-plan">🗓 Открыть меню на неделю</button>'
+                      : ''
+                  }
+                  ${
+                    msg.composedRecipe
+                      ? `<div class="card stack-sm" style="padding:10px;background:var(--surface-2);border:1px solid var(--accent)">
+                           <div class="small bold">✨ ${escapeHTML(msg.composedRecipe.name)}</div>
+                           <div class="xs muted">${Math.round(msg.composedRecipe.kcalPerServing)} ккал · Б ${msg.composedRecipe.proteinPerServing} · Ж ${msg.composedRecipe.fatPerServing} · У ${msg.composedRecipe.carbsPerServing}</div>
+                           <button type="button" class="btn btn-sm btn-success" data-action="advisor-save-composed" data-msg-id="${escapeHTML(msg.id)}">💾 Сохранить и открыть рецепт</button>
+                         </div>`
+                      : ''
+                  }
+                  ${
+                    msg.recipes?.length
+                      ? `<div class="stack-sm">
+                           ${msg.recipes
+                             .map(
+                               (r) => `
+                             <div class="list-row" data-action="open-recipe-detail" data-id="${escapeHTML(r.id)}">
+                               <div style="min-width:0">
+                                 <div class="small bold">${escapeHTML(r.name)}</div>
+                                 <div class="xs muted">⏱ ${r.prepTimeMinutes} мин · Б ${Math.round(r.proteinPerServing)} г · У ${Math.round(r.carbsPerServing)} г</div>
+                               </div>
+                               <span class="badge">Открыть</span>
+                             </div>`
+                             )
+                             .join('')}
+                         </div>`
+                      : ''
+                  }
+                </div>`
+                )
+                .join('')
+            : '<div class="card xs muted">Выберите один из быстрых запросов выше или напишите свой список ингредиентов и пожеланий.</div>'
+        }
+      </div>
+    `;
+  } else if (modal === 'personal-memory') {
+    title = 'Персональная память ИИ';
+    const meals = ui.personalMeals || [];
+    body = `
+      <div class="card stack-sm">
+        <div class="xs muted">Система запоминает подтверждённые вами блюда (эмбеддинг и состав), чтобы мгновенно узнавать ваши домашние порции без интернета.</div>
+        <div class="row-between small">
+          <span>Сохранять мини-фото блюда локально</span>
+          <label class="ios-switch"><input type="checkbox" ${state.settings.saveVisionPhotoThumbnails ? 'checked' : ''} data-action="toggle-setting" data-key="saveVisionPhotoThumbnails" /><span class="ios-switch-track"></span></label>
+        </div>
+        ${meals.length ? '<button type="button" class="btn btn-sm btn-danger" data-action="clear-vision-memory">Очистить всю память блюд</button>' : ''}
+      </div>
+      <div class="stack-sm">
+        ${
+          meals.length
+            ? meals
+                .map(
+                  (m) => `
+                <div class="pmem-item-row">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                    ${m.thumbnailDataUrl ? `<img class="pmem-thumb" src="${escapeHTML(m.thumbnailDataUrl)}" alt="" />` : '<span class="profile-avatar-dot" style="background:var(--accent)">🍽</span>'}
+                    <div style="min-width:0">
+                      <div class="small bold" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(m.dishName)}</div>
+                      <div class="xs muted">${m.totalGrams || 300} г · Подтверждений: ${m.confirmCount || 1} · ${(m.ingredients || []).length} ингр.</div>
+                    </div>
+                  </div>
+                  <button type="button" class="icon-btn xs" data-action="delete-personal-meal" data-id="${escapeHTML(m.id)}" aria-label="Удалить">✕</button>
+                </div>`
+                )
+                .join('')
+            : '<div class="card small muted">Память пока пуста. Когда вы подтверждаете и сохраняете распознанное блюдо в дневник, оно автоматически появляется здесь.</div>'
+        }
+      </div>
+    `;
   } else if (modal === 'mealplan') {
     title = 'Автоматический рацион';
     const mp = ui.mealPlan;
@@ -2539,10 +2891,11 @@ export function renderActiveModal(ui, state, seed, { animateModal = true } = {})
         <div class="bold small">Офлайн-нейросеть распознавания еды (ONNX на устройстве)</div>
         <div class="xs muted">Модели кэшируются в IndexedDB (MobileCLIP-S0 21.8 МБ, ансамбль +127 МБ) и работают полностью без интернета.</div>
         <div class="row-between small"><span>Персонализация (память моих блюд)</span><label class="ios-switch"><input type="checkbox" ${s.allowVisionSelfLearning !== false ? 'checked' : ''} data-action="toggle-setting" data-key="allowVisionSelfLearning" /><span class="ios-switch-track"></span></label></div>
+        <div class="row-between small"><span>Сохранять мини-фото в память</span><label class="ios-switch"><input type="checkbox" ${s.saveVisionPhotoThumbnails ? 'checked' : ''} data-action="toggle-setting" data-key="saveVisionPhotoThumbnails" /><span class="ios-switch-track"></span></label></div>
         <div class="xs muted">Сохранено в кэше: ${ui.vision.engineStatus?.totalMB || 0} МБ • Личная память блюд: ${ui.vision.engineStatus?.memoryCount || 0}</div>
         <div class="grid-2">
           <button type="button" class="btn btn-sm btn-neutral" data-action="clear-vision-models">Очистить кэш моделей</button>
-          <button type="button" class="btn btn-sm btn-neutral" data-action="clear-vision-memory">Очистить память блюд</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-action="open-modal" data-modal="personal-memory">🧠 Память блюд</button>
         </div>
       </div>
       <div class="card stack-sm">

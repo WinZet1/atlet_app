@@ -4,9 +4,15 @@ struct AnatomicalMuscleMapView: View {
     enum DisplayMode {
         case exerciseFocus(primary: MuscleGroup, secondary: [MuscleGroup])
         case weeklyVolume(setsByMuscle: [MuscleGroup: Double], selectedMuscle: Binding<MuscleGroup?>)
+        case interactivePicker(selectedMuscle: Binding<MuscleGroup?>)
     }
 
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     let mode: DisplayMode
+    var gender: GenderOption = .male
+
     @State private var showBackSide = false
 
     private let frontMuscles: [MuscleGroup] = [
@@ -19,34 +25,64 @@ struct AnatomicalMuscleMapView: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Picker("Ракурс", selection: $showBackSide) {
+            Picker("Ракурс", selection: $showBackSide.animation(AtletAnimation.snappy(reduceMotion: reduceMotion))) {
                 Text("Спереди").tag(false)
                 Text("Сзади").tag(true)
             }
             .pickerStyle(.segmented)
+            .onChange(of: showBackSide) { _, _ in
+                HapticManager.shared.selection()
+            }
 
-            HStack(spacing: 16) {
-                bodyFigure
-                    .frame(width: 155, height: 245)
+            HStack(alignment: .center, spacing: 14) {
+                vectorAnatomyCanvas
+                    .frame(width: 158, height: 278)
 
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(showBackSide ? "Мышцы задней цепи" : "Мышцы передней цепи")
-                        .font(.caption.weight(.semibold))
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(showBackSide ? "Задняя цепь" : "Передняя цепь")
+                        .font(.caption.weight(.bold))
                         .foregroundStyle(Color.atletTextSecondary)
 
                     ForEach(showBackSide ? backMuscles : frontMuscles) { muscle in
                         muscleLegendRow(for: muscle)
+                    }
+
+                    if case .exerciseFocus = mode {
+                        Divider().padding(.vertical, 3)
+                        HStack(spacing: 10) {
+                            legendDot(title: "Основная", color: .atletMusclePrimary)
+                            legendDot(title: "Доп.", color: .atletMuscleSecondary)
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
 
             if case .weeklyVolume = mode {
-                Text("Карта показывает распределение выполненных подходов за последние 7 дней (основная группа = 1 подход, дополнительная = 0.5). Это объём стимула, а не точное измерение роста или восстановления.")
+                Text("Нажмите на мышцу или строку для фильтра. Основная группа = 1 подход, дополнительная = 0.5 за последние 7 дней.")
+                    .font(.caption2)
+                    .foregroundStyle(Color.atletTextSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if case .interactivePicker = mode {
+                Text("Нажмите на любую мышцу на схеме или в списке справа, чтобы отфильтровать упражнения.")
                     .font(.caption2)
                     .foregroundStyle(Color.atletTextSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+        }
+        .onAppear {
+            autoOrientToPrimaryMuscleIfNeeded()
+        }
+    }
+
+    private func legendDot(title: String, color: Color) -> some View {
+        HStack(spacing: 4) {
+            Circle()
+                .fill(color)
+                .frame(width: 8, height: 8)
+            Text(title)
+                .font(.caption2)
+                .foregroundStyle(Color.atletTextSecondary)
         }
     }
 
@@ -56,235 +92,163 @@ struct AnatomicalMuscleMapView: View {
         let isActive = isHighlighted(muscle)
 
         Button {
-            if case .weeklyVolume(_, let selectedBinding) = mode {
-                HapticManager.shared.selection()
-                selectedBinding.wrappedValue = (selectedBinding.wrappedValue == muscle) ? nil : muscle
-            }
+            toggleSelectedMuscle(muscle)
         } label: {
-            HStack(spacing: 8) {
+            HStack(spacing: 7) {
                 Circle()
                     .fill(color)
                     .frame(width: 10, height: 10)
+                    .overlay(Circle().strokeBorder(Color.black.opacity(0.12), lineWidth: 0.5))
                 Text(muscle.shortName)
                     .font(.caption.weight(isActive ? .semibold : .regular))
                     .foregroundStyle(isActive ? Color.atletTextPrimary : Color.atletTextSecondary)
-                Spacer()
+                    .lineLimit(1)
+                Spacer(minLength: 4)
                 if case .weeklyVolume(let setsMap, _) = mode {
                     let count = setsMap[muscle] ?? 0
                     Text(count > 0 ? String(format: "%.0f", count) : "0")
-                        .font(.caption.monospacedDigit())
+                        .font(.caption.weight(.semibold).monospacedDigit())
                         .foregroundStyle(count > 0 ? Color.atletTextPrimary : Color.atletTextSecondary)
                 }
             }
-            .padding(.vertical, 2)
+            .padding(.vertical, 3)
+            .padding(.horizontal, 6)
+            .background(isSelectedMuscle(muscle) ? Color.atletAccent.opacity(0.12) : Color.clear)
+            .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
         }
         .buttonStyle(.plain)
     }
 
-    private var bodyFigure: some View {
-        GeometryReader { geo in
-            let w = geo.size.width
-            let h = geo.size.height
+    private var vectorAnatomyCanvas: some View {
+        let atlas = AnatomyAtlasLoader.shared.atlas(gender: gender, isBack: showBackSide)
+        let isDark = colorScheme == .dark
 
-            ZStack {
-                // Base silhouette
-                Circle()
-                    .fill(Color.atletSecondarySurface)
-                    .frame(width: w * 0.22, height: w * 0.22)
-                    .position(x: w * 0.5, y: h * 0.08)
+        return GeometryReader { geo in
+            Canvas { context, size in
+                guard let atlas else { return }
+                var cgTransform = fitTransform(viewBox: atlas.viewBox, in: size)
 
-                // Neck & torso outline
-                RoundedRectangle(cornerRadius: 18)
-                    .fill(Color.atletSecondarySurface)
-                    .frame(width: w * 0.42, height: h * 0.36)
-                    .position(x: w * 0.5, y: h * 0.34)
+                // 1. Subtle anatomical body outline & neutral silhouette
+                if let outline = atlas.outlinePath.copy(using: &cgTransform) {
+                    let baseFill = isDark
+                        ? Color(red: 0.17, green: 0.19, blue: 0.24)
+                        : Color(red: 0.89, green: 0.91, blue: 0.94)
+                    let borderColor = isDark
+                        ? Color.white.opacity(0.14)
+                        : Color.black.opacity(0.14)
+                    context.fill(Path(outline), with: .color(baseFill))
+                    context.stroke(Path(outline), with: .color(borderColor), lineWidth: 1.0)
+                }
 
-                // Pelvis
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color.atletSecondarySurface)
-                    .frame(width: w * 0.36, height: h * 0.11)
-                    .position(x: w * 0.5, y: h * 0.53)
+                // 2. Neutral layers (skin, tendon, stabilizer, hair)
+                for layer in atlas.neutralLayers {
+                    guard let cg = layer.path.copy(using: &cgTransform) else { continue }
+                    let fill: Color
+                    switch layer.role {
+                    case "hair":
+                        fill = isDark ? Color(white: 0.28) : Color(white: 0.72)
+                    case "tendon":
+                        fill = isDark ? Color.white.opacity(0.13) : Color.black.opacity(0.08)
+                    case "stabilizer":
+                        fill = isDark ? Color.white.opacity(0.09) : Color.black.opacity(0.05)
+                    default:
+                        fill = isDark ? Color(red: 0.22, green: 0.24, blue: 0.30) : Color(red: 0.94, green: 0.95, blue: 0.97)
+                    }
+                    context.fill(Path(cg), with: .color(fill))
+                }
 
-                if !showBackSide {
-                    frontMuscleOverlays(w: w, h: h)
-                } else {
-                    backMuscleOverlays(w: w, h: h)
+                // 3. All muscle groups in anatomical layer order
+                let muscleBorder = isDark ? Color.black.opacity(0.35) : Color.white.opacity(0.65)
+                let sortedKeys = atlas.muscles.keys.sorted { $0.rawValue < $1.rawValue }
+                for muscle in sortedKeys {
+                    guard let shapes = atlas.muscles[muscle] else { continue }
+                    let color = fillColor(for: muscle)
+                    for shape in shapes {
+                        guard let transformed = shape.path.copy(using: &cgTransform) else { continue }
+                        context.drawLayer { layerCtx in
+                            if let clipRaw = shape.clipPolygon,
+                               let clipTransformed = clipRaw.copy(using: &cgTransform) {
+                                layerCtx.clip(to: Path(clipTransformed))
+                            }
+                            let p = Path(transformed)
+                            layerCtx.fill(p, with: .color(color))
+                            layerCtx.stroke(p, with: .color(muscleBorder), lineWidth: 0.75)
+                        }
+                    }
+                }
+            }
+            .contentShape(Rectangle())
+            .onTapGesture { location in
+                guard let atlas else { return }
+                let hitMuscle = hitTestMuscle(at: location, in: geo.size, atlas: atlas)
+                if let hitMuscle {
+                    toggleSelectedMuscle(hitMuscle)
                 }
             }
         }
     }
 
-    @ViewBuilder
-    private func frontMuscleOverlays(w: CGFloat, h: CGFloat) -> some View {
-        // Shoulders (Front & Side Delts)
-        Group {
-            Capsule()
-                .fill(fillColor(for: .frontDelts))
-                .frame(width: w * 0.13, height: h * 0.08)
-                .position(x: w * 0.24, y: h * 0.21)
-            Capsule()
-                .fill(fillColor(for: .frontDelts))
-                .frame(width: w * 0.13, height: h * 0.08)
-                .position(x: w * 0.76, y: h * 0.21)
-
-            Capsule()
-                .fill(fillColor(for: .sideDelts))
-                .frame(width: w * 0.08, height: h * 0.07)
-                .position(x: w * 0.18, y: h * 0.22)
-            Capsule()
-                .fill(fillColor(for: .sideDelts))
-                .frame(width: w * 0.08, height: h * 0.07)
-                .position(x: w * 0.82, y: h * 0.22)
+    private func fitTransform(viewBox: CGRect, in size: CGSize) -> CGAffineTransform {
+        guard viewBox.width > 0, viewBox.height > 0, size.width > 0, size.height > 0 else {
+            return .identity
         }
+        let scaleX = size.width / viewBox.width
+        let scaleY = size.height / viewBox.height
+        let scale = min(scaleX, scaleY)
+        let renderedW = viewBox.width * scale
+        let renderedH = viewBox.height * scale
+        let dx = (size.width - renderedW) / 2.0 - viewBox.minX * scale
+        let dy = (size.height - renderedH) / 2.0 - viewBox.minY * scale
+        return CGAffineTransform(translationX: dx, y: dy).scaledBy(x: scale, y: scale)
+    }
 
-        // Chest
-        HStack(spacing: 3) {
-            RoundedRectangle(cornerRadius: 6)
-                .fill(fillColor(for: .chest))
-                .frame(width: w * 0.17, height: h * 0.10)
-            RoundedRectangle(cornerRadius: 6)
-                .fill(fillColor(for: .chest))
-                .frame(width: w * 0.17, height: h * 0.10)
+    private func hitTestMuscle(at point: CGPoint, in size: CGSize, atlas: AnatomySideAtlas) -> MuscleGroup? {
+        let t = fitTransform(viewBox: atlas.viewBox, in: size)
+        let inverted = t.inverted()
+        let svgPt = point.applying(inverted)
+
+        for (muscle, shapes) in atlas.muscles {
+            for shape in shapes {
+                if let clip = shape.clipPolygon, !clip.contains(svgPt) {
+                    continue
+                }
+                if shape.path.contains(svgPt) {
+                    return muscle
+                }
+            }
         }
-        .position(x: w * 0.5, y: h * 0.24)
+        return nil
+    }
 
-        // Abs & Core
-        RoundedRectangle(cornerRadius: 6)
-            .fill(fillColor(for: .abs))
-            .frame(width: w * 0.17, height: h * 0.16)
-            .position(x: w * 0.5, y: h * 0.39)
-
-        Group {
-            RoundedRectangle(cornerRadius: 4)
-                .fill(fillColor(for: .core))
-                .frame(width: w * 0.07, height: h * 0.15)
-                .position(x: w * 0.36, y: h * 0.40)
-            RoundedRectangle(cornerRadius: 4)
-                .fill(fillColor(for: .core))
-                .frame(width: w * 0.07, height: h * 0.15)
-                .position(x: w * 0.64, y: h * 0.40)
-        }
-
-        // Biceps & Forearms
-        Group {
-            Capsule()
-                .fill(fillColor(for: .biceps))
-                .frame(width: w * 0.09, height: h * 0.11)
-                .position(x: w * 0.20, y: h * 0.31)
-            Capsule()
-                .fill(fillColor(for: .biceps))
-                .frame(width: w * 0.09, height: h * 0.11)
-                .position(x: w * 0.80, y: h * 0.31)
-
-            Capsule()
-                .fill(fillColor(for: .forearms))
-                .frame(width: w * 0.075, height: h * 0.11)
-                .position(x: w * 0.17, y: h * 0.44)
-            Capsule()
-                .fill(fillColor(for: .forearms))
-                .frame(width: w * 0.075, height: h * 0.11)
-                .position(x: w * 0.83, y: h * 0.44)
-        }
-
-        // Quads & Calves front silhouette
-        Group {
-            Capsule()
-                .fill(fillColor(for: .quads))
-                .frame(width: w * 0.15, height: h * 0.22)
-                .position(x: w * 0.40, y: h * 0.67)
-            Capsule()
-                .fill(fillColor(for: .quads))
-                .frame(width: w * 0.15, height: h * 0.22)
-                .position(x: w * 0.60, y: h * 0.67)
-
-            Capsule()
-                .fill(Color.atletSecondarySurface)
-                .frame(width: w * 0.10, height: h * 0.16)
-                .position(x: w * 0.40, y: h * 0.88)
-            Capsule()
-                .fill(Color.atletSecondarySurface)
-                .frame(width: w * 0.10, height: h * 0.16)
-                .position(x: w * 0.60, y: h * 0.88)
+    private func autoOrientToPrimaryMuscleIfNeeded() {
+        if case .exerciseFocus(let primary, _) = mode {
+            if backMuscles.contains(primary) && !frontMuscles.contains(primary) {
+                showBackSide = true
+            }
         }
     }
 
-    @ViewBuilder
-    private func backMuscleOverlays(w: CGFloat, h: CGFloat) -> some View {
-        // Upper Back / Traps
-        RoundedRectangle(cornerRadius: 8)
-            .fill(fillColor(for: .upperBack))
-            .frame(width: w * 0.26, height: h * 0.13)
-            .position(x: w * 0.5, y: h * 0.23)
-
-        // Rear Delts
-        Group {
-            Capsule()
-                .fill(fillColor(for: .rearDelts))
-                .frame(width: w * 0.11, height: h * 0.07)
-                .position(x: w * 0.23, y: h * 0.21)
-            Capsule()
-                .fill(fillColor(for: .rearDelts))
-                .frame(width: w * 0.11, height: h * 0.07)
-                .position(x: w * 0.77, y: h * 0.21)
+    private func toggleSelectedMuscle(_ muscle: MuscleGroup) {
+        switch mode {
+        case .weeklyVolume(_, let selectedBinding):
+            HapticManager.shared.selection()
+            selectedBinding.wrappedValue = (selectedBinding.wrappedValue == muscle) ? nil : muscle
+        case .interactivePicker(let selectedBinding):
+            HapticManager.shared.selection()
+            selectedBinding.wrappedValue = (selectedBinding.wrappedValue == muscle) ? nil : muscle
+        case .exerciseFocus:
+            break
         }
+    }
 
-        // Lats
-        Group {
-            RoundedRectangle(cornerRadius: 6)
-                .fill(fillColor(for: .lats))
-                .frame(width: w * 0.14, height: h * 0.15)
-                .position(x: w * 0.37, y: h * 0.33)
-            RoundedRectangle(cornerRadius: 6)
-                .fill(fillColor(for: .lats))
-                .frame(width: w * 0.14, height: h * 0.15)
-                .position(x: w * 0.63, y: h * 0.33)
-        }
-
-        // Triceps
-        Group {
-            Capsule()
-                .fill(fillColor(for: .triceps))
-                .frame(width: w * 0.09, height: h * 0.12)
-                .position(x: w * 0.20, y: h * 0.32)
-            Capsule()
-                .fill(fillColor(for: .triceps))
-                .frame(width: w * 0.09, height: h * 0.12)
-                .position(x: w * 0.80, y: h * 0.32)
-        }
-
-        // Glutes
-        HStack(spacing: 4) {
-            RoundedRectangle(cornerRadius: 10)
-                .fill(fillColor(for: .glutes))
-                .frame(width: w * 0.17, height: h * 0.11)
-            RoundedRectangle(cornerRadius: 10)
-                .fill(fillColor(for: .glutes))
-                .frame(width: w * 0.17, height: h * 0.11)
-        }
-        .position(x: w * 0.5, y: h * 0.54)
-
-        // Hamstrings
-        Group {
-            Capsule()
-                .fill(fillColor(for: .hamstrings))
-                .frame(width: w * 0.14, height: h * 0.18)
-                .position(x: w * 0.40, y: h * 0.70)
-            Capsule()
-                .fill(fillColor(for: .hamstrings))
-                .frame(width: w * 0.14, height: h * 0.18)
-                .position(x: w * 0.60, y: h * 0.70)
-        }
-
-        // Calves
-        Group {
-            Capsule()
-                .fill(fillColor(for: .calves))
-                .frame(width: w * 0.10, height: h * 0.15)
-                .position(x: w * 0.40, y: h * 0.88)
-            Capsule()
-                .fill(fillColor(for: .calves))
-                .frame(width: w * 0.10, height: h * 0.15)
-                .position(x: w * 0.60, y: h * 0.88)
+    private func isSelectedMuscle(_ muscle: MuscleGroup) -> Bool {
+        switch mode {
+        case .weeklyVolume(_, let selected):
+            return selected.wrappedValue == muscle
+        case .interactivePicker(let selected):
+            return selected.wrappedValue == muscle
+        case .exerciseFocus:
+            return false
         }
     }
 
@@ -292,29 +256,42 @@ struct AnatomicalMuscleMapView: View {
         switch mode {
         case .exerciseFocus(let primary, let secondary):
             return muscle == primary || secondary.contains(muscle)
-        case .weeklyVolume(let setsMap, _):
-            return (setsMap[muscle] ?? 0) > 0
+        case .weeklyVolume(let setsMap, let selected):
+            return (setsMap[muscle] ?? 0) > 0 || selected.wrappedValue == muscle
+        case .interactivePicker(let selected):
+            return selected.wrappedValue == muscle
         }
     }
 
     private func fillColor(for muscle: MuscleGroup) -> Color {
+        let inactiveFill = colorScheme == .dark
+            ? Color(red: 0.25, green: 0.28, blue: 0.35)
+            : Color(red: 0.78, green: 0.81, blue: 0.86)
+
         switch mode {
         case .exerciseFocus(let primary, let secondary):
             if muscle == primary {
-                return .atletAccent
+                return .atletMusclePrimary
             } else if secondary.contains(muscle) {
-                return .atletWarning.opacity(0.75)
+                return .atletMuscleSecondary.opacity(0.82)
             } else {
-                return Color.atletSecondarySurface.opacity(0.95)
+                return inactiveFill
             }
         case .weeklyVolume(let setsMap, let selected):
             let sets = setsMap[muscle] ?? 0
-            let isSelected = selected.wrappedValue == muscle
-            if sets <= 0 {
-                return isSelected ? Color.atletInfo.opacity(0.45) : Color.atletSecondarySurface
+            if selected.wrappedValue == muscle {
+                return .atletInfo
             }
-            let intensity = min(1.0, max(0.28, sets / 14.0))
-            return isSelected ? Color.atletInfo : Color.atletAccent.opacity(intensity)
+            if sets <= 0 {
+                return inactiveFill
+            }
+            let intensity = min(1.0, max(0.32, sets / 14.0))
+            return Color.atletMusclePrimary.opacity(intensity)
+        case .interactivePicker(let selected):
+            if selected.wrappedValue == muscle {
+                return .atletMusclePrimary
+            }
+            return inactiveFill
         }
     }
 }

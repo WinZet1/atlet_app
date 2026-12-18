@@ -47,10 +47,13 @@ import {
 import {
   FoodVisionClient,
   LocalTextMealParser,
+  PantryRecipeMatcher,
+  SmartRecipeAdvisor,
   VerifiedNutritionResolver,
   buildExtraIngredientFromHint,
   calculateWithUncertainty,
   compressImageFile,
+  parseStepTimerMinutes,
   reconcileWeightsToTotal
 } from './foodVision.js';
 import {
@@ -63,6 +66,8 @@ import {
 } from './localVisionEngine.js';
 import {
   clearPersonalMemory,
+  deletePersonalMeal,
+  getAllPersonalMeals,
   saveConfirmedMealEmbedding
 } from './visionStorage.js';
 
@@ -117,6 +122,8 @@ const ui = {
     mimeType: 'image/jpeg',
     sideImageDataUrl: '',
     sideBase64: '',
+    side2ImageDataUrl: '',
+    side2Base64: '',
     totalGrams: 300,
     cookingMethod: 'unknown',
     notes: '',
@@ -125,6 +132,10 @@ const ui = {
     error: '',
     dishName: '',
     confidence: 0,
+    modelsAgree: true,
+    needsConfirmation: false,
+    uncertaintyReason: '',
+    dualCandidates: [],
     isBlurry: false,
     unreadableReason: '',
     quality: null,
@@ -169,6 +180,9 @@ const ui = {
   selectedCalDate: null,
   analyticsExerciseId: '',
   mealPlan: { weekly: false, leftovers: '', days: [] },
+  cooking: { recipeId: null, stepIdx: 0, servings: 1, timerTotalSec: 0, timerLeftSec: 0, timerRunning: false },
+  advisorHistory: [],
+  personalMeals: [],
   protectionStatus: null,
   profilesList: null,
   profileSnapshots: [],
@@ -210,7 +224,80 @@ const ui = {
 };
 
 let cameraStream = null;
+let cookTimerInterval = null;
 let prevTab = null;
+
+function clearCookingTimer() {
+  if (cookTimerInterval) {
+    clearInterval(cookTimerInterval);
+    cookTimerInterval = null;
+  }
+  if (ui?.cooking) ui.cooking.timerRunning = false;
+}
+
+function playCookDoneChime() {
+  try { navigator.vibrate?.([120, 80, 120]); } catch {}
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 880;
+      gain.gain.value = 0.08;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      setTimeout(() => { osc.stop(); ctx.close().catch(() => {}); }, 280);
+    }
+  } catch {}
+}
+
+function startCookingTimerInterval() {
+  clearCookingTimer();
+  ui.cooking.timerRunning = true;
+  cookTimerInterval = setInterval(() => {
+    if (!ui.cooking.timerRunning || ui.modal !== 'cooking-mode') {
+      clearCookingTimer();
+      return;
+    }
+    ui.cooking.timerLeftSec = Math.max(0, (ui.cooking.timerLeftSec || 0) - 1);
+    if (ui.cooking.timerLeftSec <= 0) {
+      clearCookingTimer();
+      playCookDoneChime();
+      toast('Таймер шага завершён!');
+    }
+    if (ui.modal === 'cooking-mode') rerender({ scope: 'modal' });
+  }, 1000);
+}
+
+function recordRecentCooked(recipeId) {
+  if (!recipeId) return;
+  const list = (state.recentCookedRecipes || []).filter((x) => x.recipeId !== recipeId);
+  list.unshift({ recipeId, cookedAt: new Date().toISOString() });
+  state.recentCookedRecipes = list.slice(0, 12);
+}
+
+async function createMiniThumbDataUrl(dataUrl) {
+  try {
+    const im = await new Promise((resolve, reject) => {
+      const i = new Image();
+      i.onload = () => resolve(i);
+      i.onerror = reject;
+      i.src = dataUrl;
+    });
+    const maxS = 144;
+    const sc = Math.min(1, maxS / Math.max(im.width || 1, im.height || 1));
+    const c = document.createElement('canvas');
+    c.width = Math.max(16, Math.round((im.width || 1) * sc));
+    c.height = Math.max(16, Math.round((im.height || 1) * sc));
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.65);
+  } catch {
+    return '';
+  }
+}
 let prevModal = null;
 let loadMoreObserver = null;
 let searchInputTimer = null;
@@ -474,6 +561,7 @@ document.addEventListener('click', async (e) => {
   const backdrop = e.target.closest('[data-modal-backdrop]');
   if (backdrop && e.target === backdrop) {
     stopCamera();
+    clearCookingTimer();
     ui.modal = null;
     rerender({ scope: 'modal' });
     return;
@@ -605,6 +693,12 @@ document.addEventListener('click', async (e) => {
     if (ui.modal === 'settings' || ui.modal === 'food-vision') {
       getEngineStatus().then((st) => { ui.vision.engineStatus = st; if (ui.modal === 'settings' || ui.modal === 'food-vision') rerender({ scope: 'modal' }); }).catch(() => {});
     }
+    if (ui.modal === 'personal-memory') {
+      getAllPersonalMeals().then((list) => {
+        ui.personalMeals = list.slice().sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+        if (ui.modal === 'personal-memory') rerender({ scope: 'modal' });
+      }).catch(() => {});
+    }
     if (ui.modal === 'profiles' || ui.modal === 'profile-sync' || ui.modal === 'settings') {
       refreshProfileMeta({ renderScope: 'modal' });
     }
@@ -612,6 +706,7 @@ document.addEventListener('click', async (e) => {
   }
   if (act === 'close-modal') {
     stopCamera();
+    clearCookingTimer();
     ui.modal = null;
     rerender({ scope: 'modal' });
     return;
@@ -1114,8 +1209,43 @@ document.addEventListener('click', async (e) => {
     rerender({ scope: 'modal' });
     return;
   }
+  if (act === 'vision-clear-side2-photo') {
+    ui.vision.side2ImageDataUrl = '';
+    ui.vision.side2Base64 = '';
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'delete-personal-meal') {
+    await deletePersonalMeal(el.dataset.id);
+    ui.personalMeals = (ui.personalMeals || []).filter((x) => x.id !== el.dataset.id);
+    ui.vision.engineStatus = await getEngineStatus().catch(() => ui.vision.engineStatus);
+    toast('Запись удалена из личной памяти');
+    rerender({ scope: 'modal' });
+    return;
+  }
   if (act === 'vision-select-seg') {
     ui.vision.selectedSegIdx = Number(el.dataset.idx) || 0;
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'vision-pick-calibrated') {
+    const cid = el.dataset.cid;
+    if (!cid) return;
+    const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+    const sw = await resolveTaxonomySwap({ classId: cid, grams: ui.vision.totalGrams || 300, segIdx: 0, allFoods });
+    if (!sw) return;
+    ui.vision.dishName = sw.tax.nameRu;
+    ui.vision.needsConfirmation = false;
+    ui.vision.confidence = Math.max(ui.vision.confidence || 0.7, 0.85);
+    if (ui.vision.segments?.length === 1) {
+      ui.vision.segments[0].classId = cid;
+      ui.vision.segments[0].nameRu = sw.tax.nameRu;
+      ui.vision.ingredients = [sw.ingredient];
+    } else if (ui.vision.segments?.length) {
+      ui.vision.segments[0].classId = cid;
+      ui.vision.segments[0].nameRu = sw.tax.nameRu;
+    }
+    toast(`Подтверждено: ${sw.tax.nameRu}`);
     rerender({ scope: 'modal' });
     return;
   }
@@ -1139,12 +1269,135 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (act === 'open-fridge-recipes') {
-    ui.recCat = '';
-    ui.recSearch = '';
-    ui.recLimit = 36;
-    ui.modal = 'recipes';
+    ui.modal = 'fridge';
     rerender({ scope: 'modal' });
-    setTimeout(() => document.querySelector('[data-ui-input="recFridge"]')?.focus(), 60);
+    return;
+  }
+  if (act === 'fridge-add-item') {
+    const nameEl = document.getElementById('fridge-item-name');
+    const gramsEl = document.getElementById('fridge-item-grams');
+    const name = nameEl?.value.trim();
+    if (!name) { toast('Введите название продукта'); return; }
+    const grams = Math.max(10, Number(gramsEl?.value) || 200);
+    const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+    const hit = allFoods.find((f) => f.name.toLowerCase() === name.toLowerCase()) || allFoods.find((f) => f.name.toLowerCase().includes(name.toLowerCase()));
+    state.fridgeItems = state.fridgeItems || [];
+    state.fridgeItems.unshift({
+      id: uid('fr'),
+      name: hit?.name || name,
+      foodId: hit?.id || null,
+      grams,
+      addedAt: new Date().toISOString()
+    });
+    save();
+    toast(`Добавлено в холодильник: ${hit?.name || name}`);
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'fridge-quick-add') {
+    const name = el.dataset.val;
+    if (!name) return;
+    state.fridgeItems = state.fridgeItems || [];
+    if (!state.fridgeItems.some((x) => x.name.toLowerCase() === name.toLowerCase())) {
+      state.fridgeItems.unshift({ id: uid('fr'), name, foodId: null, grams: 300, addedAt: new Date().toISOString() });
+      save();
+    }
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'fridge-remove-item') {
+    state.fridgeItems = (state.fridgeItems || []).filter((x) => x.id !== el.dataset.id);
+    save();
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'fridge-add-exclude') {
+    const inp = document.getElementById('fridge-exclude-input');
+    const val = inp?.value.trim();
+    if (!val) return;
+    state.excludedIngredients = state.excludedIngredients || [];
+    if (!state.excludedIngredients.some((x) => x.toLowerCase() === val.toLowerCase())) {
+      state.excludedIngredients.push(val);
+      save();
+    }
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'fridge-remove-exclude') {
+    const idx = Number(el.dataset.idx);
+    if (Array.isArray(state.excludedIngredients)) {
+      state.excludedIngredients.splice(idx, 1);
+      save();
+    }
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'fridge-add-missing-shopping') {
+    const allRecipes = [...(state.customRecipes || []), ...seed.recipes];
+    const r = allRecipes.find((x) => x.id === el.dataset.id);
+    if (!r) return;
+    const pantryText = (state.fridgeItems || []).map((x) => x.name).join(', ');
+    const groups = PantryRecipeMatcher.parsePantry(pantryText);
+    const exGroups = (state.excludedIngredients || []).map((x) => [x.toLowerCase()]);
+    const m = PantryRecipeMatcher.matchRecipe(r, groups, exGroups);
+    const existing = new Set((state.shoppingList || []).map((x) => x.name));
+    let added = 0;
+    for (const ing of m.missingIngredients || []) {
+      if (!existing.has(ing.foodName)) {
+        state.shoppingList.push({ id: uid('sh'), name: ing.foodName, grams: ing.grams, checked: false });
+        existing.add(ing.foodName);
+        added += 1;
+      }
+    }
+    save();
+    toast(added ? `Добавлено в покупки: ${added} поз.` : 'Недостающие продукты уже в списке покупок');
+    rerender();
+    return;
+  }
+  if (act === 'advisor-quick' || act === 'advisor-send') {
+    const q = act === 'advisor-quick' ? el.dataset.q : document.getElementById('advisor-input')?.value.trim();
+    if (!q) { toast('Введите вопрос или список продуктов'); return; }
+    const allRecipes = [...(state.customRecipes || []), ...seed.recipes];
+    const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+    const res = SmartRecipeAdvisor.answerQuery({
+      query: q,
+      recipes: allRecipes,
+      foods: allFoods,
+      profile: state.profile,
+      fridgeItems: state.fridgeItems || [],
+      excludedIngredients: state.excludedIngredients || []
+    });
+    ui.advisorHistory.push({ id: uid('advu'), isUser: true, text: q });
+    ui.advisorHistory.push({
+      id: uid('adva'),
+      isUser: false,
+      text: res.replyText,
+      recipes: res.matchedRecipes,
+      composedRecipe: res.composedRecipe,
+      needsWeeklyRedirect: res.needsWeeklyRedirect
+    });
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'advisor-open-week-plan') {
+    ui.mealPlan.weekly = true;
+    ui.modal = 'mealplan';
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'advisor-save-composed') {
+    const msg = (ui.advisorHistory || []).find((m) => m.id === el.dataset.msgId);
+    if (!msg?.composedRecipe) return;
+    const rec = msg.composedRecipe;
+    if (!state.customRecipes.some((x) => x.id === rec.id)) {
+      state.customRecipes.unshift(rec);
+      save();
+    }
+    ui.detailId = rec.id;
+    ui.recipeServings = 1;
+    ui.modal = 'recipe-detail';
+    toast(`Рецепт «${rec.name}» сохранён`);
+    rerender({ scope: 'modal' });
     return;
   }
   if (act === 'open-recipe-cat') {
@@ -1246,7 +1499,7 @@ document.addEventListener('click', async (e) => {
     try {
       const resp = await analyzeFoodPhotoLocal({
         imageDataUrl: v.imageDataUrl,
-        sideImageDataUrl: v.sideImageDataUrl,
+        sideImageDataUrls: [v.sideImageDataUrl, v.side2ImageDataUrl].filter(Boolean),
         totalGrams: v.totalGrams,
         cookingMethodHint: v.cookingMethod,
         allFoods,
@@ -1259,6 +1512,10 @@ document.addEventListener('click', async (e) => {
       });
       v.dishName = resp.dishName || 'Распознанное блюдо';
       v.confidence = Number(resp.confidence) || 0.7;
+      v.modelsAgree = resp.modelsAgree !== false;
+      v.needsConfirmation = Boolean(resp.needsConfirmation);
+      v.uncertaintyReason = resp.uncertaintyReason || '';
+      v.dualCandidates = Array.isArray(resp.dualCandidates) ? resp.dualCandidates : [];
       v.quality = resp.quality || null;
       v.isBlurry = Boolean(resp.isBlurryOrUnreadable);
       v.unreadableReason = resp.unreadableReason || '';
@@ -1272,7 +1529,7 @@ document.addEventListener('click', async (e) => {
       v.clarifyingQuestions = Array.isArray(resp.clarifyingQuestions) ? resp.clarifyingQuestions : [];
       if (resp.cookingMethod && v.cookingMethod === 'unknown') v.cookingMethod = resp.cookingMethod;
       v.ingredients = resp.ingredients || [];
-      v.lowConfidenceCloudHint = mode !== 'offline' && v.confidence < 0.62;
+      v.lowConfidenceCloudHint = mode !== 'offline' && (v.confidence < 0.65 || v.needsConfirmation);
       v.engineStatus = await getEngineStatus().catch(() => v.engineStatus);
     } catch (err) {
       v.error = err?.message || 'Ошибка локального ИИ распознавания';
@@ -1297,7 +1554,10 @@ document.addEventListener('click', async (e) => {
           totalGrams: v.totalGrams,
           cookingMethodHint: v.cookingMethod,
           notes: v.notes,
-          isMinor: Number(state.profile.age) < 18
+          isMinor: Number(state.profile.age) < 18,
+          localHypothesis: v.dishName
+            ? { dishName: v.dishName, confidence: v.confidence, alternatives: v.alternatives || [] }
+            : null
         },
         state.settings
       );
@@ -1405,19 +1665,22 @@ document.addEventListener('click', async (e) => {
       fiber: calc.fiber
     });
     if (state.settings.allowVisionSelfLearning !== false && v.fullEmbedding) {
-      saveConfirmedMealEmbedding({
-        embedding: v.fullEmbedding,
-        dishName: v.dishName || 'Блюдо',
-        ingredients: v.ingredients,
-        segments: v.segments,
-        cookingMethod: v.cookingMethod,
-        totalGrams: calc.totalGrams,
-        sharpness: v.quality?.sharpness ?? 20
-      })
-        .then(async () => {
-          ui.vision.engineStatus = await getEngineStatus().catch(() => ui.vision.engineStatus);
-        })
-        .catch(() => {});
+      (async () => {
+        const thumb = state.settings.saveVisionPhotoThumbnails && v.imageDataUrl
+          ? await createMiniThumbDataUrl(v.imageDataUrl)
+          : '';
+        await saveConfirmedMealEmbedding({
+          embedding: v.fullEmbedding,
+          dishName: v.dishName || 'Блюдо',
+          ingredients: v.ingredients,
+          segments: v.segments,
+          cookingMethod: v.cookingMethod,
+          totalGrams: calc.totalGrams,
+          sharpness: v.quality?.sharpness ?? 20,
+          thumbnailDataUrl: thumb
+        });
+        ui.vision.engineStatus = await getEngineStatus().catch(() => ui.vision.engineStatus);
+      })().catch(() => {});
     }
     save();
     toast('Блюдо добавлено в дневник');
@@ -1722,9 +1985,115 @@ document.addEventListener('click', async (e) => {
       carbs: Math.round(r.carbsPerServing * s * 10) / 10,
       fiber: Math.round(r.fiberPerServing * s * 10) / 10
     });
+    recordRecentCooked(r.id);
     save();
     toast('Рецепт добавлен в дневник');
     ui.modal = null;
+    rerender();
+    return;
+  }
+  if (act === 'recipe-to-shopping') {
+    const allRecipes = [...(state.customRecipes || []), ...seed.recipes];
+    const r = allRecipes.find((x) => x.id === el.dataset.id);
+    if (!r) return;
+    const s = ui.recipeServings || 1;
+    const factor = s / Math.max(1, r.servings);
+    const existing = new Set((state.shoppingList || []).map((x) => x.name));
+    let added = 0;
+    for (const ing of r.ingredients || []) {
+      if (!existing.has(ing.foodName)) {
+        state.shoppingList.push({ id: uid('sh'), name: ing.foodName, grams: Math.round(ing.grams * factor), checked: false });
+        existing.add(ing.foodName);
+        added += 1;
+      }
+    }
+    save();
+    toast(added ? `Добавлено в покупки: ${added} поз.` : 'Ингредиенты уже в списке покупок');
+    rerender();
+    return;
+  }
+  if (act === 'start-cooking-mode') {
+    clearCookingTimer();
+    ui.cooking = {
+      recipeId: el.dataset.id,
+      stepIdx: 0,
+      servings: ui.recipeServings || 1,
+      timerTotalSec: 0,
+      timerLeftSec: 0,
+      timerRunning: false
+    };
+    ui.modal = 'cooking-mode';
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'cook-step-prev') {
+    clearCookingTimer();
+    ui.cooking.stepIdx = Math.max(0, (ui.cooking.stepIdx || 0) - 1);
+    ui.cooking.timerLeftSec = 0;
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'cook-step-next') {
+    clearCookingTimer();
+    ui.cooking.stepIdx = (ui.cooking.stepIdx || 0) + 1;
+    ui.cooking.timerLeftSec = 0;
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'cook-timer-start') {
+    if (!ui.cooking.timerLeftSec) {
+      const mins = Math.max(1, Number(el.dataset.mins) || 5);
+      ui.cooking.timerTotalSec = mins * 60;
+      ui.cooking.timerLeftSec = mins * 60;
+    }
+    startCookingTimerInterval();
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'cook-timer-pause') {
+    clearCookingTimer();
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'cook-timer-reset') {
+    clearCookingTimer();
+    ui.cooking.timerLeftSec = 0;
+    ui.cooking.timerTotalSec = 0;
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'cook-timer-add') {
+    const secs = Number(el.dataset.secs) || 60;
+    ui.cooking.timerLeftSec = (ui.cooking.timerLeftSec || 0) + secs;
+    ui.cooking.timerTotalSec = Math.max(ui.cooking.timerTotalSec || 0, ui.cooking.timerLeftSec);
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'finish-cooking-log') {
+    clearCookingTimer();
+    const allRecipes = [...(state.customRecipes || []), ...seed.recipes];
+    const r = allRecipes.find((x) => x.id === ui.cooking?.recipeId);
+    if (!r) return;
+    const s = ui.cooking.servings || 1;
+    const factor = s / Math.max(1, r.servings);
+    state.nutritionEntries.push({
+      id: uid('ne'),
+      dateDayKey: ui.diaryDateKey,
+      loggedAt: new Date().toISOString(),
+      mealSlot: 'lunch',
+      itemName: r.name,
+      recipeId: r.id,
+      grams: Math.round(r.ingredients.reduce((a, i) => a + i.grams * factor, 0)),
+      kcal: Math.round(r.kcalPerServing * s * 10) / 10,
+      protein: Math.round(r.proteinPerServing * s * 10) / 10,
+      fat: Math.round(r.fatPerServing * s * 10) / 10,
+      carbs: Math.round(r.carbsPerServing * s * 10) / 10,
+      fiber: Math.round(r.fiberPerServing * s * 10) / 10
+    });
+    recordRecentCooked(r.id);
+    save();
+    ui.modal = null;
+    toast(`Приготовлено: «${r.name}» добавлено в дневник`);
     rerender();
     return;
   }
@@ -2210,6 +2579,46 @@ document.addEventListener('change', async (e) => {
       rerender({ scope: 'modal' });
     } catch (err) {
       toast(err.message || 'Не удалось обработать 2-е фото');
+    }
+    return;
+  }
+  if (el.dataset.action === 'vision-side2-photo-file' && el.files?.[0]) {
+    try {
+      const comp = await compressImageFile(el.files[0], { maxSide: 640, quality: 0.80 });
+      ui.vision.side2ImageDataUrl = comp.dataUrl;
+      ui.vision.side2Base64 = comp.base64;
+      rerender({ scope: 'modal' });
+    } catch (err) {
+      toast(err.message || 'Не удалось обработать 3-е фото');
+    }
+    return;
+  }
+  if (el.dataset.action === 'fridge-photo-file' && el.files?.[0]) {
+    try {
+      toast('Распознаём продукты на фото…');
+      const comp = await compressImageFile(el.files[0], { maxSide: 800, quality: 0.80 });
+      const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+      const resp = await analyzeFoodPhotoLocal({
+        imageDataUrl: comp.dataUrl,
+        totalGrams: 400,
+        allFoods,
+        mode: state.settings.visionMode || 'offline',
+        allowSelfLearning: false
+      });
+      state.fridgeItems = state.fridgeItems || [];
+      let added = 0;
+      for (const ing of resp.ingredients || []) {
+        const nm = ing.matchedFoodName || ing.nameRu;
+        if (nm && !state.fridgeItems.some((x) => x.name.toLowerCase() === nm.toLowerCase())) {
+          state.fridgeItems.unshift({ id: uid('fr'), name: nm, foodId: ing.matchedFoodId || null, grams: ing.grams || 200, addedAt: new Date().toISOString() });
+          added += 1;
+        }
+      }
+      save();
+      toast(added ? `Добавлено в холодильник по фото: ${added}` : 'Новых продуктов не найдено');
+      rerender({ scope: 'modal' });
+    } catch (err) {
+      toast(err.message || 'Ошибка распознавания фото для холодильника');
     }
     return;
   }

@@ -63,7 +63,8 @@ struct AnalyticsHubView: View {
                                 }
                             }
                             AnatomicalMuscleMapView(
-                                mode: .weeklyVolume(setsByMuscle: weeklySetsMap, selectedMuscle: $selectedMuscle)
+                                mode: .weeklyVolume(setsByMuscle: weeklySetsMap, selectedMuscle: $selectedMuscle),
+                                gender: profiles.first?.gender ?? .male
                             )
                         }
                     }

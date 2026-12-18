@@ -4,11 +4,16 @@ import SwiftUI
 
 struct ExerciseDetailView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(ActiveWorkoutManager.self) private var workoutManager
     let exercise: ExerciseRecord
 
     @Query private var allExercises: [ExerciseRecord]
     @Query(sort: \WorkoutSessionRecord.finishedAt, order: .reverse) private var sessions: [WorkoutSessionRecord]
     @Query private var personalRecords: [PersonalRecordEntity]
+    @Query private var profiles: [UserProfile]
+    @Query private var settingsList: [UserSettingsRecord]
+
+    @State private var addedToast = false
 
     private struct WeightPoint: Identifiable {
         let id = UUID()
@@ -51,6 +56,13 @@ struct ExerciseDetailView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: AtletMetrics.sectionSpacing) {
+                // Visual start/end demonstration
+                ExerciseVisualDemoView(
+                    exerciseKey: exercise.key,
+                    equipmentFallbackIcon: exercise.equipment.systemImage,
+                    height: 240
+                )
+
                 // Header card
                 AtletCard {
                     VStack(alignment: .leading, spacing: 10) {
@@ -90,6 +102,19 @@ struct ExerciseDetailView: View {
                                 .font(.caption)
                                 .foregroundStyle(Color.atletTextSecondary)
                         }
+
+                        AtletPrimaryButton(
+                            title: addedToast ? "Добавлено в активную тренировку" : "Добавить в тренировку",
+                            systemImage: addedToast ? "checkmark.circle.fill" : "plus.circle.fill",
+                            tint: addedToast ? .atletSuccess : .atletAccent
+                        ) {
+                            if !workoutManager.hasActiveSession {
+                                workoutManager.startQuickEmptyWorkout(settings: settingsList.first)
+                            }
+                            workoutManager.addExercise(exercise, history: sessions)
+                            HapticManager.shared.success()
+                            addedToast = true
+                        }
                     }
                 }
 
@@ -99,7 +124,8 @@ struct ExerciseDetailView: View {
                         Text("Работающие мышцы")
                             .font(.headline)
                         AnatomicalMuscleMapView(
-                            mode: .exerciseFocus(primary: exercise.primaryMuscle, secondary: exercise.secondaryMuscles)
+                            mode: .exerciseFocus(primary: exercise.primaryMuscle, secondary: exercise.secondaryMuscles),
+                            gender: profiles.first?.gender ?? .male
                         )
                     }
                 }
@@ -124,6 +150,11 @@ struct ExerciseDetailView: View {
 
                         if chartPoints.count >= 2 {
                             Chart(chartPoints) { pt in
+                                AreaMark(
+                                    x: .value("Дата", pt.date),
+                                    y: .value("Вес", pt.maxWeight)
+                                )
+                                .foregroundStyle(Color.atletAccent.opacity(0.16))
                                 LineMark(
                                     x: .value("Дата", pt.date),
                                     y: .value("Вес", pt.maxWeight)

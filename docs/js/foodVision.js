@@ -459,7 +459,7 @@ export const FoodVisionClient = {
     }
   },
 
-  async analyzePhoto({ base64, mimeType = 'image/jpeg', totalGrams, cookingMethodHint = 'unknown', notes = '', isMinor = false }, settings) {
+  async analyzePhoto({ base64, mimeType = 'image/jpeg', totalGrams, cookingMethodHint = 'unknown', notes = '', isMinor = false, localHypothesis = null }, settings) {
     const base = this._baseUrl(settings);
     if (!base) throw new Error('Серверный URL для анализа фото не настроен. Укажите его в Настройках.');
     if (!settings?.allowFoodPhotoAI) throw new Error('Включите согласие на отправку фотографий блюд в Настройках.');
@@ -477,6 +477,7 @@ export const FoodVisionClient = {
           totalGrams: Math.max(10, Math.round(Number(totalGrams) || 300)),
           cookingMethodHint,
           packagingHint: notes,
+          localHypothesis,
           consentGranted: true,
           isMinor
         })
@@ -576,12 +577,28 @@ export const PantryRecipeMatcher = {
       .filter(tokens => tokens.length > 0);
   },
 
-  matchRecipe(recipe, pantryTokenGroups) {
-    if (!pantryTokenGroups.length) return { matched: 0, total: (recipe.ingredients || []).length, pct: 0, matchedNames: [] };
+  matchRecipe(recipe, pantryTokenGroups, excludeGroups = []) {
     const ingredients = recipe.ingredients || [];
-    if (!ingredients.length) return { matched: 0, total: 0, pct: 0, matchedNames: [] };
+    if (!ingredients.length) return { matched: 0, total: 0, pct: 0, matchedNames: [], missingIngredients: [], excludedHit: false };
+
+    if (excludeGroups.length) {
+      for (const ing of ingredients) {
+        const ingTokens = tokenize(ing.foodName || ing.name || '').map(stemRu);
+        const exHit = excludeGroups.some(group =>
+          group.every(et => ingTokens.some(it => it === et || (et.length >= 4 && it.startsWith(et.slice(0, 4)))))
+        );
+        if (exHit) {
+          return { matched: 0, total: ingredients.length, pct: 0, matchedNames: [], missingIngredients: [], excludedHit: true };
+        }
+      }
+    }
+
+    if (!pantryTokenGroups.length) {
+      return { matched: 0, total: ingredients.length, pct: 0, matchedNames: [], missingIngredients: ingredients.slice(), excludedHit: false };
+    }
 
     const matchedNames = [];
+    const missingIngredients = [];
     for (const ing of ingredients) {
       const ingName = ing.foodName || ing.name || '';
       const ingTokens = tokenize(ingName).map(stemRu);
@@ -589,23 +606,250 @@ export const PantryRecipeMatcher = {
         group.every(pt => ingTokens.some(it => it === pt || (pt.length >= 4 && it.startsWith(pt.slice(0, 4)))))
       );
       if (hit) matchedNames.push(ingName);
+      else missingIngredients.push(ing);
     }
     const total = ingredients.length;
     const matched = matchedNames.length;
     const pct = Math.round((matched / Math.max(total, 1)) * 100);
-    return { matched, total, pct, matchedNames };
+    return { matched, total, pct, matchedNames, missingIngredients, excludedHit: false };
   },
 
-  sortAndAnnotate(recipes, pantryText) {
+  sortAndAnnotate(recipes, pantryText, { excludedList = [], maxPrepMinutes = null, allergies = [] } = {}) {
     const groups = this.parsePantry(pantryText);
-    if (!groups.length) return recipes.map(r => ({ recipe: r, match: null }));
-    return recipes
-      .map(recipe => ({ recipe, match: this.matchRecipe(recipe, groups) }))
-      .filter(x => x.match.matched > 0)
+    const exGroups = (excludedList || []).map(x => tokenize(x).map(stemRu)).filter(g => g.length);
+    const allergySet = new Set(allergies || []);
+
+    const safePool = recipes.filter(r => {
+      if (allergySet.size && (r.allergens || []).some(a => allergySet.has(a))) return false;
+      if (maxPrepMinutes && Number(r.prepTimeMinutes) > maxPrepMinutes) return false;
+      return true;
+    });
+
+    if (!groups.length && !exGroups.length) return safePool.map(r => ({ recipe: r, match: null }));
+    return safePool
+      .map(recipe => ({ recipe, match: this.matchRecipe(recipe, groups, exGroups) }))
+      .filter(x => !x.match.excludedHit && (!groups.length || x.match.matched > 0))
       .sort((a, b) => {
         if (b.match.pct !== a.match.pct) return b.match.pct - a.match.pct;
-        return b.match.matched - a.match.matched;
+        if (b.match.matched !== a.match.matched) return b.match.matched - a.match.matched;
+        return (a.recipe.prepTimeMinutes || 30) - (b.recipe.prepTimeMinutes || 30);
       });
+  }
+};
+
+/**
+ * Extracts timer minutes from a Russian recipe step string (e.g., "18–20 минут", "5 мин").
+ */
+export function parseStepTimerMinutes(stepText) {
+  const m = String(stepText || '').match(/(\d+(?:[.,]\d+)?)\s*(?:[–-]\s*(\d+(?:[.,]\d+)?))?\s*(?:минут[уы]?|мин\.?)\b/iu);
+  if (!m) return null;
+  const a = parseFloat(m[1].replace(',', '.'));
+  const b = m[2] ? parseFloat(m[2].replace(',', '.')) : null;
+  const mins = b ? Math.round((a + b) / 2) : Math.round(a);
+  return Number.isFinite(mins) && mins >= 1 && mins <= 180 ? mins : null;
+}
+
+/**
+ * Offline-first Intelligent Recipe Advisor (works completely without internet using 1066+ verified recipes + foods_ru.json).
+ */
+export const SmartRecipeAdvisor = {
+  composeCustomRecipeFromFoods({ mentionedFoods = [], profile = null }) {
+    if (!mentionedFoods.length) return null;
+    const picked = mentionedFoods.slice(0, 5);
+    const ingRows = picked.map((f, idx) => {
+      const grams = f.category === 'nutsAndOils' ? 10 : idx === 0 ? 180 : 120;
+      const fac = grams / 100;
+      return {
+        food: f,
+        foodId: f.id,
+        foodName: f.name,
+        grams,
+        kcal: (f.kcalPer100g || 0) * fac,
+        protein: (f.proteinPer100g || 0) * fac,
+        fat: (f.fatPer100g || 0) * fac,
+        carbs: (f.carbsPer100g || 0) * fac,
+        fiber: (f.fiberPer100g || 0) * fac
+      };
+    });
+    const totW = Math.max(50, Math.round(ingRows.reduce((s, x) => s + x.grams, 0) * 0.94));
+    const sumK = ingRows.reduce((s, x) => s + x.kcal, 0);
+    const sumP = ingRows.reduce((s, x) => s + x.protein, 0);
+    const sumF = ingRows.reduce((s, x) => s + x.fat, 0);
+    const sumC = ingRows.reduce((s, x) => s + x.carbs, 0);
+    const sumFib = ingRows.reduce((s, x) => s + x.fiber, 0);
+    const per100 = 100 / totW;
+    const allergens = Array.from(new Set(picked.flatMap(f => f.allergens || [])));
+    const names = picked.map(f => f.name.split('(')[0].trim());
+
+    return {
+      id: uid('crec'),
+      name: `Авторское блюдо: ${names.slice(0, 3).join(' + ')}`,
+      description: `Сбалансированный рецепт из выбранных продуктов (${names.join(', ')}), рассчитанный по проверенной базе продуктов.`,
+      categories: ['lunch', 'dinner', 'homeStyle', ...(sumP >= 24 ? ['highProtein'] : [])],
+      servings: 1,
+      prepTimeMinutes: 20,
+      prepMinutes: 6,
+      cookMinutes: 14,
+      difficulty: 'easy',
+      equipment: ['Сковорода', 'Кастрюля / сотейник', 'Нож и доска'],
+      storageAdvice: 'До 2 дней в герметичном контейнере при +2…+4°C.',
+      budgetTier: 'standard',
+      ingredients: ingRows.map(x => ({ foodId: x.foodId, foodName: x.foodName, grams: x.grams })),
+      steps: [
+        `Подготовьте и промойте основные ингредиенты: ${names.join(', ')}.`,
+        'Если среди продуктов есть крупа или паста — отварите до готовности 12–14 минут; белковые компоненты обжарьте или запеките со специями.',
+        'Соедините все ингредиенты на сковороде или тарелке, добавьте свежие овощи или зелень и подавайте тёплым.'
+      ],
+      substitutions: ['Часть гарнира легко заменить на свежие овощи или другую крупу по вкусу.'],
+      allergens,
+      dietaryTags: [...(sumP >= 24 ? ['highProtein'] : [])],
+      totalWeightGrams: totW,
+      kcalPerServing: Math.round(sumK),
+      proteinPerServing: Math.round(sumP * 10) / 10,
+      fatPerServing: Math.round(sumF * 10) / 10,
+      carbsPerServing: Math.round(sumC * 10) / 10,
+      fiberPerServing: Math.round(sumFib * 10) / 10,
+      kcalPer100g: Math.round(sumK * per100),
+      proteinPer100g: Math.round(sumP * per100 * 10) / 10,
+      fatPer100g: Math.round(sumF * per100 * 10) / 10,
+      carbsPer100g: Math.round(sumC * per100 * 10) / 10,
+      fiberPer100g: Math.round(sumFib * per100 * 10) / 10,
+      nutritionSource: 'Расчёт по ингредиентам (USDA / Скурихин)',
+      dishImage: './media/recipes/dish_chicken_buckwheat.jpg',
+      isCustom: true
+    };
+  },
+
+  answerQuery({ query, recipes = [], foods = [], profile = null, fridgeItems = [], excludedIngredients = [] }) {
+    const qLow = normText(query);
+    const minor = isMinorProfile(profile);
+    const allergies = new Set(profile?.allergies || []);
+    const exGroups = (excludedIngredients || []).map(x => tokenize(x).map(stemRu)).filter(g => g.length);
+
+    // 1. Weekly menu intent
+    if (/(недел|меню|рацион\s+на\s+7|на\s+несколько\s+дней)/u.test(qLow)) {
+      return {
+        intent: 'weekly_plan',
+        needsWeeklyRedirect: true,
+        matchedRecipes: recipes.filter(r => !r.allergens?.some(a => allergies.has(a))).slice(0, 4),
+        composedRecipe: null,
+        replyText: minor
+          ? 'Подобрал полноценные рецепты для разнообразного меню на неделю с фокусом на рост и восстановление без ограничительных диет. Нажмите кнопку ниже, чтобы сформировать план питания на 7 дней.'
+          : 'Могу сразу сгенерировать сбалансированное меню на неделю с учётом ваших целей, аллергий и продуктов дома. Нажмите «Открыть рацион на неделю» ниже.'
+      };
+    }
+
+    // 2. Fridge / home products intent
+    const askFridge = /(дома|холодильник|есть\s+дома|из\s+того\s+что)/u.test(qLow);
+    if (askFridge && fridgeItems.length) {
+      const fridgeText = fridgeItems.map(x => x.name).join(', ');
+      const ranked = PantryRecipeMatcher.sortAndAnnotate(recipes, fridgeText, {
+        excludedList: excludedIngredients,
+        allergies: profile?.allergies || []
+      }).slice(0, 6);
+      return {
+        intent: 'fridge',
+        needsWeeklyRedirect: false,
+        matchedRecipes: ranked.map(x => ({ ...x.recipe, _matchInfo: x.match })),
+        composedRecipe: null,
+        replyText: ranked.length
+          ? `Учёл ${fridgeItems.length} продуктов из вашего холодильника (${fridgeItems.slice(0, 4).map(x => x.name).join(', ')}). Вот лучшие совпадения по составу:`
+          : 'По текущим продуктам в холодильнике точных совпадений не нашлось — добавьте базовый гарнир или белок во вкладке «Холодильник».'
+      };
+    }
+
+    // 3. Extract time constraint & categories
+    let maxTime = null;
+    const timeMatch = qLow.match(/(?:за|до)\s*(\d+)\s*(?:мин|минут)/u);
+    if (timeMatch) maxTime = Number(timeMatch[1]) || null;
+    else if (/(быстр|экспресс|скорую)/u.test(qLow)) maxTime = 20;
+
+    let wantCat = '';
+    if (/(после\s*трениров|белков|ужин)/u.test(qLow)) wantCat = 'dinner';
+    if (/(завтрак|утро|каш|омлет|сырник)/u.test(qLow)) wantCat = 'breakfast';
+    if (/(мясн|куриц|индейк|говядин|свинин|гарнир)/u.test(qLow)) wantCat = 'meat';
+    if (/(рыб|лосос|семг|треск|кревет|тунец|морепродукт)/u.test(qLow)) wantCat = 'fishSeafood';
+    if (/(суп|борщ|щи)/u.test(qLow)) wantCat = 'soup';
+    if (/(салат)/u.test(qLow)) wantCat = 'salad';
+
+    // Extract explicit ingredient tokens after "из ...", skipping conversational words
+    const chatStop = new Set(['что', 'можно', 'приготовить', 'подбери', 'предложи', 'найди', 'рецепт', 'рецепты', 'блюдо', 'блюда', 'несколько', 'полноценный', 'после', 'тренировки', 'дома', 'есть', 'холодильника', 'который', 'быстро', 'минут', 'гарниром', 'мясных', 'рыбных']);
+    const ingTokens = tokenize(qLow)
+      .filter(t => !chatStop.has(t) && !/^\d+$/.test(t))
+      .map(stemRu);
+
+    // Filter safe recipes
+    const safeRecipes = recipes.filter(r => {
+      if ((r.allergens || []).some(a => allergies.has(a))) return false;
+      if (maxTime && (r.prepTimeMinutes || 99) > maxTime) return false;
+      if (exGroups.length) {
+        for (const ing of r.ingredients || []) {
+          const itoks = tokenize(ing.foodName || '').map(stemRu);
+          if (exGroups.some(eg => eg.every(et => itoks.some(it => it === et || (et.length >= 4 && it.startsWith(et.slice(0, 4))))))) {
+            return false;
+          }
+        }
+      }
+      return true;
+    });
+
+    const scored = safeRecipes.map(r => {
+      let sc = 0;
+      const cats = new Set(r.categories || []);
+      if (wantCat && cats.has(wantCat)) sc += 25;
+      if (/(после\s*трениров)/u.test(qLow) && cats.has('highProtein')) sc += 22;
+      if (/(гарнир|мясных)/u.test(qLow) && cats.has('meat') && (r.carbsPerServing || 0) >= 20) sc += 18;
+      if (/(полноцен)/u.test(qLow) && (r.proteinPerServing || 0) >= 22 && (r.carbsPerServing || 0) >= 18) sc += 12;
+
+      const fullSearch = normText(`${r.name} ${(r.ingredients || []).map(i => i.foodName).join(' ')}`);
+      const recTokens = tokenize(fullSearch).map(stemRu);
+      let ingHits = 0;
+      for (const qt of ingTokens) {
+        if (recTokens.some(rt => rt === qt || (qt.length >= 4 && rt.startsWith(qt.slice(0, 4))))) {
+          ingHits += 1;
+          sc += 24;
+        }
+      }
+      return { recipe: r, sc, ingHits };
+    });
+
+    const matched = scored
+      .filter(x => x.sc > 0)
+      .sort((a, b) => b.sc - a.sc || (a.recipe.prepTimeMinutes || 30) - (b.recipe.prepTimeMinutes || 30))
+      .slice(0, 6)
+      .map(x => x.recipe);
+
+    // If few matches for explicit food tokens, compose a new verified custom recipe directly from foods_ru.json!
+    let composedRecipe = null;
+    if (ingTokens.length >= 2 && matched.length < 3) {
+      const mentionedFoods = [];
+      for (const qt of ingTokens) {
+        const hitFood = foods.find(f => {
+          const ft = tokenize(f.name).map(stemRu);
+          return ft.some(x => x === qt || (qt.length >= 4 && x.startsWith(qt.slice(0, 4))));
+        });
+        if (hitFood && !mentionedFoods.some(x => x.id === hitFood.id)) {
+          mentionedFoods.push(hitFood);
+        }
+      }
+      if (mentionedFoods.length >= 2) {
+        composedRecipe = this.composeCustomRecipeFromFoods({ mentionedFoods, profile });
+      }
+    }
+
+    const intro = matched.length
+      ? `${minor ? 'Подобрал полноценные питательные варианты без жёстких ограничений: ' : 'Подобрал подходящие блюда из проверенной базы: '}найдено ${matched.length}${maxTime ? ` (до ${maxTime} мин)` : ''}.`
+      : composedRecipe
+      ? 'Точных совпадений с таким набором в каталоге немного, поэтому я составил новый проверенный рецепт прямо из этих продуктов:'
+      : 'Уточните 2–3 продукта (например, «индейка, гречка, томаты») или категорию («суп», «рыба», «ужин после тренировки»).';
+
+    return {
+      intent: maxTime ? 'quick' : wantCat || 'search',
+      needsWeeklyRedirect: false,
+      matchedRecipes: matched,
+      composedRecipe,
+      replyText: intro
+    };
   }
 };
 

@@ -47,8 +47,14 @@ def verify_seed_data():
         err(f"programs.json has {len(programs)} items; expected >= 20")
     if len(foods) < 250:
         err(f"foods_ru.json has {len(foods)} items; expected >= 250")
-    if len(recipes) < 500:
-        err(f"recipes.json has {len(recipes)} items; expected >= 500")
+    if len(recipes) < 1000:
+        err(f"recipes.json has {len(recipes)} items; expected >= 1000")
+    for rec in recipes:
+        for req_k in ("description", "difficulty", "equipment", "storageAdvice"):
+            val = rec.get(req_k)
+            if not val:
+                err(f"Recipe {rec.get('id')} is missing rich metadata field '{req_k}'")
+                break
     if len(articles) < 15:
         err(f"articles.json has {len(articles)} items; expected >= 15")
 
@@ -269,6 +275,14 @@ def verify_swift_files():
         if stripped.count("(") != stripped.count(")"):
             err(f"Unbalanced parentheses in {rel}: (={stripped.count('(')} )={stripped.count(')')}")
 
+        if ".glassEffect(" in stripped and not rel.endswith("LiquidGlass.swift"):
+            err(f"Unguarded .glassEffect( outside LiquidGlass.swift in {rel}")
+
+        if rel.startswith("AtletWidgets" + os.sep) or rel.startswith("AtletWidgets/"):
+            for forbidden in ("HapticManager", "SeedMediaCatalog", "AppPreferencesStore", "RetinaImageLoader"):
+                if forbidden in stripped:
+                    err(f"Widget extension target references main-app symbol {forbidden} in {rel}")
+
 
 def verify_project_and_plists():
     project_yml = os.path.join(ROOT, "project.yml")
@@ -281,6 +295,43 @@ def verify_project_and_plists():
             err('project.yml must set SWIFT_VERSION: "5.0"')
         if "com.atlet.fitness" not in yml:
             err("project.yml missing stable bundle identifier com.atlet.fitness")
+
+    # Native Media & Atlases inside Atlet/Resources
+    atlet_media_dir = os.path.join(ROOT, "Atlet", "Resources", "Media")
+    if not os.path.isdir(atlet_media_dir):
+        err("Missing Atlet/Resources/Media directory")
+    else:
+        for dataset_name, fields in (
+            ("exercises.json", ("startImage", "endImage")),
+            ("programs.json", ("coverImage",)),
+            ("recipes.json", ("dishImage",)),
+        ):
+            items = load_json(dataset_name) or []
+            for item in items:
+                for field in fields:
+                    ref = item.get(field)
+                    if not ref:
+                        err(f"Atlet SeedData/{dataset_name} ({item.get('id')}) missing {field}")
+                        continue
+                    rel_clean = ref[2:] if ref.startswith("./") else ref.lstrip("/")
+                    if rel_clean.startswith("media/"):
+                        rel_clean = rel_clean[len("media/"):]
+                    full_media = os.path.join(atlet_media_dir, rel_clean.replace("/", os.sep))
+                    if not os.path.isfile(full_media) or os.path.getsize(full_media) <= 0:
+                        err(f"Missing bundled native media file Atlet/Resources/Media/{rel_clean}")
+
+    anatomy_json = load_json("anatomy_atlas.json")
+    if anatomy_json is not None:
+        for gender in ("male", "female"):
+            for side in ("front", "back"):
+                if gender not in anatomy_json or side not in anatomy_json[gender]:
+                    err(f"anatomy_atlas.json missing {gender}.{side}")
+
+    taxonomy_json = load_json("food_taxonomy.json")
+    if taxonomy_json is not None:
+        classes = taxonomy_json.get("classes", [])
+        if len(classes) < 300:
+            err(f"food_taxonomy.json has {len(classes)} classes; expected >= 300")
 
     # Plists
     for plist_rel in ("Atlet/App/Info.plist", "AtletWidgets/Info.plist",
@@ -295,6 +346,10 @@ def verify_project_and_plists():
             parsed = plistlib.load(f)
         if plist_rel == "Atlet/Entitlements/Atlet.entitlements" and parsed:
             err(f"Free sideload Atlet.entitlements must be empty, found keys: {list(parsed.keys())}")
+        if plist_rel == "Atlet/App/Info.plist":
+            for req_key in ("NSCameraUsageDescription", "NSPhotoLibraryUsageDescription", "NSSupportsLiveActivities", "UILaunchScreen"):
+                if req_key not in parsed:
+                    err(f"Atlet/App/Info.plist missing required key {req_key}")
 
     # AppIcon PNG
     icon_path = os.path.join(ROOT, "Atlet", "Resources", "Assets.xcassets", "AppIcon.appiconset", "AppIcon-1024.png")

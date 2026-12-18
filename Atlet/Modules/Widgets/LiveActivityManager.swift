@@ -20,7 +20,8 @@ final class LiveActivityManager {
         setIndex: Int,
         totalSets: Int,
         workoutStartDate: Date,
-        totalExercises: Int
+        totalExercises: Int,
+        nextExerciseName: String? = nil
     ) {
         #if FULL_CAPABILITIES && canImport(ActivityKit)
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
@@ -33,12 +34,13 @@ final class LiveActivityManager {
             isResting: false,
             workoutStartDate: workoutStartDate,
             completedExercisesCount: 0,
-            totalExercisesCount: totalExercises
+            totalExercisesCount: totalExercises,
+            nextExerciseName: nextExerciseName
         )
         let content = ActivityContent(state: state, staleDate: nil)
         currentActivity = try? Activity.request(attributes: attributes, content: content, pushType: nil)
         #else
-        let _ = (workoutTitle, exerciseName, setIndex, totalSets, workoutStartDate, totalExercises)
+        let _ = (workoutTitle, exerciseName, setIndex, totalSets, workoutStartDate, totalExercises, nextExerciseName)
         #endif
     }
 
@@ -49,7 +51,8 @@ final class LiveActivityManager {
         restEndDate: Date?,
         workoutStartDate: Date,
         completedExercises: Int,
-        totalExercises: Int
+        totalExercises: Int,
+        nextExerciseName: String? = nil
     ) {
         #if FULL_CAPABILITIES && canImport(ActivityKit)
         guard let activity = currentActivity else { return }
@@ -61,13 +64,14 @@ final class LiveActivityManager {
             isResting: restEndDate != nil && (restEndDate ?? Date()) > Date(),
             workoutStartDate: workoutStartDate,
             completedExercisesCount: completedExercises,
-            totalExercisesCount: totalExercises
+            totalExercisesCount: totalExercises,
+            nextExerciseName: nextExerciseName
         )
         Task {
             await activity.update(ActivityContent(state: state, staleDate: nil))
         }
         #else
-        let _ = (exerciseName, setIndex, totalSets, restEndDate, workoutStartDate, completedExercises, totalExercises)
+        let _ = (exerciseName, setIndex, totalSets, restEndDate, workoutStartDate, completedExercises, totalExercises, nextExerciseName)
         #endif
     }
 

@@ -7,10 +7,14 @@ struct SettingsView: View {
     @Query private var profiles: [UserProfile]
     @Query private var programs: [WorkoutProgramRecord]
 
+    @State private var prefs = AppPreferencesStore.shared
     @State private var apiTokenInput = ""
     @State private var backupDocument: AtletJSONDocument?
     @State private var showExporter = false
     @State private var showImporter = false
+    @State private var showTransferImportAlert = false
+    @State private var transferCodeInput = ""
+    @State private var exportedTransferCode = ""
     @State private var showDeleteConfirm = false
     @State private var statusMessage: String?
 
@@ -26,16 +30,46 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
-            Section("Оформление") {
+            Section("Оформление и отклик") {
                 Picker("Тема интерфейса", selection: Binding(
                     get: { settings.themeMode },
                     set: {
                         settings.themeMode = $0
                         try? modelContext.save()
+                        HapticManager.shared.selection()
                     }
                 )) {
                     ForEach(AppThemeMode.allCases) { mode in
                         Text(mode.displayName).tag(mode)
+                    }
+                }
+
+                Toggle("Тактильная отдача (Taptic Engine)", isOn: Binding(
+                    get: { prefs.enableHaptics },
+                    set: { newVal in
+                        prefs.enableHaptics = newVal
+                        if newVal { HapticManager.shared.success() }
+                    }
+                ))
+            }
+
+            Section("Распознавание еды и ИИ-зрение") {
+                Picker("Режим анализа фото", selection: $prefs.foodVisionMode) {
+                    ForEach(FoodVisionMode.allCases) { mode in
+                        Text(mode.displayName).tag(mode)
+                    }
+                }
+                Text(prefs.foodVisionMode.shortDescription)
+                    .font(.caption)
+                    .foregroundStyle(Color.atletTextSecondary)
+
+                Toggle("Разрешить отправку фото в облако (при гибриде)", isOn: $prefs.foodVisionCloudConsent)
+
+                if !prefs.personalFoodMemory.isEmpty {
+                    LabeledContent("Запомненных блюд", value: "\(prefs.personalFoodMemory.count)")
+                    Button("Очистить персональную память блюд", role: .destructive) {
+                        prefs.personalFoodMemory.removeAll()
+                        statusMessage = "Персональная память распознавания очищена."
                     }
                 }
             }
@@ -119,10 +153,10 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(Color.atletTextSecondary)
                 #else
-                Label("Режим совместимости с бесплатной установкой (AltStore / Sideloadly)", systemImage: "checkmark.shield.fill")
+                Label("Совместимо с бесплатной подписью (Sideloadly / AltStore)", systemImage: "checkmark.shield.fill")
                     .font(.caption)
                     .foregroundStyle(Color.atletSuccess)
-                Text("Apple Health, CloudKit и виджеты отключены в этой сборке, чтобы приложение свободно устанавливалось с бесплатным Apple ID и работало полностью автономно.")
+                Text("Платные права (HealthKit, CloudKit) исключены из основной сборки, чтобы приложение свободно устанавливалось с бесплатным Apple ID и сохраняло данные при обновлении.")
                     .font(.caption2)
                     .foregroundStyle(Color.atletTextSecondary)
                 #endif
@@ -156,7 +190,7 @@ struct SettingsView: View {
                 }
             }
 
-            Section("Резервное копирование и данные") {
+            Section("Резервное копирование и перенос") {
                 Button {
                     do {
                         let data = try BackupService.exportBackupData(context: modelContext)
@@ -166,13 +200,37 @@ struct SettingsView: View {
                         statusMessage = "Ошибка создания резервной копии."
                     }
                 } label: {
-                    Label("Экспортировать все данные (JSON)", systemImage: "square.and.arrow.up")
+                    Label("Экспортировать резервную копию (JSON)", systemImage: "square.and.arrow.up")
                 }
 
                 Button {
                     showImporter = true
                 } label: {
-                    Label("Восстановить из резервной копии (JSON)", systemImage: "square.and.arrow.down")
+                    Label("Восстановить из файла (JSON)", systemImage: "square.and.arrow.down")
+                }
+
+                Button {
+                    if let code = try? BackupService.exportTransferCode(context: modelContext) {
+                        exportedTransferCode = code
+                        UIPasteboard.general.string = code
+                        statusMessage = "Код переноса скопирован в буфер обмена."
+                        HapticManager.shared.success()
+                    }
+                } label: {
+                    Label("Скопировать код переноса (ATLET1G)", systemImage: "doc.on.clipboard")
+                }
+
+                if !exportedTransferCode.isEmpty {
+                    ShareLink(item: exportedTransferCode) {
+                        Label("Отправить код через «Поделиться»", systemImage: "square.and.arrow.up.on.square")
+                    }
+                }
+
+                Button {
+                    transferCodeInput = UIPasteboard.general.string ?? ""
+                    showTransferImportAlert = true
+                } label: {
+                    Label("Импортировать по коду переноса", systemImage: "arrow.down.doc")
                 }
 
                 Button(role: .destructive) {
@@ -194,7 +252,7 @@ struct SettingsView: View {
                 Text(OpenFoodFactsClient.attributionText)
                     .font(.caption2)
                     .foregroundStyle(Color.atletTextSecondary)
-                Text("Идентификатор приложения: com.atlet.fitness")
+                Text("Bundle ID: com.atlet.fitness • Версия 2.0.0")
                     .font(.caption2)
                     .foregroundStyle(Color.atletTextSecondary)
             }
@@ -228,6 +286,22 @@ struct SettingsView: View {
             case .failure:
                 statusMessage = "Восстановление отменено."
             }
+        }
+        .alert("Импорт по коду переноса", isPresented: $showTransferImportAlert) {
+            TextField("Вставьте код ATLET1G:... или ATLET1J:...", text: $transferCodeInput)
+            Button("Отмена", role: .cancel) {}
+            Button("Восстановить") {
+                do {
+                    try BackupService.importTransferCode(transferCodeInput, context: modelContext)
+                    statusMessage = "Данные успешно перенесены!"
+                    HapticManager.shared.success()
+                } catch {
+                    statusMessage = "Неверный или повреждённый код переноса."
+                    HapticManager.shared.actionError()
+                }
+            }
+        } message: {
+            Text("Вставьте код резервной копии, созданный ранее в «Атлет».")
         }
         .alert("Удалить все данные?", isPresented: $showDeleteConfirm) {
             Button("Отмена", role: .cancel) {}

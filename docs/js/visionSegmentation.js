@@ -125,7 +125,48 @@ export function normalizeFoodCanvas(srcCanvas, quality) {
     d[i + 1] = Math.min(255, Math.max(0, d[i + 1] * gainG * lumaLift));
     d[i + 2] = Math.min(255, Math.max(0, d[i + 2] * gainB * lumaLift));
   }
+
+  // Adaptive gamma + mild p1..p99 luminance contrast stretch under dim lighting
+  if (quality.meanLuma < 92) {
+    const gamma = quality.meanLuma < 65 ? 0.72 : 0.85;
+    let lo = 255;
+    let hi = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      for (let c = 0; c < 3; c += 1) {
+        const v = 255 * Math.pow(d[i + c] / 255, gamma);
+        d[i + c] = v;
+        if (v < lo) lo = v;
+        if (v > hi) hi = v;
+      }
+    }
+    const span = hi - lo;
+    if (span > 24) {
+      const scale = 255 / span;
+      for (let i = 0; i < d.length; i += 4) {
+        d[i] = Math.min(255, Math.max(0, (d[i] - lo) * scale));
+        d[i + 1] = Math.min(255, Math.max(0, (d[i + 1] - lo) * scale));
+        d[i + 2] = Math.min(255, Math.max(0, (d[i + 2] - lo) * scale));
+      }
+    }
+  }
   ctx.putImageData(imgData, 0, 0);
+  return out;
+}
+
+/**
+ * Produces a center-focused crop canvas for Multi-Crop TTA or Stage-4 re-analysis.
+ */
+export function makeCenterFocusCanvas(srcCanvas, cropRatio = 0.78) {
+  const sw = srcCanvas.width;
+  const sh = srcCanvas.height;
+  const cw = Math.max(24, Math.round(sw * cropRatio));
+  const ch = Math.max(24, Math.round(sh * cropRatio));
+  const sx = Math.max(0, Math.floor((sw - cw) / 2));
+  const sy = Math.max(0, Math.floor((sh - ch) / 2));
+  const out = document.createElement('canvas');
+  out.width = cw;
+  out.height = ch;
+  out.getContext('2d').drawImage(srcCanvas, sx, sy, cw, ch, 0, 0, cw, ch);
   return out;
 }
 
@@ -208,7 +249,7 @@ function makeCropCanvas(srcCanvas, bbox) {
  * Combines optional detector boxes with spatially coherent CIE opponent-color K-means
  * and determines whether the image is a homogeneous single dish or multi-item plate.
  */
-export function detectPlateAndSegmentRegions(srcCanvas, { detectorBoxes = [], maxRegions = 4 } = {}) {
+export function detectPlateAndSegmentRegions(srcCanvas, { detectorBoxes = [], maxRegions = 5 } = {}) {
   const w = 96;
   const h = 96;
   const probe = document.createElement('canvas');
@@ -248,7 +289,7 @@ export function detectPlateAndSegmentRegions(srcCanvas, { detectorBoxes = [], ma
       const nx = (x / w - 0.5) * 2;
       const xn = x / w;
       const r2 = nx * nx + ny * ny;
-      if (r2 > 0.88) continue;
+      if (r2 > 0.90) continue;
 
       if (useBoxes.length) {
         const insideAny = useBoxes.some(b => xn >= b.bbox[0] - 0.04 && xn <= b.bbox[2] + 0.04 && yn >= b.bbox[1] - 0.04 && yn <= b.bbox[3] + 0.04);
@@ -260,7 +301,7 @@ export function detectPlateAndSegmentRegions(srcCanvas, { detectorBoxes = [], ma
       const g = data[idx + 1] / 255;
       const b = data[idx + 2] / 255;
       const bgDist = Math.hypot(r - meanRimR, g - meanRimG, b - meanRimB);
-      if (bgDist < 0.13 && r2 > 0.36) continue;
+      if (bgDist < 0.11 && r2 > 0.42) continue;
 
       const lum = 0.299 * r + 0.587 * g + 0.114 * b;
       const rg = r - g;
@@ -269,7 +310,7 @@ export function detectPlateAndSegmentRegions(srcCanvas, { detectorBoxes = [], ma
         x: xn,
         y: yn,
         lum,
-        feats: [lum * 1.15, rg * 1.65, by * 1.65, xn * 1.4, yn * 1.4]
+        feats: [lum * 1.1, rg * 1.75, by * 1.75, xn * 1.35, yn * 1.35]
       });
     }
   }
@@ -304,7 +345,7 @@ export function detectPlateAndSegmentRegions(srcCanvas, { detectorBoxes = [], ma
   }
   colorVar /= pts.length;
 
-  const kTarget = colorVar < 0.025 ? 2 : Math.min(maxRegions, 4);
+  const kTarget = colorVar < 0.022 ? 2 : Math.min(maxRegions, 5);
   const sorted = pts.slice().sort((a, b) => (a.feats[3] * 1.2 + a.feats[4] * 0.7 + a.feats[1] * 0.5) - (b.feats[3] * 1.2 + b.feats[4] * 0.7 + b.feats[1] * 0.5));
   const centers = [];
   for (let i = 0; i < kTarget; i += 1) {
@@ -313,7 +354,7 @@ export function detectPlateAndSegmentRegions(srcCanvas, { detectorBoxes = [], ma
   }
 
   const labels = new Int32Array(pts.length);
-  for (let iter = 0; iter < 10; iter += 1) {
+  for (let iter = 0; iter < 12; iter += 1) {
     for (let i = 0; i < pts.length; i += 1) {
       const f = pts[i].feats;
       let bestC = 0;
@@ -360,14 +401,14 @@ export function detectPlateAndSegmentRegions(srcCanvas, { detectorBoxes = [], ma
         cLums.push(pts[i].lum);
       }
     }
-    if (cXs.length / pts.length < 0.09) continue;
+    if (cXs.length / pts.length < 0.06) continue;
 
     const sx = cXs.slice().sort((a, b) => a - b);
     const sy = cYs.slice().sort((a, b) => a - b);
-    const x0 = Math.max(0.02, sx[Math.floor(sx.length * 0.04)] - 0.02);
-    const x1 = Math.min(0.98, sx[Math.min(sx.length - 1, Math.floor(sx.length * 0.96))] + 0.02);
-    const y0 = Math.max(0.02, sy[Math.floor(sy.length * 0.04)] - 0.02);
-    const y1 = Math.min(0.98, sy[Math.min(sy.length - 1, Math.floor(sy.length * 0.96))] + 0.02);
+    const x0 = Math.max(0.02, sx[Math.floor(sx.length * 0.03)] - 0.02);
+    const x1 = Math.min(0.98, sx[Math.min(sx.length - 1, Math.floor(sx.length * 0.97))] + 0.02);
+    const y0 = Math.max(0.02, sy[Math.floor(sy.length * 0.03)] - 0.02);
+    const y1 = Math.min(0.98, sy[Math.min(sy.length - 1, Math.floor(sy.length * 0.97))] + 0.02);
 
     const mLum = cLums.reduce((a, b) => a + b, 0) / cLums.length;
     const lumVar = cLums.reduce((s, v) => s + (v - mLum) ** 2, 0) / cLums.length;
@@ -455,6 +496,17 @@ export function analyzeSideAngleProfile(sideCanvas) {
     leftMult: Math.min(1.55, Math.max(0.68, avgBands[0] / globalAvg)),
     centerMult: Math.min(1.55, Math.max(0.68, avgBands[1] / globalAvg)),
     rightMult: Math.min(1.55, Math.max(0.68, avgBands[2] / globalAvg))
+  };
+}
+
+export function analyzeMultiAngleProfiles(canvases = []) {
+  const profiles = (canvases || []).map(analyzeSideAngleProfile).filter(Boolean);
+  if (!profiles.length) return null;
+  if (profiles.length === 1) return profiles[0];
+  return {
+    leftMult: profiles.reduce((s, p) => s + p.leftMult, 0) / profiles.length,
+    centerMult: profiles.reduce((s, p) => s + p.centerMult, 0) / profiles.length,
+    rightMult: profiles.reduce((s, p) => s + p.rightMult, 0) / profiles.length
   };
 }
 

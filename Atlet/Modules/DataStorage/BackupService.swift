@@ -1,3 +1,4 @@
+import Compression
 import Foundation
 import SwiftData
 import SwiftUI
@@ -177,7 +178,8 @@ enum BackupService {
             personalRecords: backupPRs,
             customFoods: customFoods,
             nutritionEntries: backupEntries,
-            bodyMeasurements: backupMeasurements
+            bodyMeasurements: backupMeasurements,
+            preferences: AppPreferencesStore.shared.makeBackupSnapshot()
         )
 
         let encoder = JSONEncoder()
@@ -324,7 +326,74 @@ enum BackupService {
             context.insert(record)
         }
 
+        if let prefs = bundle.preferences {
+            AppPreferencesStore.shared.restore(from: prefs)
+        }
+
         try context.save()
+    }
+
+    @MainActor
+    static func exportTransferCode(context: ModelContext) throws -> String {
+        let raw = try exportBackupData(context: context)
+        if let compressed = compressZlib(raw), compressed.count < raw.count {
+            return "ATLET1G:" + compressed.base64EncodedString()
+        }
+        return "ATLET1J:" + raw.base64EncodedString()
+    }
+
+    @MainActor
+    static func importTransferCode(_ code: String, context: ModelContext) throws {
+        let trimmed = code.trimmingCharacters(in: .whitespacesAndNewlines)
+        let data: Data
+        if trimmed.hasPrefix("ATLET1G:") {
+            let b64 = String(trimmed.dropFirst("ATLET1G:".count))
+            guard let rawComp = Data(base64Encoded: b64),
+                  let decompressed = decompressZlib(rawComp) else {
+                throw CocoaError(.fileReadCorruptFile)
+            }
+            data = decompressed
+        } else if trimmed.hasPrefix("ATLET1J:") {
+            let b64 = String(trimmed.dropFirst("ATLET1J:".count))
+            guard let raw = Data(base64Encoded: b64) else {
+                throw CocoaError(.fileReadCorruptFile)
+            }
+            data = raw
+        } else if let direct = trimmed.data(using: .utf8) {
+            data = direct
+        } else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        try importBackupData(data, context: context)
+    }
+
+    private static func compressZlib(_ data: Data) -> Data? {
+        guard !data.isEmpty else { return nil }
+        let destCapacity = max(64, data.count + 64)
+        var destBuffer = [UInt8](repeating: 0, count: destCapacity)
+        let compressedSize = data.withUnsafeBytes { srcPtr -> Int in
+            guard let base = srcPtr.baseAddress?.assumingMemoryBound(to: UInt8.self) else { return 0 }
+            return compression_encode_buffer(&destBuffer, destCapacity, base, data.count, nil, COMPRESSION_ZLIB)
+        }
+        guard compressedSize > 0 else { return nil }
+        return Data(destBuffer.prefix(compressedSize))
+    }
+
+    private static func decompressZlib(_ data: Data) -> Data? {
+        guard !data.isEmpty else { return nil }
+        var capacity = max(4096, data.count * 12)
+        for _ in 0..<4 {
+            var destBuffer = [UInt8](repeating: 0, count: capacity)
+            let decodedSize = data.withUnsafeBytes { srcPtr -> Int in
+                guard let base = srcPtr.baseAddress?.assumingMemoryBound(to: UInt8.self) else { return 0 }
+                return compression_decode_buffer(&destBuffer, capacity, base, data.count, nil, COMPRESSION_ZLIB)
+            }
+            if decodedSize > 0 && decodedSize < capacity {
+                return Data(destBuffer.prefix(decodedSize))
+            }
+            capacity *= 2
+        }
+        return nil
     }
 
     static func exportProgramData(_ program: WorkoutProgramRecord) throws -> Data {

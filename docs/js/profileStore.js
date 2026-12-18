@@ -251,7 +251,8 @@ export function migrateUserState(rawState, defaultStateFn) {
     'customExercises', 'favoriteExerciseIds', 'customPrograms', 'sessions',
     'personalRecords', 'customFoods', 'favoriteFoodIds', 'cachedRemoteFoods',
     'nutritionEntries', 'favoriteRecipeIds', 'customRecipes', 'savedRecognizedDishes',
-    'savedMealPlans', 'shoppingList', 'bodyMeasurements', 'aiMessages'
+    'savedMealPlans', 'shoppingList', 'fridgeItems', 'excludedIngredients',
+    'recentCookedRecipes', 'bodyMeasurements', 'aiMessages'
   ];
   for (const k of arrayKeys) {
     if (!Array.isArray(merged[k])) merged[k] = base[k];

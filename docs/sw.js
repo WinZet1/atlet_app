@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atlet-pwa-v8';
+const CACHE_NAME = 'atlet-pwa-v9';
 const MEDIA_CACHE = 'atlet-media-v2';
 const ML_CACHE = 'atlet-ml-runtime-v1';
 const USER_VAULT_CACHE = 'atlet-user-vault-v1';

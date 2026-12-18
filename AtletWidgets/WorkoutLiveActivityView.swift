@@ -32,18 +32,33 @@ struct ExtendRestTimerIntent: LiveActivityIntent {
     }
 }
 
+struct NextSetIntent: LiveActivityIntent {
+    static var title: LocalizedStringResource = "Следующий подход"
+
+    func perform() async throws -> some IntentResult {
+        for activity in Activity<AtletWorkoutAttributes>.activities {
+            var state = activity.content.state
+            state.isResting = false
+            state.restEndDate = nil
+            state.currentSetIndex = min(state.totalSetsInExercise, state.currentSetIndex + 1)
+            await activity.update(ActivityContent(state: state, staleDate: nil))
+        }
+        return .result()
+    }
+}
+
 struct WorkoutLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: AtletWorkoutAttributes.self) { context in
-            // Lock screen banner
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text(context.attributes.workoutTitle)
+                    Label(context.attributes.workoutTitle, systemImage: "dumbbell.fill")
                         .font(.caption.weight(.bold))
                         .foregroundStyle(.orange)
+                        .lineLimit(1)
                     Spacer()
                     Text(context.state.workoutStartDate, style: .timer)
-                        .font(.caption.monospacedDigit())
+                        .font(.caption.weight(.semibold).monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
 
@@ -51,15 +66,23 @@ struct WorkoutLiveActivity: Widget {
                     .font(.headline)
                     .lineLimit(1)
 
+                if let nextName = context.state.nextExerciseName, !nextName.isEmpty {
+                    Text("След.: \(nextName)")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+
                 HStack {
                     Text("Подход \(context.state.currentSetIndex) из \(context.state.totalSetsInExercise)")
-                        .font(.caption)
+                        .font(.caption.weight(.medium))
                         .foregroundStyle(.secondary)
                     Spacer()
                     if context.state.isResting, let endDate = context.state.restEndDate, endDate > Date() {
-                        HStack(spacing: 8) {
-                            Text("Отдых:")
+                        HStack(spacing: 6) {
+                            Text("Отдых")
                                 .font(.caption2)
+                                .foregroundStyle(.secondary)
                             Text(timerInterval: Date()...endDate, countsDown: true)
                                 .font(.subheadline.weight(.bold).monospacedDigit())
                                 .foregroundStyle(.orange)
@@ -74,6 +97,12 @@ struct WorkoutLiveActivity: Widget {
                             }
                             .buttonStyle(.bordered)
                         }
+                    } else {
+                        Button(intent: NextSetIntent()) {
+                            Label("След. подход", systemImage: "checkmark.circle.fill")
+                                .font(.caption2.weight(.semibold))
+                        }
+                        .buttonStyle(.bordered)
                     }
                 }
             }
@@ -87,15 +116,24 @@ struct WorkoutLiveActivity: Widget {
                 DynamicIslandExpandedRegion(.trailing) {
                     Text(context.state.workoutStartDate, style: .timer)
                         .font(.caption2.monospacedDigit())
+                        .foregroundStyle(.secondary)
                 }
                 DynamicIslandExpandedRegion(.center) {
-                    Text(context.state.currentExerciseName)
-                        .font(.subheadline.weight(.bold))
-                        .lineLimit(1)
+                    VStack(spacing: 2) {
+                        Text(context.state.currentExerciseName)
+                            .font(.subheadline.weight(.bold))
+                            .lineLimit(1)
+                        if let nextName = context.state.nextExerciseName, !nextName.isEmpty {
+                            Text("Далее: \(nextName)")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                    }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     if context.state.isResting, let endDate = context.state.restEndDate, endDate > Date() {
-                        HStack {
+                        HStack(spacing: 8) {
                             Text("Отдых:")
                                 .font(.caption2)
                             Text(timerInterval: Date()...endDate, countsDown: true)
@@ -110,9 +148,16 @@ struct WorkoutLiveActivity: Widget {
                             }
                         }
                     } else {
-                        Text("Упражнений выполнено: \(context.state.completedExercisesCount)/\(context.state.totalExercisesCount)")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
+                        HStack {
+                            Text("Упражнений: \(context.state.completedExercisesCount)/\(context.state.totalExercisesCount)")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            Button(intent: NextSetIntent()) {
+                                Text("След. подход")
+                                    .font(.caption2.weight(.bold))
+                            }
+                        }
                     }
                 }
             } compactLeading: {

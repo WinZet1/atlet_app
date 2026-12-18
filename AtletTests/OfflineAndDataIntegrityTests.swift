@@ -16,8 +16,8 @@ final class OfflineAndDataIntegrityTests: XCTestCase {
 
         XCTAssertGreaterThanOrEqual(exercises.count, 200)
         XCTAssertGreaterThanOrEqual(programs.count, 20)
-        XCTAssertGreaterThanOrEqual(foods.count, 150)
-        XCTAssertGreaterThanOrEqual(recipes.count, 100)
+        XCTAssertGreaterThanOrEqual(foods.count, 250)
+        XCTAssertGreaterThanOrEqual(recipes.count, 1000)
         XCTAssertGreaterThanOrEqual(articles.count, 15)
     }
 

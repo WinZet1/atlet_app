@@ -27,46 +27,69 @@ struct ProgramCatalogView: View {
         VStack(spacing: 0) {
             filtersBar
 
-            List(filtered) { program in
-                NavigationLink {
-                    ProgramDetailView(program: program)
-                } label: {
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            Text(program.name)
-                                .font(.headline)
-                                .foregroundStyle(Color.atletTextPrimary)
-                            Spacer()
-                            if program.isActive {
-                                Text("Активна")
-                                    .font(.caption2.weight(.bold))
-                                    .padding(.horizontal, 8)
-                                    .padding(.vertical, 3)
-                                    .background(Color.atletSuccess.opacity(0.16))
-                                    .foregroundStyle(Color.atletSuccess)
-                                    .clipShape(Capsule())
+            ScrollView {
+                LazyVStack(spacing: 14) {
+                    ForEach(filtered) { program in
+                        NavigationLink {
+                            ProgramDetailView(program: program)
+                        } label: {
+                            AtletCard(padding: 0) {
+                                VStack(alignment: .leading, spacing: 0) {
+                                    ZStack(alignment: .topTrailing) {
+                                        RetinaBundleImage(
+                                            relativePath: SeedMediaCatalog.shared.programCover(for: program),
+                                            fallbackSymbol: "figure.strengthtraining.traditional",
+                                            maxPixelSize: 720,
+                                            contentMode: .fill
+                                        )
+                                        .frame(height: 136)
+                                        .frame(maxWidth: .infinity)
+                                        .clipped()
+
+                                        if program.isActive {
+                                            Text("Активна")
+                                                .font(.caption2.weight(.bold))
+                                                .padding(.horizontal, 10)
+                                                .padding(.vertical, 5)
+                                                .background(Color.atletSuccess)
+                                                .foregroundStyle(.white)
+                                                .clipShape(Capsule())
+                                                .padding(10)
+                                        }
+                                    }
+
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        Text(program.name)
+                                            .font(.headline)
+                                            .foregroundStyle(Color.atletTextPrimary)
+                                            .multilineTextAlignment(.leading)
+
+                                        Text(program.programDescription)
+                                            .font(.caption)
+                                            .foregroundStyle(Color.atletTextSecondary)
+                                            .lineLimit(2)
+                                            .multilineTextAlignment(.leading)
+
+                                        HStack(spacing: 8) {
+                                            Label("\(program.daysPerWeek) дн/нед", systemImage: "calendar")
+                                            Text("•")
+                                            Text("\(program.durationWeeks) нед.")
+                                            Text("•")
+                                            Text(program.difficulty.displayName)
+                                        }
+                                        .font(.caption2.weight(.semibold))
+                                        .foregroundStyle(Color.atletAccent)
+                                    }
+                                    .padding(14)
+                                }
                             }
                         }
-
-                        Text(program.programDescription)
-                            .font(.caption)
-                            .foregroundStyle(Color.atletTextSecondary)
-                            .lineLimit(2)
-
-                        HStack(spacing: 8) {
-                            Label("\(program.daysPerWeek) дн/нед", systemImage: "calendar")
-                            Text("•")
-                            Text("\(program.durationWeeks) нед.")
-                            Text("•")
-                            Text(program.difficulty.displayName)
-                        }
-                        .font(.caption2.weight(.medium))
-                        .foregroundStyle(Color.atletAccent)
+                        .buttonStyle(.plain)
                     }
-                    .padding(.vertical, 4)
                 }
+                .padding(AtletMetrics.screenPadding)
             }
-            .listStyle(.plain)
+            .background(Color.atletBackground)
         }
         .navigationTitle("Программы (\(filtered.count))")
         .searchable(text: $searchText, prompt: "Поиск программы")

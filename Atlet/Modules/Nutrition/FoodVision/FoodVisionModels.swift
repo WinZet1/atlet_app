@@ -1,0 +1,127 @@
+import CoreGraphics
+import Foundation
+
+enum CookingMethod: String, Codable, CaseIterable, Identifiable {
+    case raw
+    case boiled
+    case steamed
+    case baked
+    case grilled
+    case fried
+    case stewed
+    case ready
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .raw: return "Свежий / сырой"
+        case .boiled: return "Варёный"
+        case .steamed: return "На пару"
+        case .baked: return "Запечённый"
+        case .grilled: return "На гриле"
+        case .fried: return "Жареный"
+        case .stewed: return "Тушёный"
+        case .ready: return "Готовый"
+        }
+    }
+
+    var kcalMultiplier: Double {
+        switch self {
+        case .fried: return 1.18
+        case .baked, .grilled, .stewed: return 1.05
+        default: return 1.0
+        }
+    }
+}
+
+struct FoodTaxonomyComponent: Codable, Hashable {
+    let foodId: String
+    let nameRu: String
+    let share: Double
+    let cookingState: String?
+}
+
+struct FoodTaxonomyClass: Codable, Identifiable, Hashable {
+    let id: String
+    let nameRu: String
+    let category: String
+    let prompts: [String]
+    let densityGPerCm3: Double
+    let typicalHeightCm: Double
+    let shapeFactor: Double
+    let cookingState: String?
+    let components: [FoodTaxonomyComponent]?
+    let confusableWith: [String]?
+    let clarifyHidden: [String]?
+    let mealRole: String?
+}
+
+struct FoodTaxonomyDocument: Codable {
+    let version: Int?
+    let count: Int?
+    let classes: [FoodTaxonomyClass]
+}
+
+struct RecognizedFoodComponent: Identifiable, Hashable {
+    var id: UUID = UUID()
+    var name: String
+    var foodKey: String?
+    var taxonomyId: String?
+    var confidence: Double
+    var grams: Double
+    var areaFraction: Double
+    var densityGPerCm3: Double
+    var typicalHeightCm: Double
+    var shapeFactor: Double
+    var boundingBoxNormalized: CGRect // normalized (0...1) origin top-left
+    var kcalPer100g: Double
+    var proteinPer100g: Double
+    var fatPer100g: Double
+    var carbsPer100g: Double
+    var fiberPer100g: Double
+    var cookingMethod: CookingMethod
+    var alternatives: [String]
+    var confusableWith: [String]
+    var isOilOrSauce: Bool = false
+
+    var kcal: Double { (kcalPer100g * cookingMethod.kcalMultiplier * grams / 100.0 * 10).rounded() / 10 }
+    var protein: Double { (proteinPer100g * grams / 100.0 * 10).rounded() / 10 }
+    var fat: Double { (fatPer100g * (cookingMethod == .fried ? 1.15 : 1.0) * grams / 100.0 * 10).rounded() / 10 }
+    var carbs: Double { (carbsPer100g * grams / 100.0 * 10).rounded() / 10 }
+    var fiber: Double { (fiberPer100g * grams / 100.0 * 10).rounded() / 10 }
+}
+
+struct FoodAnalysisResult {
+    var dishTitle: String
+    var components: [RecognizedFoodComponent]
+    var totalGrams: Double
+    var imageQualityNote: String?
+    var uncertaintyNote: String
+    var clarifyingQuestions: [String]
+    var modeUsed: FoodVisionMode
+    var matchedFromPersonalMemory: Bool
+    var featurePrintData: Data?
+    var colorSignature: [Float]
+
+    var totalKcal: Double { components.reduce(0) { $0 + $1.kcal } }
+    var totalProtein: Double { components.reduce(0) { $0 + $1.protein } }
+    var totalFat: Double { components.reduce(0) { $0 + $1.fat } }
+    var totalCarbs: Double { components.reduce(0) { $0 + $1.carbs } }
+    var totalFiber: Double { components.reduce(0) { $0 + $1.fiber } }
+}
+
+struct LabelOCRResult: Equatable {
+    var kcalPer100g: Double?
+    var proteinPer100g: Double?
+    var fatPer100g: Double?
+    var carbsPer100g: Double?
+    var fiberPer100g: Double?
+    var netWeightGrams: Double?
+    var productTitleGuess: String
+    var rawText: String
+
+    var hasMacros: Bool {
+        kcalPer100g != nil || proteinPer100g != nil || fatPer100g != nil || carbsPer100g != nil
+    }
+}

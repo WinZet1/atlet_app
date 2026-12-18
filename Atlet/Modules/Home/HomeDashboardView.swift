@@ -3,6 +3,7 @@ import SwiftUI
 
 struct HomeDashboardView: View {
     @Environment(ActiveWorkoutManager.self) private var workoutManager
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query private var profiles: [UserProfile]
     @Query private var programs: [WorkoutProgramRecord]
     @Query(sort: \WorkoutSessionRecord.finishedAt, order: .reverse) private var sessions: [WorkoutSessionRecord]
@@ -14,6 +15,7 @@ struct HomeDashboardView: View {
 
     @State private var healthSummary: HealthActivitySummary?
     @State private var showAutoGenerator = false
+    @State private var selectedWeeklyMuscle: MuscleGroup?
 
     private var profile: UserProfile { profiles.first ?? UserProfile() }
     private var activeProgram: WorkoutProgramRecord? { programs.first(where: \.isActive) }
@@ -36,6 +38,10 @@ struct HomeDashboardView: View {
         return sessions.filter { $0.finishedAt >= weekStart }.reduce(0.0) { $0 + $1.totalVolumeKg }
     }
 
+    private var weeklySetsMap: [MuscleGroup: Double] {
+        StrengthMetricsCalculator.weeklySetsByMuscleGroup(sessions: sessions)
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -46,7 +52,9 @@ struct HomeDashboardView: View {
                         unfinishedWorkoutBanner
                     }
 
-                    nextWorkoutCard
+                    nextWorkoutHeroCard
+
+                    weeklyCalendarStrip
 
                     // Weekly activity & PRs
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
@@ -67,6 +75,26 @@ struct HomeDashboardView: View {
                     }
 
                     nutritionSummaryCard
+
+                    // Anatomical muscle load card
+                    AtletCard {
+                        VStack(alignment: .leading, spacing: 10) {
+                            HStack {
+                                Label("Нагрузка на мышцы (7 дн.)", systemImage: "figure.strengthtraining.functional")
+                                    .font(.headline)
+                                Spacer()
+                                if let selectedWeeklyMuscle {
+                                    Text("\(selectedWeeklyMuscle.shortName): \(String(format: "%.0f", weeklySetsMap[selectedWeeklyMuscle] ?? 0))")
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(Color.atletAccent)
+                                }
+                            }
+                            AnatomicalMuscleMapView(
+                                mode: .weeklyVolume(setsByMuscle: weeklySetsMap, selectedMuscle: $selectedWeeklyMuscle),
+                                gender: profile.gender
+                            )
+                        }
+                    }
 
                     recoveryCard
 
@@ -102,20 +130,19 @@ struct HomeDashboardView: View {
             NavigationLink {
                 AIAssistantView()
             } label: {
-                Label("ИИ", systemImage: "sparkles")
+                Label("ИИ-тренер", systemImage: "sparkles")
                     .font(.subheadline.weight(.bold))
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, 13)
                     .padding(.vertical, 8)
-                    .background(Color.atletAccent.opacity(0.14))
                     .foregroundStyle(Color.atletAccent)
-                    .clipShape(Capsule())
+                    .atletLiquidGlass(in: Capsule(), style: .tinted(.atletAccent), interactive: true)
             }
         }
     }
 
     private var unfinishedWorkoutBanner: some View {
         AtletCard {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     Image(systemName: "play.circle.fill")
                         .foregroundStyle(Color.atletSuccess)
@@ -125,7 +152,9 @@ struct HomeDashboardView: View {
                     Text(workoutManager.formattedElapsed)
                         .font(.subheadline.weight(.bold).monospacedDigit())
                 }
-                Text("\(workoutManager.dayName) • Прогресс: \(Int((workoutManager.overallProgressFraction * 100).rounded()))%")
+                ProgressView(value: workoutManager.overallProgressFraction)
+                    .tint(Color.atletSuccess)
+                Text("\(workoutManager.dayName) • Выполнено \(Int((workoutManager.overallProgressFraction * 100).rounded()))%")
                     .font(.caption)
                     .foregroundStyle(Color.atletTextSecondary)
                 AtletPrimaryButton(title: "Вернуться к тренировке", systemImage: "arrow.forward.circle.fill", tint: .atletSuccess) {
@@ -135,9 +164,9 @@ struct HomeDashboardView: View {
         }
     }
 
-    private var nextWorkoutCard: some View {
-        AtletCard {
-            VStack(alignment: .leading, spacing: 10) {
+    private var nextWorkoutHeroCard: some View {
+        AtletCard(padding: 0) {
+            VStack(alignment: .leading, spacing: 0) {
                 if let prog = activeProgram, let nextDay = nextWorkoutDay {
                     let prescription = PeriodizationEngine.prescription(
                         for: prog.periodizationType,
@@ -145,48 +174,150 @@ struct HomeDashboardView: View {
                         totalWeeks: prog.durationWeeks,
                         isMinor: profile.isMinor
                     )
-                    HStack {
-                        Text(prog.name)
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(Color.atletAccent)
-                        Spacer()
-                        Text("Неделя \(prog.currentCycleWeek)/\(prog.durationWeeks)")
-                            .font(.caption2.weight(.semibold))
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(Color.atletSecondarySurface)
-                            .clipShape(Capsule())
-                    }
+                    let coverPath = SeedMediaCatalog.shared.programCover(for: prog)
 
-                    Text(nextDay.name)
-                        .font(.title3.weight(.bold))
-
-                    Text("\(prescription.phaseName) • \(nextDay.exercises.count) упражнений")
-                        .font(.caption)
-                        .foregroundStyle(Color.atletTextSecondary)
-
-                    AtletPrimaryButton(title: "Начать тренировку", systemImage: "play.fill") {
-                        workoutManager.startWorkout(
-                            program: prog,
-                            day: nextDay,
-                            exerciseCatalog: exercisesCatalog,
-                            history: sessions,
-                            settings: settings
+                    ZStack(alignment: .bottomLeading) {
+                        RetinaBundleImage(
+                            relativePath: coverPath,
+                            fallbackSymbol: "dumbbell.fill",
+                            maxPixelSize: 820,
+                            contentMode: .fill
                         )
+                        .frame(height: 148)
+                        .frame(maxWidth: .infinity)
+                        .clipped()
+
+                        LinearGradient(
+                            colors: [.clear, Color.black.opacity(0.75)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack {
+                                Text(prog.name)
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(.white.opacity(0.92))
+                                Spacer()
+                                Text("Неделя \(prog.currentCycleWeek)/\(prog.durationWeeks)")
+                                    .font(.caption2.weight(.bold))
+                                    .padding(.horizontal, 9)
+                                    .padding(.vertical, 4)
+                                    .background(.ultraThinMaterial)
+                                    .foregroundStyle(.white)
+                                    .clipShape(Capsule())
+                            }
+                            Text(nextDay.name)
+                                .font(.title3.weight(.bold))
+                                .foregroundStyle(.white)
+                            Text("\(prescription.phaseName) • \(nextDay.exercises.count) упражнений")
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.85))
+                        }
+                        .padding(14)
                     }
-                } else {
-                    Text("Нет активной программы")
-                        .font(.headline)
-                    Text("Соберите персональный план автоматически или начните свободную тренировку.")
-                        .font(.caption)
-                        .foregroundStyle(Color.atletTextSecondary)
-                    HStack(spacing: 10) {
+
+                    VStack(alignment: .leading, spacing: 12) {
+                        if !nextDay.exercises.isEmpty {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 10) {
+                                    ForEach(nextDay.exercises.prefix(6)) { ex in
+                                        let media = SeedMediaCatalog.shared.exerciseMedia(forKey: ex.exerciseKey)
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            RetinaBundleImage(
+                                                relativePath: media.start,
+                                                fallbackSymbol: ex.equipment.systemImage,
+                                                maxPixelSize: 220,
+                                                contentMode: .fill
+                                            )
+                                            .frame(width: 78, height: 56)
+                                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                            Text(ex.exerciseName)
+                                                .font(.caption2.weight(.medium))
+                                                .lineLimit(1)
+                                                .frame(width: 78, alignment: .leading)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
                         AtletPrimaryButton(title: "Начать тренировку", systemImage: "play.fill") {
-                            workoutManager.startQuickEmptyWorkout(settings: settings)
+                            workoutManager.startWorkout(
+                                program: prog,
+                                day: nextDay,
+                                exerciseCatalog: exercisesCatalog,
+                                history: sessions,
+                                settings: settings
+                            )
                         }
-                        AtletSecondaryButton(title: "Авто-план", systemImage: "wand.and.stars") {
-                            showAutoGenerator = true
+                    }
+                    .padding(14)
+                } else {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Нет активной программы")
+                            .font(.headline)
+                        Text("Соберите персональный план автоматически или начните свободную тренировку.")
+                            .font(.caption)
+                            .foregroundStyle(Color.atletTextSecondary)
+                        HStack(spacing: 10) {
+                            AtletPrimaryButton(title: "Начать тренировку", systemImage: "play.fill") {
+                                workoutManager.startQuickEmptyWorkout(settings: settings)
+                            }
+                            AtletSecondaryButton(title: "Авто-план", systemImage: "wand.and.stars") {
+                                showAutoGenerator = true
+                            }
                         }
+                    }
+                    .padding(14)
+                }
+            }
+        }
+    }
+
+    private var weeklyCalendarStrip: some View {
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: Date())
+        let days: [Date] = (-3...3).compactMap { cal.date(byAdding: .day, value: $0, to: today) }
+        let completedDays = Set(sessions.map { cal.startOfDay(for: $0.finishedAt) })
+
+        return AtletCard(padding: 12) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("Календарь недели")
+                        .font(.subheadline.weight(.bold))
+                    Spacer()
+                    NavigationLink("Вся история") {
+                        WorkoutHistoryView()
+                    }
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Color.atletAccent)
+                }
+
+                HStack(spacing: 6) {
+                    ForEach(days, id: \.self) { date in
+                        let isToday = cal.isDate(date, inSameDayAs: today)
+                        let didTrain = completedDays.contains(date)
+                        let dayNum = cal.component(.day, from: date)
+                        let weekdayIdx = cal.component(.weekday, from: date)
+                        let shortLabel = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"][max(0, min(6, weekdayIdx - 1))]
+
+                        VStack(spacing: 4) {
+                            Text(shortLabel)
+                                .font(.caption2)
+                                .foregroundStyle(isToday ? Color.atletAccent : Color.atletTextSecondary)
+                            Text("\(dayNum)")
+                                .font(.subheadline.weight(.bold).monospacedDigit())
+                                .frame(width: 32, height: 32)
+                                .background(
+                                    didTrain
+                                    ? Color.atletSuccess
+                                    : (isToday ? Color.atletAccent.opacity(0.16) : Color.atletSecondarySurface)
+                                )
+                                .foregroundStyle(didTrain ? .white : (isToday ? Color.atletAccent : Color.atletTextPrimary))
+                                .clipShape(Circle())
+                        }
+                        .frame(maxWidth: .infinity)
                     }
                 }
             }
@@ -198,9 +329,11 @@ struct HomeDashboardView: View {
         let targets = NutritionCalculator.calculateTargets(for: profile, showCaloriesForAdult: settings?.showCaloriesForAdult ?? true)
         let loggedKcal = todayEntries.reduce(0.0) { $0 + $1.kcal }
         let loggedP = todayEntries.reduce(0.0) { $0 + $1.protein }
+        let loggedF = todayEntries.reduce(0.0) { $0 + $1.fat }
+        let loggedC = todayEntries.reduce(0.0) { $0 + $1.carbs }
 
         return AtletCard {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     Label("Питание сегодня", systemImage: "fork.knife")
                         .font(.headline)
@@ -219,14 +352,29 @@ struct HomeDashboardView: View {
                     Text("Записей сегодня: \(todayEntries.count) • Белок: \(Int(loggedP.rounded())) г")
                         .font(.subheadline.weight(.semibold))
                 } else {
-                    if let targetKcal = targets.targetKcal {
-                        Text("\(Int(loggedKcal.rounded())) / \(Int(targetKcal)) ккал • Белок: \(Int(loggedP.rounded())) / \(Int(targets.proteinGrams ?? 0)) г")
-                            .font(.subheadline.weight(.semibold).monospacedDigit())
-                        ProgressView(value: min(1.0, loggedKcal / max(1, targetKcal)))
-                            .tint(Color.atletSuccess)
-                    } else {
-                        Text("Белок сегодня: \(Int(loggedP.rounded())) г")
-                            .font(.subheadline.weight(.semibold))
+                    HStack(spacing: 14) {
+                        if let targetKcal = targets.targetKcal {
+                            MacroProgressRingView(
+                                progress: loggedKcal / max(1, targetKcal),
+                                centerTitle: "\(Int(loggedKcal.rounded()))",
+                                centerSubtitle: "из \(Int(targetKcal))",
+                                tint: .atletAccent,
+                                lineWidth: 9
+                            )
+                            .frame(width: 82, height: 82)
+                        }
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text("Белки: \(Int(loggedP.rounded())) / \(Int(targets.proteinGrams ?? 0)) г")
+                                .font(.caption.weight(.semibold).monospacedDigit())
+                                .foregroundStyle(Color.atletSuccess)
+                            Text("Жиры: \(Int(loggedF.rounded())) / \(Int(targets.fatGrams ?? 0)) г")
+                                .font(.caption.weight(.semibold).monospacedDigit())
+                                .foregroundStyle(Color.atletWarning)
+                            Text("Углеводы: \(Int(loggedC.rounded())) / \(Int(targets.carbsGrams ?? 0)) г")
+                                .font(.caption.weight(.semibold).monospacedDigit())
+                                .foregroundStyle(Color.atletInfo)
+                        }
+                        Spacer()
                     }
                 }
 
@@ -307,8 +455,8 @@ struct HomeDashboardView: View {
     }
 
     private func quickLinkPill(_ title: String, icon: String) -> some View {
-        AtletCard(padding: 10) {
-            VStack(spacing: 5) {
+        AtletCard(padding: 11) {
+            VStack(spacing: 6) {
                 Image(systemName: icon)
                     .font(.headline)
                     .foregroundStyle(Color.atletAccent)

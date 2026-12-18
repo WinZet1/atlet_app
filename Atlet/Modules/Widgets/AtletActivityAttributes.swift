@@ -13,6 +13,7 @@ struct AtletWorkoutAttributes: ActivityAttributes {
         var workoutStartDate: Date
         var completedExercisesCount: Int
         var totalExercisesCount: Int
+        var nextExerciseName: String? = nil
     }
 
     var workoutTitle: String

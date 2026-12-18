@@ -169,9 +169,18 @@ def analyze_photo_request(body, model_caller=call_provider, foods=None):
     if not body.get("imageBase64") or not isinstance(total_grams, (int, float)) or total_grams <= 0:
         return 400, {"error": "Передайте imageBase64 и положительную массу порции totalGrams."}
 
+    local_hyp = body.get("localHypothesis") if isinstance(body.get("localHypothesis"), dict) else None
+    hyp_note = ""
+    if local_hyp and local_hyp.get("dishName"):
+        alts = ", ".join(str(x) for x in (local_hyp.get("alternatives") or [])[:4])
+        hyp_note = (
+            f" Предварительный локальный анализ на устройстве: «{local_hyp.get('dishName')}» "
+            f"(уверенность {local_hyp.get('confidence', '?')}, альтернативы: {alts}). "
+            "Проверь критически по изображению и уточни, если модель ошиблась."
+        )
     prompt = (
         f"Проанализируй фото блюда общей массой {total_grams} г (способ: {body.get('cookingMethodHint', 'не указан')}, "
-        f"подсказка: {body.get('packagingHint', 'нет')}). Верни JSON с полями dishName, dishCategory, cookingMethod, confidence, "
+        f"подсказка: {body.get('packagingHint', 'нет')}).{hyp_note} Верни JSON с полями dishName, dishCategory, cookingMethod, confidence, "
         "isBlurryOrUnreadable, unreadableReason, hasHiddenOilOrSauce, ingredients (nameRu, canonicalFoodIdHint, estimatedSharePercent, state), "
         "alternatives, clarifyingQuestions."
     )

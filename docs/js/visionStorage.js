@@ -208,6 +208,21 @@ export async function getPersonalMemoryCount() {
   }
 }
 
+export async function deletePersonalMeal(id) {
+  try {
+    const db = await openVisionDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_MEMORY, 'readwrite');
+      tx.objectStore(STORE_MEMORY).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function clearPersonalMemory() {
   try {
     const db = await openVisionDB();
@@ -237,7 +252,10 @@ export async function saveConfirmedMealEmbedding({
   segments = [],
   cookingMethod = 'unknown',
   totalGrams = 300,
-  sharpness = 20
+  sharpness = 20,
+  thumbnailDataUrl = '',
+  customRecipeId = null,
+  userNote = ''
 }) {
   if (!embedding || !embedding.length || !dishName) return { saved: false, reason: 'no_embedding' };
   if (sharpness < 4) return { saved: false, reason: 'low_sharpness' };
@@ -294,6 +312,9 @@ export async function saveConfirmedMealEmbedding({
       })),
       cookingMethod,
       totalGrams,
+      thumbnailDataUrl: thumbnailDataUrl || match.thumbnailDataUrl || '',
+      customRecipeId: customRecipeId || match.customRecipeId || null,
+      userNote: userNote || match.userNote || '',
       confirmCount: cnt,
       updatedAt: new Date().toISOString()
     };
@@ -317,6 +338,9 @@ export async function saveConfirmedMealEmbedding({
       dishName: String(dishName).trim(),
       cookingMethod,
       totalGrams,
+      thumbnailDataUrl: thumbnailDataUrl || '',
+      customRecipeId: customRecipeId || null,
+      userNote: userNote || '',
       confirmCount: 1,
       ingredients: ingredients.map(x => ({
         nameRu: x.nameRu,
