@@ -72,8 +72,9 @@ PROGRAM_TO_COVER = {
     "prog_express_45min": "cover_dumbbells",
 }
 
-# 24 clean, realistic dish photographs from TheMealDB (verified URLs)
+# 72 clean, realistic dish photographs from TheMealDB (verified URLs)
 DISH_SOURCES = {
+    # Existing 24
     "dish_oatmeal_berries": "https://www.themealdb.com/images/media/meals/hyk47c1762772689.jpg",
     "dish_omelet_spinach": "https://www.themealdb.com/images/media/meals/yvpuuy1511797244.jpg",
     "dish_syrniki_berries": "https://www.themealdb.com/images/media/meals/c400ok1764439058.jpg",
@@ -98,66 +99,226 @@ DISH_SOURCES = {
     "dish_chocolate_protein_dessert": "https://www.themealdb.com/images/media/meals/yypvst1511386427.jpg",
     "dish_berry_parfait_dessert": "https://www.themealdb.com/images/media/meals/xvsurr1511719182.jpg",
     "dish_protein_smoothie": "https://www.themealdb.com/images/media/meals/pjbaq11784731571.jpg",
+    # Expanded 48 verified photos across all 20 categories
+    "dish_shchi_cabbage_soup": "https://www.themealdb.com/images/media/meals/60oc3k1699009846.jpg",
+    "dish_rosol_chicken_soup": "https://www.themealdb.com/images/media/meals/lx1kkj1593349302.jpg",
+    "dish_split_pea_soup": "https://www.themealdb.com/images/media/meals/xxtsvx1511814083.jpg",
+    "dish_tomato_cream_soup": "https://www.themealdb.com/images/media/meals/stpuws1511191310.jpg",
+    "dish_broccoli_cream_soup": "https://www.themealdb.com/images/media/meals/tvvxpv1511191952.jpg",
+    "dish_carrot_cream_soup": "https://www.themealdb.com/images/media/meals/jcr46d1614763831.jpg",
+    "dish_french_onion_soup": "https://www.themealdb.com/images/media/meals/xvrrux1511783685.jpg",
+    "dish_laksa_noodle_soup": "https://www.themealdb.com/images/media/meals/rvypwy1503069308.jpg",
+    "dish_hot_sour_soup": "https://www.themealdb.com/images/media/meals/1529445893.jpg",
+    "dish_egg_drop_soup": "https://www.themealdb.com/images/media/meals/1529446137.jpg",
+    "dish_pierogi_dumplings": "https://www.themealdb.com/images/media/meals/45xxr21593348847.jpg",
+    "dish_beef_stroganoff": "https://www.themealdb.com/images/media/meals/svprys1511176755.jpg",
+    "dish_goulash_stew": "https://www.themealdb.com/images/media/meals/n1hcou1628770088.jpg",
+    "dish_pot_roast_beef": "https://www.themealdb.com/images/media/meals/ursuup1487348423.jpg",
+    "dish_steak_diane": "https://www.themealdb.com/images/media/meals/vussxq1511882648.jpg",
+    "dish_duck_confit": "https://www.themealdb.com/images/media/meals/wvpvsu1511786158.jpg",
+    "dish_pork_apple_skillet": "https://www.themealdb.com/images/media/meals/h3ijwo1581013377.jpg",
+    "dish_souvlaki_kebab": "https://www.themealdb.com/images/media/meals/rjhf741585564676.jpg",
+    "dish_french_onion_chicken": "https://www.themealdb.com/images/media/meals/b5ft861583188991.jpg",
+    "dish_potato_gratin_chicken": "https://www.themealdb.com/images/media/meals/qwrtut1468418027.jpg",
+    "dish_teriyaki_chicken": "https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg",
+    "dish_pasta_bolognese": "https://www.themealdb.com/images/media/meals/sutysw1468247559.jpg",
+    "dish_pasta_carbonara": "https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg",
+    "dish_fettuccine_alfredo": "https://www.themealdb.com/images/media/meals/0jv5gx1661040802.jpg",
+    "dish_shrimp_linguine": "https://www.themealdb.com/images/media/meals/usywpp1511189717.jpg",
+    "dish_lasagna_bake": "https://www.themealdb.com/images/media/meals/rvxxuy1468312893.jpg",
+    "dish_yaki_udon": "https://www.themealdb.com/images/media/meals/wrustq1511475474.jpg",
+    "dish_sushi_platter": "https://www.themealdb.com/images/media/meals/g046bb1663960946.jpg",
+    "dish_katsudon_bowl": "https://www.themealdb.com/images/media/meals/d8f6qx1604182128.jpg",
+    "dish_gohan_rice": "https://www.themealdb.com/images/media/meals/kw92t41604181871.jpg",
+    "dish_shrimp_fried_noodles": "https://www.themealdb.com/images/media/meals/1529445434.jpg",
+    "dish_honey_teriyaki_salmon": "https://www.themealdb.com/images/media/meals/xxyupu1468262513.jpg",
+    "dish_salmon_avocado_salad": "https://www.themealdb.com/images/media/meals/1549542994.jpg",
+    "dish_greek_chicken_salad": "https://www.themealdb.com/images/media/meals/k29viq1585565980.jpg",
+    "dish_pizza_margherita": "https://www.themealdb.com/images/media/meals/x0lk931587671540.jpg",
+    "dish_burger_tzatziki": "https://www.themealdb.com/images/media/meals/k420tj1585565244.jpg",
+    "dish_chicken_sandwich": "https://www.themealdb.com/images/media/meals/sbx7n71587673021.jpg",
+    "dish_shawarma_plate": "https://www.themealdb.com/images/media/meals/kcv6hj1598733479.jpg",
+    "dish_chicken_tacos": "https://www.themealdb.com/images/media/meals/ypxvwv1505333929.jpg",
+    "dish_fish_tacos": "https://www.themealdb.com/images/media/meals/uvuyxu1503067369.jpg",
+    "dish_shakshuka_pan": "https://www.themealdb.com/images/media/meals/g373701551450225.jpg",
+    "dish_breakfast_potatoes": "https://www.themealdb.com/images/media/meals/1550441882.jpg",
+    "dish_banana_pancakes": "https://www.themealdb.com/images/media/meals/sywswr1511383814.jpg",
+    "dish_nalesniki_crepes": "https://www.themealdb.com/images/media/meals/58bkyo1593350017.jpg",
+    "dish_croissant_rogaliki": "https://www.themealdb.com/images/media/meals/7mxnzz1593350801.jpg",
+    "dish_cream_cheese_tart": "https://www.themealdb.com/images/media/meals/wurrux1468416624.jpg",
+    "dish_apple_tart_pie": "https://www.themealdb.com/images/media/meals/wxywrq1468235067.jpg",
+    "dish_ny_cheesecake": "https://www.themealdb.com/images/media/meals/swttys1511385853.jpg",
 }
 
 
 def pick_dish_for_recipe(recipe):
-    rid = recipe["id"]
     name = recipe["name"].lower()
     cats = set(recipe["categories"])
     ing_ids = {i["foodId"] for i in recipe["ingredients"]}
 
-    # Specific dish matching by ingredients & title
-    if "smoothie" in cats or "смузи" in name or "шейк" in name or "коктейль" in name or "ласси" in name:
+    # Drinks & Smoothies
+    if "smoothie" in cats or "смузи" in name or "шейк" in name or "коктейль" in name or "ласси" in name or "морс" in name:
         return "dish_protein_smoothie"
-    if "шоколад" in name or "брауни" in name or "кекс" in name or "трюфели" in name or "cocoa_powder" in ing_ids:
-        return "dish_chocolate_protein_dessert"
-    if "сырник" in name or "панкейк" in name or "овсяноблин" in name or "вафли" in name or "печенье" in name:
-        return "dish_syrniki_berries"
-    if "запеканка" in name or "суфле" in name or "пудинг" in name or "барк" in name or "парфе" in name or "запечённое яблоко" in name:
-        return "dish_berry_parfait_dessert"
-    if "хумус" in name or "овощные палочки" in name or "нут" in name and "карри" not in name and "салат" not in name:
-        return "dish_hummus_veggies"
-    if "лаваш" in name or "ролл" in name or "пита" in name:
-        return "dish_lavash_wrap"
-    if "тост" in name or "бутерброд" in name or "авокадо" in name and "хлеб" in name:
-        return "dish_avocado_egg_toast"
-    if "омлет" in name or "скрэмбл" in name or "шакшука" in name or "яичница" in name:
-        return "dish_omelet_spinach"
-    if "овсянк" in name or "каша" in name:
-        return "dish_oatmeal_berries"
-    if "творог" in name or "творожн" in name or "рикотта" in name or "йогурт" in name:
-        if "хлебц" in name or "ряженк" in name or "кефир" in name or "snack" in cats:
-            return "dish_kefir_fruit_snack"
-        return "dish_tvorog_bowl"
-    if "кефир" in name or "ряженк" in name or "хлебц" in name or "яблочные дольки" in name or "эдамаме" in name:
-        return "dish_kefir_fruit_snack"
-    if "суп" in name:
+    if "drinks" in cats:
+        return "dish_kefir_fruit_snack" if "espresso_coffee" not in ing_ids else "dish_protein_smoothie"
+
+    # Soups
+    if "soup" in cats or "суп" in name or "борщ" in name or "щи" in name or "уха" in name or "рассольник" in name or "харчо" in name or "шурпа" in name or "окрошк" in name or "свекольник" in name:
+        if "рамен" in name or "лакса" in name or "фо " in name or "удон" in name or "вонтон" in name or "фунчоз" in name:
+            return "dish_laksa_noodle_soup"
+        if "кисло-острый" in name or "кимчи" in name or "том ям" in name or "том кха" in name:
+            return "dish_hot_sour_soup"
+        if "борщ" in name or "щи" in name or "свекольник" in name or "харчо" in name or "солянк" in name:
+            return "dish_shchi_cabbage_soup"
+        if "луковый" in name:
+            return "dish_french_onion_soup"
+        if "томат" in name or "гаспачо" in name:
+            return "dish_tomato_cream_soup"
+        if "брокколи" in name or "зелён" in name or "кабачк" in name or "шпинат" in name or "окрошк" in name:
+            return "dish_broccoli_cream_soup"
+        if "тыкв" in name or "морков" in name:
+            return "dish_carrot_cream_soup"
+        if "горох" in name or "чечевиц" in name:
+            return "dish_split_pea_soup"
+        if "гриб" in name or "лапш" in name or "курин" in name or "фрикадельк" in name:
+            return "dish_rosol_chicken_soup"
+        if "уха" in name or "рыб" in name or "креветк" in name or "сёмг" in name:
+            return "dish_egg_drop_soup"
         return "dish_lentil_soup"
-    if "лапш" in name or "соба" in name:
-        return "dish_soba_noodles"
-    if "паста" in name or "макарон" in name:
+
+    # Bakery & Fast Food
+    if "пицц" in name:
+        return "dish_pizza_margherita"
+    if "бургер" in name:
+        return "dish_burger_tzatziki"
+    if "шаверм" in name or "шаурм" in name or "буррито" in name or "лаваш" in name or "ролл" in name:
+        if "спринг" in name:
+            return "dish_lavash_wrap"
+        return "dish_shawarma_plate"
+    if "тако" in name or "кесадиль" in name or "начос" in name:
+        return "dish_fish_tacos" if ("fishSeafood" in cats) else "dish_chicken_tacos"
+    if "сэндвич" in name or "хот-дог" in name or "бутерброд" in name or "тост" in name:
+        if "авокадо" in name:
+            return "dish_avocado_egg_toast"
+        return "dish_chicken_sandwich"
+    if "блин" in name or "панкейк" in name or "оладь" in name or "драник" in name or "овсяноблин" in name:
+        if "банан" in name or "панкейк" in name:
+            return "dish_banana_pancakes"
+        return "dish_nalesniki_crepes"
+    if "круассан" in name or "слойк" in name or "булочк" in name or "хачапури" in name:
+        return "dish_croissant_rogaliki"
+    if "киш" in name or "пирог" in name or "шарлотк" in name or "кекс" in name or "маффин" in name or "хлеб" in name or "фокачч" in name:
+        if "яблок" in name or "шарлотк" in name or "вишн" in name:
+            return "dish_apple_tart_pie"
+        if "шоколад" in name or "брауни" in name:
+            return "dish_chocolate_protein_dessert"
+        return "dish_cream_cheese_tart"
+
+    # Desserts
+    if "dessert" in cats:
+        if "чизкейк" in name or "запеканк" in name or "ватрушк" in name or "суфле" in name:
+            return "dish_ny_cheesecake"
+        if "шоколад" in name or "брауни" in name or "какао" in name or "трюфел" in name or "тирамису" in name:
+            return "dish_chocolate_protein_dessert"
+        if "сырник" in name or "вафл" in name:
+            return "dish_syrniki_berries"
+        return "dish_berry_parfait_dessert"
+
+    # Pasta & Asian noodles
+    if "лазанья" in name or "запеканка из макарон" in name:
+        return "dish_lasagna_bake"
+    if "удон" in name or "соба" in name or "пад тай" in name or "фунчоз" in name or "рисовая лапша" in name or "чапче" in name:
+        if "креветк" in name:
+            return "dish_shrimp_fried_noodles"
+        if "соба" in name:
+            return "dish_soba_noodles"
+        return "dish_yaki_udon"
+    if "pasta" in cats or "паста" in name or "спагетти" in name or "макарон" in name or "феттучини" in name or "пенне" in name or "тальятелле" in name or "фарфалле" in name or "лингвини" in name:
+        if "болоньезе" in name or "флотски" in name or "митбол" in name or "арабб" in name or "аррабб" in name or "норм" in name:
+            return "dish_pasta_bolognese"
+        if "карбонара" in name:
+            return "dish_pasta_carbonara"
+        if "креветк" in name or "морепродукт" in name or "алио" in name:
+            return "dish_shrimp_linguine"
+        if "альфредо" in name or "сыр" in name or "сливочн" in name or "песто" in name:
+            return "dish_fettuccine_alfredo"
         return "dish_beef_pasta"
-    if "тофу" in name or "сейтан" in name:
-        return "dish_tofu_stirfry"
-    if "креветк" in name or "кальмар" in name or "мидии" in name:
-        return "dish_seafood_plate"
-    if "лосос" in name or "сёмг" in name or "горбуш" in name or "форел" in name or "скумбри" in name or "сельдь" in name:
-        return "dish_salmon_potato"
-    if "треск" in name or "минтай" in name or "хек" in name or "тилапи" in name:
-        return "dish_white_fish_broccoli"
-    if "тунец" in name or "боул" in name:
-        return "dish_tuna_quinoa_bowl"
-    if "салат" in name:
-        return "dish_fresh_protein_salad"
-    if "карри" in name or "чечевиц" in name or "рагу" in name or "тыкв" in name or "баклажан" in name:
+
+    # Asian Rice, Bowls, Sushi
+    if "поке" in name or "суши" in name or "онигири" in name or "кимбап" in name:
+        return "dish_sushi_platter"
+    if "пельмен" in name or "вареник" in name or "гёдза" in name:
+        return "dish_pierogi_dumplings"
+    if "гюдон" in name or "оякодон" in name or "кацудон" in name or "жареный рис" in name:
+        return "dish_katsudon_bowl"
+    if "карри" in name or "дал" in name or "тикка" in name or "масала" in name:
         return "dish_chickpea_curry"
-    if "тефтел" in name or "голубц" in name or "бефстроганов" in name or "печень" in name:
+
+    # Salads
+    if "salad" in cats or "салат" in name or "винегрет" in name:
+        if "лосос" in name or "сёмг" in name:
+            return "dish_salmon_avocado_salad"
+        if "тунец" in name or "тунц" in name or "нисуаз" in name or "мимоза" in name:
+            return "dish_tuna_quinoa_bowl"
+        if "греческ" in name or "цезарь" in name or "курин" in name or "индейк" in name or "говядин" in name or "стейк" in name:
+            return "dish_greek_chicken_salad"
+        return "dish_fresh_protein_salad"
+
+    # Fish & Seafood
+    if "fishSeafood" in cats:
+        if "терияки" in name or "медово" in name or "азиатск" in name or "лосос" in name and "рис" in name:
+            return "dish_honey_teriyaki_salmon"
+        if "креветк" in name or "кальмар" in name or "мидии" in name or "морепродукт" in name:
+            return "dish_seafood_plate"
+        if "лосос" in name or "сёмг" in name or "форел" in name or "горбуш" in name or "скумбри" in name or "сельдь" in name:
+            return "dish_salmon_potato"
+        if "тунец" in name or "тунц" in name:
+            return "dish_tuna_quinoa_bowl"
+        return "dish_white_fish_broccoli"
+
+    # Breakfasts
+    if "breakfast" in cats:
+        if "шакшука" in name or "фриттата" in name:
+            return "dish_shakshuka_pan"
+        if "омлет" in name or "скрэмбл" in name or "яичниц" in name:
+            return "dish_omelet_spinach"
+        if "сырник" in name or "запеканк" in name:
+            return "dish_syrniki_berries"
+        if "овсян" in name or "каша" in name or "отруб" in name:
+            return "dish_oatmeal_berries"
+        if "творог" in name or "творож" in name:
+            return "dish_tvorog_bowl"
+        return "dish_breakfast_potatoes"
+
+    # Meat & Home Style
+    if "бефстроганов" in name or "печен" in name:
+        return "dish_beef_stroganoff"
+    if "гуляш" in name or "азу" in name or "рагу" in name or "чахохбили" in name or "чили" in name or "бургунд" in name:
+        return "dish_goulash_stew"
+    if "стейк" in name or "медальон" in name:
+        return "dish_steak_diane"
+    if "утк" in name or "утин" in name:
+        return "dish_duck_confit"
+    if "шашлык" in name or "люля" in name or "кебаб" in name:
+        return "dish_souvlaki_kebab"
+    if "свин" in name or "оджахури" in name or "рёбрыш" in name:
+        return "dish_pork_apple_skillet"
+    if "котлет" in name or "тефтел" in name or "ёжик" in name or "гречаник" in name or "зразы" in name or "голубц" in name:
         return "dish_meatballs_mash"
-    if "гречк" in name or "перловк" in name or "булгур" in name or "кускус" in name:
-        return "dish_chicken_buckwheat"
-    if "рис" in name or "индейк" in name or "куриц" in name or "курин" in name or "утк" in name or "кролик" in name or "свин" in name:
+    if "терияки" in name or "кунг пао" in name or "кисло-сладк" in name or "карааге" in name:
+        return "dish_teriyaki_chicken"
+    if "плов" in name or "рис" in name:
         return "dish_turkey_rice_veg"
+    if "картофел" in name or "батат" in name or "пюре" in name:
+        return "dish_breakfast_potatoes"
+    if "гречк" in name:
+        return "dish_chicken_buckwheat"
+    if "говядин" in name or "телятин" in name or "баранин" in name:
+        return "dish_pot_roast_beef"
+    if "тофу" in name or "нут" in name or "фасол" in name or "чечевиц" in name:
+        return "dish_tofu_stirfry"
+    if "курин" in name or "индейк" in name:
+        return "dish_french_onion_chicken"
     return "dish_chicken_buckwheat"
 
 
@@ -183,10 +344,10 @@ def main():
             with open(raw_p, "wb") as f:
                 f.write(r.read())
         dst_p = os.path.join(REC_MEDIA_DIR, f"{key}.jpg")
-        return f"{raw_p}\t{dst_p}\t640\t426\t82\tfull"
+        return f"{raw_p}\t{dst_p}\t520\t346\t78\tfull"
 
-    print("Downloading 24 dish photos...")
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+    print(f"Downloading {len(DISH_SOURCES)} dish photos...")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
         dish_lines = list(pool.map(dl_dish, DISH_SOURCES.items()))
     batch_lines.extend(dish_lines)
 

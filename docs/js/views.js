@@ -4,6 +4,7 @@ import {
   DAYS_OF_WEEK,
   EQUIPMENT_LIST,
   EXPERIENCE_LEVELS,
+  FEATURED_RECIPE_CATEGORIES,
   GENDERS,
   INJURY_LIMITATIONS,
   MEAL_SLOTS,
@@ -14,6 +15,12 @@ import {
   TRAINING_GOALS,
   availableGoalsForAge
 } from './constants.js';
+import {
+  COOKING_METHOD_LABELS,
+  PantryRecipeMatcher,
+  PopularFoodsTracker,
+  calculateWithUncertainty
+} from './foodVision.js';
 import {
   NutritionCalculator,
   PeriodizationEngine,
@@ -211,13 +218,9 @@ export function renderOnboarding(ui, state) {
   `;
 }
 
-export function renderMainApp(ui, state, seed, activeWorkout) {
-  const allPrograms = [...state.customPrograms, ...seed.programs];
-  const activeProgram = allPrograms.find((p) => p.id === state.activeProgramId) || null;
-  const allExercises = [...seed.exercises, ...state.customExercises];
-  const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
-  const tab = ui.tab;
+const TAB_ORDER = ['home', 'workouts', 'nutrition', 'progress', 'profile'];
 
+export function getMainHeaderMeta(tab) {
   const titles = {
     home: 'Атлет',
     workouts: 'Тренировки',
@@ -225,33 +228,50 @@ export function renderMainApp(ui, state, seed, activeWorkout) {
     progress: 'Прогресс',
     profile: 'Профиль'
   };
+  const actions = {
+    home: '<button type="button" class="lg-pill-btn" data-action="open-modal" data-modal="ai">ИИ-тренер</button>',
+    workouts: '<button type="button" class="lg-pill-btn" data-action="open-modal" data-modal="exercises">Упражнения</button>',
+    nutrition: '<button type="button" class="lg-pill-btn" data-action="open-modal" data-modal="shopping">Покупки</button>'
+  };
+  return {
+    title: titles[tab] || 'Атлет',
+    actionHTML: actions[tab] || '',
+    tabIdx: Math.max(0, TAB_ORDER.indexOf(tab))
+  };
+}
 
-  let content = '';
-  if (tab === 'home') content = renderHomeTab(ui, state, seed, activeProgram, allExercises);
-  else if (tab === 'workouts') content = renderWorkoutsTab(ui, state, seed, allPrograms, activeProgram, allExercises);
-  else if (tab === 'nutrition') content = renderNutritionTab(ui, state, seed, allFoods);
-  else if (tab === 'progress') content = renderProgressTab(ui, state, activeProgram, allExercises);
-  else content = renderProfileTab(ui, state);
+export function renderMainTabContent(ui, state, seed, activeWorkout) {
+  const allPrograms = [...state.customPrograms, ...seed.programs];
+  const activeProgram = allPrograms.find((p) => p.id === state.activeProgramId) || null;
+  const allExercises = [...seed.exercises, ...state.customExercises];
+  const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+  const tab = ui.tab;
 
+  if (tab === 'home') return renderHomeTab(ui, state, seed, activeProgram, allExercises);
+  if (tab === 'workouts') return renderWorkoutsTab(ui, state, seed, allPrograms, activeProgram, allExercises);
+  if (tab === 'nutrition') return renderNutritionTab(ui, state, seed, allFoods);
+  if (tab === 'progress') return renderProgressTab(ui, state, activeProgram, allExercises);
+  return renderProfileTab(ui, state);
+}
+
+export function renderMainApp(ui, state, seed, activeWorkout, { animateMain = true } = {}) {
+  const meta = getMainHeaderMeta(ui.tab);
+  const content = renderMainTabContent(ui, state, seed, activeWorkout);
   const miniBar = activeWorkout.renderMiniBar();
   const hasMini = Boolean(miniBar);
 
   return `
-    <header class="top-header">
+    <header class="top-header" id="top-header">
       <div>
-        <h1 class="top-header-title">${titles[tab]}</h1>
+        <h1 class="top-header-title" id="top-header-title">${meta.title}</h1>
       </div>
-      <div class="row-wrap" style="gap:8px">
-        ${tab === 'home' ? '<button type="button" class="btn btn-sm btn-secondary" data-action="open-modal" data-modal="ai">ИИ-тренер</button>' : ''}
-        ${tab === 'workouts' ? '<button type="button" class="btn btn-sm btn-secondary" data-action="open-modal" data-modal="exercises">Упражнения</button>' : ''}
-        ${tab === 'nutrition' ? '<button type="button" class="btn btn-sm btn-secondary" data-action="open-modal" data-modal="shopping">Покупки</button>' : ''}
-      </div>
+      <div class="row-wrap" id="top-header-actions" style="gap:8px">${meta.actionHTML}</div>
     </header>
-    <main class="main-scroll ${hasMini ? 'has-mini-bar' : ''}">
+    <main id="main-content" class="main-scroll${animateMain ? ' anim-enter' : ''}${hasMini ? ' has-mini-bar' : ''}">
       ${content}
     </main>
-    ${miniBar}
-    ${renderTabBar(tab)}
+    <div id="mini-bar-slot">${miniBar}</div>
+    ${renderTabBar(ui.tab)}
   `;
 }
 
@@ -263,8 +283,10 @@ function renderTabBar(activeTab) {
     { id: 'progress', label: 'Прогресс', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>' },
     { id: 'profile', label: 'Профиль', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>' }
   ];
+  const tabIdx = Math.max(0, TAB_ORDER.indexOf(activeTab));
   return `
-    <nav class="tab-bar" aria-label="Основная навигация">
+    <nav class="tab-bar" id="tab-bar" style="--tab-idx:${tabIdx}" aria-label="Основная навигация">
+      <div class="tab-indicator" aria-hidden="true"></div>
       ${tabs
         .map(
           (t) => `
@@ -351,7 +373,7 @@ function renderHomeTab(ui, state, seed, activeProgram, allExercises) {
             const src = cat?.startImage;
             const title = cat?.name || ex.exerciseName || '';
             return src
-              ? `<div class="hero-ex-thumb"><img src="${escapeHTML(src)}" alt="" loading="lazy" /><span>${escapeHTML(title)}</span></div>`
+              ? `<div class="hero-ex-thumb" data-action="open-ex-detail" data-id="${escapeHTML(ex.exerciseId)}"><img src="${escapeHTML(src)}" alt="" loading="lazy" decoding="async" /><span>${escapeHTML(title)}</span></div>`
               : '';
           })
           .join('')}
@@ -394,14 +416,14 @@ function renderHomeTab(ui, state, seed, activeProgram, allExercises) {
 
     <!-- Hero Upcoming Workout Card -->
     <div class="hero-cover-card">
-      <img class="hero-cover-bg" src="${escapeHTML(coverSrc)}" alt="" />
+      <img class="hero-cover-bg" src="${escapeHTML(coverSrc)}" alt="" fetchpriority="high" />
       <div class="hero-cover-scrim"></div>
       <div class="hero-cover-content">
         ${
           activeProgram && nextDay
             ? `
-          <div class="row-between">
-            <span class="glass-pill">${escapeHTML(activeProgram.name)}</span>
+          <div class="row-between" style="flex-wrap:nowrap">
+            <span class="glass-pill glass-pill-trunc">${escapeHTML(activeProgram.name)}</span>
             <span class="glass-pill">Неделя ${curWeek}/${activeProgram.durationWeeks}</span>
           </div>
           <div>
@@ -432,16 +454,18 @@ function renderHomeTab(ui, state, seed, activeProgram, allExercises) {
 
     <!-- Weekly Progress Rings -->
     <div class="grid-2">
-      <div class="card">
+      <div class="card ring-tile">
         ${renderProgressRingSVG(weekSessions.length, plannedPerWeek, {
           color: 'var(--accent)',
+          size: 52,
           label: `${weekSessions.length} из ${plannedPerWeek}`,
           sublabel: `Тоннаж: ${weekTonnage} кг`
         })}
       </div>
-      <div class="card">
+      <div class="card ring-tile">
         ${renderProgressRingSVG(adherence, 100, {
           color: 'var(--success)',
+          size: 52,
           label: 'Дисциплина',
           sublabel: 'За 4 недели'
         })}
@@ -453,7 +477,7 @@ function renderHomeTab(ui, state, seed, activeProgram, allExercises) {
       <div class="row-wrap" style="gap:12px;flex:1;min-width:0">
         ${
           latestPREx?.startImage
-            ? `<div class="ex-thumb-box img-frame" style="flex:0 0 64px;height:48px"><img src="${escapeHTML(latestPREx.startImage)}" alt="" loading="lazy" /></div>`
+            ? `<div class="ex-thumb-box img-frame" style="flex:0 0 64px;height:48px"><img src="${escapeHTML(latestPREx.startImage)}" alt="" loading="lazy" decoding="async" /></div>`
             : `<div class="icon-btn" style="width:48px;height:48px;font-size:20px">🏆</div>`
         }
         <div style="min-width:0">
@@ -471,7 +495,7 @@ function renderHomeTab(ui, state, seed, activeProgram, allExercises) {
         <span class="bold">Нагрузка на мышцы (7 дн.)</span>
         ${ui.selectedMuscle ? `<span class="xs bold" style="color:var(--accent)">${MUSCLE_GROUPS[ui.selectedMuscle]?.short}: ${Math.round(weeklyVolumeMap[ui.selectedMuscle] || 0)} подх.</span>` : ''}
       </div>
-      ${renderMuscleMap({ mode: 'volume', volumeMap: weeklyVolumeMap, selectedMuscle: ui.selectedMuscle, side: ui.mapSide })}
+      ${renderMuscleMap({ mode: 'volume', volumeMap: weeklyVolumeMap, selectedMuscle: ui.selectedMuscle, side: ui.mapSide, gender: state.profile.gender })}
     </div>
 
     <!-- Nutrition Donut Summary -->
@@ -608,9 +632,32 @@ function renderNutritionTab(ui, state, seed, allFoods) {
   const totC = entries.reduce((a, e) => a + e.carbs, 0);
   const totFib = entries.reduce((a, e) => a + (e.fiber || 0), 0);
 
-  const featuredRecipes = seed.recipes.slice(0, 4);
+  const allRecipes = [...(state.customRecipes || []), ...seed.recipes];
+  const featuredRecipes = allRecipes.slice(0, 4);
+  const quickFoods = PopularFoodsTracker.getQuickFoods(state, allFoods, 8);
+  const savedVision = (state.savedRecognizedDishes || []).slice(0, 4);
 
   return `
+    <!-- AI Food Vision Hero Banner -->
+    <div class="vision-hero-banner">
+      <div class="row-between" style="position:relative;z-index:1">
+        <div>
+          <div class="xs bold" style="color:rgba(255,255,255,0.72);text-transform:uppercase;letter-spacing:0.06em">Умный учёт питания</div>
+          <div style="font-size:19px;font-weight:900;margin-top:2px">Оценка блюда по фото</div>
+        </div>
+        <button type="button" class="lg-pill-btn accent" data-action="open-food-vision">📷 Распознать блюдо</button>
+      </div>
+      <div class="xs" style="color:rgba(255,255,255,0.78);position:relative;z-index:1">
+        ИИ определяет состав и способ приготовления, вы задаёте общий вес, а пищевая база рассчитывает БЖУ с диапазоном точности.
+      </div>
+      <div class="row-wrap" style="gap:7px;position:relative;z-index:1">
+        <button type="button" class="lg-pill-btn" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.22);font-size:12px;min-height:32px;padding:4px 10px" data-action="open-modal" data-modal="label-scan">🏷 Этикетка</button>
+        <button type="button" class="lg-pill-btn" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.22);font-size:12px;min-height:32px;padding:4px 10px" data-action="open-modal" data-modal="text-meal">✍️ Текстом</button>
+        <button type="button" class="lg-pill-btn" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.22);font-size:12px;min-height:32px;padding:4px 10px" data-action="open-modal" data-modal="barcode">📷 Штрихкод</button>
+        <button type="button" class="lg-pill-btn" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.22);font-size:12px;min-height:32px;padding:4px 10px" data-action="open-fridge-recipes">🧊 Продукты дома</button>
+      </div>
+    </div>
+
     <div class="card stack-sm">
       <div class="bold">${escapeHTML(targets.headlineNote)}</div>
       <div class="xs muted">${escapeHTML(targets.detailedGuidance)}</div>
@@ -641,6 +688,39 @@ function renderNutritionTab(ui, state, seed, allFoods) {
       }
     </div>
 
+    <!-- Quick Popular & Saved Strip -->
+    ${
+      quickFoods.length || savedVision.length
+        ? `<div class="stack-sm">
+             <div class="section-header"><h2>Быстрое добавление</h2><button type="button" class="btn btn-sm btn-neutral" style="min-height:26px;padding:2px 9px" data-action="open-create-recipe">+ Своё блюдо</button></div>
+             <div class="popular-strip">
+               ${savedVision
+                 .map(
+                   (d) => `
+                 <button type="button" class="popular-chip" data-action="open-saved-vision" data-id="${escapeHTML(d.id)}">
+                   <span class="xs bold" style="color:var(--accent)">★ Сохранённое</span>
+                   <span class="small bold" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(d.dishName)}</span>
+                   <span class="xs muted">${d.totalGrams} г • Б ${Math.round(d.totals?.protein || 0)} г</span>
+                 </button>
+               `
+                 )
+                 .join('')}
+               ${quickFoods
+                 .map(
+                   (qf) => `
+                 <button type="button" class="popular-chip" data-action="quick-log-popular" data-key="${escapeHTML(qf.key)}">
+                   <span class="xs muted">+ ${qf.lastGrams} г</span>
+                   <span class="small bold" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(qf.title)}</span>
+                   <span class="xs muted">${showCal && qf.lastPer100 ? `${Math.round((qf.lastPer100.kcal * qf.lastGrams) / 100)} ккал • ` : ''}${qf.lastPer100 ? `Б ${Math.round((qf.lastPer100.protein * qf.lastGrams) / 100)} г` : ''}</span>
+                 </button>
+               `
+                 )
+                 .join('')}
+             </div>
+           </div>`
+        : ''
+    }
+
     <!-- Water Widget -->
     <div class="card stack-sm">
       <div class="row-between">
@@ -655,18 +735,23 @@ function renderNutritionTab(ui, state, seed, allFoods) {
       </div>
     </div>
 
-    <!-- Featured Recipes Showcase -->
+    <!-- 20 Recipe Categories Scroll Strip -->
     <div class="section-header">
-      <h2>Рецепты (${seed.recipes.length})</h2>
-      <button type="button" class="btn btn-sm btn-secondary" style="min-height:28px;padding:4px 10px" data-action="open-modal" data-modal="recipes">Все рецепты</button>
+      <h2>Блюда и рецепты (${allRecipes.length})</h2>
+      <button type="button" class="btn btn-sm btn-secondary" style="min-height:28px;padding:4px 10px" data-action="open-modal" data-modal="recipes">Все (${allRecipes.length})</button>
     </div>
+    <div class="cat-scroll-strip">
+      ${FEATURED_RECIPE_CATEGORIES.map((cat) => `<button type="button" class="cat-pill-card" data-action="open-recipe-cat" data-cat="${cat}">${RECIPE_CATEGORIES[cat] || cat}</button>`).join('')}
+    </div>
+
+    <!-- Featured Recipes Showcase -->
     <div class="recipe-grid">
       ${featuredRecipes
         .map(
           (r) => `
         <div class="recipe-photo-card" data-action="open-recipe-detail" data-id="${escapeHTML(r.id)}">
           <div class="recipe-photo-wrap img-frame">
-            <img src="${escapeHTML(r.dishImage || './media/recipes/dish_chicken_buckwheat.jpg')}" alt="${escapeHTML(r.name)}" loading="lazy" />
+            <img src="${escapeHTML(r.dishImage || './media/recipes/dish_chicken_buckwheat.jpg')}" alt="${escapeHTML(r.name)}" loading="lazy" decoding="async" />
             <div class="recipe-photo-overlay">
               <span class="glass-pill">⏱ ${r.prepTimeMinutes}м</span>
               <span class="glass-pill">Б ${Math.round(r.proteinPerServing)}г</span>
@@ -692,11 +777,25 @@ function renderNutritionTab(ui, state, seed, allFoods) {
     ${Object.entries(MEAL_SLOTS)
       .map(([slotKey, slotName]) => {
         const slotEntries = entries.filter((e) => e.mealSlot === slotKey);
+        const slotMeta = {
+          breakfast: { cls: 'warning', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' },
+          lunch: { cls: 'accent', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3v8a3 3 0 0 0 6 0V3M10 3v18M18 3v18"/></svg>' },
+          dinner: { cls: 'purple', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>' },
+          snack: { cls: 'success', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c4 0 7 3 7 8 0 6-3 10-7 10S5 17 5 11c0-5 3-8 7-8z"/><path d="M12 3c1-2 3-2 4-2"/></svg>' }
+        }[slotKey] || { cls: 'info', icon: '' };
+        const slotKcal = Math.round(slotEntries.reduce((a, e) => a + (e.kcal || 0), 0));
+        const slotProt = Math.round(slotEntries.reduce((a, e) => a + (e.protein || 0), 0));
         return `
         <div class="card stack-sm">
           <div class="row-between">
-            <span class="bold">${slotName}</span>
-            <div class="row-wrap" style="gap:6px">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0">
+              <span class="icon-badge ${slotMeta.cls}">${slotMeta.icon}</span>
+              <div style="min-width:0">
+                <div class="bold small">${slotName}</div>
+                ${slotEntries.length ? `<div class="xs muted">${showCal ? `${slotKcal} ккал` : `Б ${slotProt} г`}</div>` : ''}
+              </div>
+            </div>
+            <div class="row-wrap" style="gap:6px;flex-shrink:0">
               <button type="button" class="btn btn-sm btn-neutral" data-action="copy-yesterday-meal" data-slot="${slotKey}" title="Копировать вчерашний">📋</button>
               <button type="button" class="btn btn-sm btn-secondary" data-action="open-add-food" data-slot="${slotKey}">+ Добавить</button>
             </div>
@@ -723,7 +822,7 @@ function renderNutritionTab(ui, state, seed, allFoods) {
       })
       .join('')}
 
-    <div class="xs muted">База: ${allFoods.length} продуктов + Open Food Facts (ODbL).</div>
+    <div class="xs muted">База: ${allFoods.length} продуктов • ${allRecipes.length} блюд • Open Food Facts / USDA FDC.</div>
   `;
 }
 
@@ -799,7 +898,7 @@ function renderProgressTab(ui, state, activeProgram, allExercises) {
         <span class="bold">Карта нагрузки по мышцам</span>
         ${ui.selectedMuscle ? `<span class="xs bold" style="color:var(--accent)">${MUSCLE_GROUPS[ui.selectedMuscle]?.short}: ${Math.round(weeklyVolumeMap[ui.selectedMuscle] || 0)} подх.</span>` : ''}
       </div>
-      ${renderMuscleMap({ mode: 'volume', volumeMap: weeklyVolumeMap, selectedMuscle: ui.selectedMuscle, side: ui.mapSide })}
+      ${renderMuscleMap({ mode: 'volume', volumeMap: weeklyVolumeMap, selectedMuscle: ui.selectedMuscle, side: ui.mapSide, gender: state.profile.gender })}
     </div>
 
     <div class="card stack-sm">
@@ -846,22 +945,50 @@ function renderProgressTab(ui, state, activeProgram, allExercises) {
 
 function renderProfileTab(ui, state) {
   const p = state.profile;
+  const initial = escapeHTML((p.name || 'А').trim().charAt(0).toUpperCase() || 'А');
+  const hM = Math.max(1, (Number(p.heightCm) || 175) / 100);
+  const bmi = (Number(p.weightKg) / (hM * hM)).toFixed(1);
   return `
-    <div class="card row-between">
-      <div>
-        <div class="bold" style="font-size:20px">${escapeHTML(p.name)}</div>
-        <div class="small muted">${p.age} лет • ${Math.round(p.heightCm)} см • ${formatWeight(p.weightKg)} кг</div>
-        <div class="xs bold" style="color:var(--accent);margin-top:3px">${escapeHTML(TRAINING_GOALS[p.primaryGoal] || '')}</div>
+    <div class="card stack-sm">
+      <div class="row-between">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0">
+          <div class="avatar-monogram">${initial}</div>
+          <div style="min-width:0">
+            <div class="bold" style="font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(p.name)}</div>
+            <div class="xs bold" style="color:var(--accent);margin-top:2px">${escapeHTML(TRAINING_GOALS[p.primaryGoal] || '')}</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary" style="flex-shrink:0" data-action="open-modal" data-modal="edit-profile">Изменить</button>
       </div>
-      <button type="button" class="btn btn-sm btn-secondary" data-action="open-modal" data-modal="edit-profile">Изменить</button>
+      <div class="row-wrap" style="gap:6px">
+        <span class="badge">${p.age} лет</span>
+        <span class="badge">${Math.round(p.heightCm)} см</span>
+        <span class="badge">${formatWeight(p.weightKg)} кг</span>
+        <span class="badge badge-info">ИМТ ${bmi}</span>
+      </div>
     </div>
 
-    <div class="card stack-sm">
-      <div class="list-row" data-action="open-modal" data-modal="ai"><span class="bold small">✨ ИИ-помощник (консультант)</span><span>→</span></div>
-      <div class="list-row" data-action="open-modal" data-modal="knowledge"><span class="bold small">📚 База знаний (16 статей)</span><span>→</span></div>
-      <div class="list-row" data-action="open-modal" data-modal="exercises"><span class="bold small">🏋️ Библиотека упражнений</span><span>→</span></div>
-      <div class="list-row" data-action="open-modal" data-modal="history"><span class="bold small">📅 История и календарь</span><span>→</span></div>
-      <div class="list-row" data-action="open-modal" data-modal="settings"><span class="bold small">⚙️ Настройки, тема и резервная копия</span><span>→</span></div>
+    <div class="card stack-sm" style="padding:4px 14px">
+      <div class="list-row" data-action="open-modal" data-modal="ai">
+        <span style="display:flex;align-items:center;gap:10px"><span class="icon-badge purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 5.3L19.5 10l-5.3 2.2L12 17.5l-2.2-5.3L4.5 10l5.3-1.7z"/></svg></span><span class="bold small">ИИ-помощник (консультант)</span></span>
+        <span class="muted">→</span>
+      </div>
+      <div class="list-row" data-action="open-modal" data-modal="knowledge">
+        <span style="display:flex;align-items:center;gap:10px"><span class="icon-badge info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="bold small">База знаний (16 статей)</span></span>
+        <span class="muted">→</span>
+      </div>
+      <div class="list-row" data-action="open-modal" data-modal="exercises">
+        <span style="display:flex;align-items:center;gap:10px"><span class="icon-badge accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg></span><span class="bold small">Библиотека упражнений</span></span>
+        <span class="muted">→</span>
+      </div>
+      <div class="list-row" data-action="open-modal" data-modal="history">
+        <span style="display:flex;align-items:center;gap:10px"><span class="icon-badge success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="bold small">История и календарь</span></span>
+        <span class="muted">→</span>
+      </div>
+      <div class="list-row" data-action="open-modal" data-modal="settings">
+        <span style="display:flex;align-items:center;gap:10px"><span class="icon-badge warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 0 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 0 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 0 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="bold small">Настройки, тема и резервная копия</span></span>
+        <span class="muted">→</span>
+      </div>
     </div>
 
     <div class="card stack-sm">
@@ -874,7 +1001,7 @@ function renderProfileTab(ui, state) {
 
 // MARK: - Modal Sheets
 
-export function renderActiveModal(ui, state, seed) {
+export function renderActiveModal(ui, state, seed, { animateModal = true } = {}) {
   if (!ui.modal) return '';
   const allExercises = [...seed.exercises, ...state.customExercises];
   const allPrograms = [...state.customPrograms, ...seed.programs];
@@ -894,7 +1021,8 @@ export function renderActiveModal(ui, state, seed) {
       if (ui.exSearch && !ex.name.toLowerCase().includes(ui.exSearch.toLowerCase())) return false;
       return true;
     });
-    body = `
+      const exShown = filtered.slice(0, ui.exLimit || 36);
+      body = `
       <div class="row-between">
         <input type="search" class="input" placeholder="Поиск упражнения…" value="${escapeHTML(ui.exSearch)}" data-ui-input="exSearch" />
         <button type="button" class="btn btn-sm btn-secondary" data-action="open-modal" data-modal="create-exercise">+ Своё</button>
@@ -912,7 +1040,8 @@ export function renderActiveModal(ui, state, seed) {
                 mode: 'explorer',
                 selectedMuscle: ui.exMuscle || null,
                 side: ui.mapSide,
-                clickAction: 'explore-muscle'
+                clickAction: 'explore-muscle',
+                gender: state.profile.gender
               })
             : ''
         }
@@ -933,13 +1062,13 @@ export function renderActiveModal(ui, state, seed) {
       </div>
 
       <div class="xs muted">Найдено: ${filtered.length}</div>
-      ${filtered
+      ${exShown
         .map(
           (ex) => `
         <div class="exercise-rich-card" data-action="open-ex-detail" data-id="${escapeHTML(ex.id)}">
           ${
             ex.startImage
-              ? `<div class="ex-thumb-box img-frame"><img src="${escapeHTML(ex.startImage)}" alt="${escapeHTML(ex.name)}" loading="lazy" /></div>`
+              ? `<div class="ex-thumb-box img-frame"><img src="${escapeHTML(ex.startImage)}" alt="${escapeHTML(ex.name)}" loading="lazy" decoding="async" /></div>`
               : `<div class="ex-thumb-box" style="display:grid;place-items:center;background:var(--surface-2)">🏋️</div>`
           }
           <div style="flex:1;min-width:0">
@@ -955,6 +1084,11 @@ export function renderActiveModal(ui, state, seed) {
       `
         )
         .join('')}
+      ${
+        filtered.length > exShown.length
+          ? `<button type="button" class="btn btn-secondary btn-block" data-action="load-more-ex" data-auto-more="load-more-ex">Показать ещё (${exShown.length} из ${filtered.length})</button>`
+          : ''
+      }
     `;
   } else if (modal === 'exercise-detail') {
     const ex = allExercises.find((e) => e.id === ui.detailId);
@@ -980,9 +1114,9 @@ export function renderActiveModal(ui, state, seed) {
       body = `
         ${
           ex.startImage && ex.endImage
-            ? `<div class="demo-stage">
-                 <img id="detail-demo-0" src="${escapeHTML(ex.startImage)}" alt="Исходное положение" style="opacity:${ui.detailDemoFrame === 0 ? 1 : 0}" />
-                 <img id="detail-demo-1" src="${escapeHTML(ex.endImage)}" alt="Конечное положение" style="opacity:${ui.detailDemoFrame === 1 ? 1 : 0}" />
+            ? `<div class="demo-stage img-frame">
+                 <img id="detail-demo-0" src="${escapeHTML(ex.startImage)}" alt="Исходное положение" fetchpriority="high" style="opacity:${ui.detailDemoFrame === 0 ? 1 : 0}" />
+                 <img id="detail-demo-1" src="${escapeHTML(ex.endImage)}" alt="Конечное положение" fetchpriority="high" style="opacity:${ui.detailDemoFrame === 1 ? 1 : 0}" />
                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.06) 45%, rgba(0,0,0,0.72) 100%);pointer-events:none"></div>
                  <div class="demo-controls-bar">
                    <span class="glass-pill" id="detail-demo-phase">${ui.detailDemoFrame === 0 ? 'Исходное положение' : 'Конечное положение'}</span>
@@ -1007,7 +1141,7 @@ export function renderActiveModal(ui, state, seed) {
           <button type="button" class="btn btn-primary btn-block" data-action="add-ex-to-workout" data-id="${escapeHTML(ex.id)}">+ Добавить в тренировку</button>
         </div>
 
-        <div class="card">${renderMuscleMap({ mode: 'exercise', primary: ex.primaryMuscle, secondary: ex.secondaryMuscles || [], side: ui.mapSide })}</div>
+        <div class="card">${renderMuscleMap({ mode: 'exercise', primary: ex.primaryMuscle, secondary: ex.secondaryMuscles || [], side: ui.mapSide, gender: state.profile.gender })}</div>
 
         <div class="card stack-sm">
           <div class="row-between"><span class="bold">Личный рекорд</span><span class="bold" style="color:var(--success)">${bestPR ? `${formatWeight(bestPR.weightKg)} кг × ${bestPR.reps}` : 'Пока нет'}</span></div>
@@ -1104,7 +1238,7 @@ export function renderActiveModal(ui, state, seed) {
 
       body = `
         <div class="hero-cover-card" style="min-height:195px">
-          <img class="hero-cover-bg" src="${escapeHTML(p.coverImage || './media/programs/cover_fullbody.jpg')}" alt="" />
+          <img class="hero-cover-bg" src="${escapeHTML(p.coverImage || './media/programs/cover_fullbody.jpg')}" alt="" fetchpriority="high" />
           <div class="hero-cover-scrim"></div>
           <div class="hero-cover-content">
             <div class="row-wrap">
@@ -1169,7 +1303,7 @@ export function renderActiveModal(ui, state, seed) {
                      const img = cat?.startImage;
                      return `
                        <div class="exercise-rich-card" style="padding:8px" data-action="open-ex-detail" data-id="${escapeHTML(ex.exerciseId)}">
-                         ${img ? `<div class="ex-thumb-box img-frame" style="flex:0 0 64px;height:46px"><img src="${escapeHTML(img)}" alt="" loading="lazy" /></div>` : ''}
+                         ${img ? `<div class="ex-thumb-box img-frame" style="flex:0 0 64px;height:46px"><img src="${escapeHTML(img)}" alt="" loading="lazy" decoding="async" /></div>` : ''}
                          <div style="flex:1;min-width:0">
                            <div class="small bold">${escapeHTML(cat?.name || ex.exerciseName || ex.exerciseId)}</div>
                            <div class="xs muted">${ex.workingSets} × ${ex.repMin}–${ex.repMax} повт. • отдых ${ex.restSeconds}с • RIR ${ex.targetRIR}</div>
@@ -1425,7 +1559,8 @@ export function renderActiveModal(ui, state, seed) {
       `;
     }
   } else if (modal === 'barcode') {
-    title = 'Сканер штрихкода';
+    title = 'Штрихкод и базы продуктов';
+    const usdaList = ui.usdaResults || [];
     body = `
       <div class="card stack-sm">
         <video id="barcode-video" class="scanner-video" autoplay playsinline muted></video>
@@ -1435,6 +1570,430 @@ export function renderActiveModal(ui, state, seed) {
       <div class="card stack-sm">
         <div class="field"><label>Ручной ввод штрихкода</label><input class="input" id="manual-barcode" inputmode="numeric" placeholder="Например: 4607025392408" /></div>
         <button type="button" class="btn btn-primary btn-block" data-action="lookup-manual-barcode">Найти в Open Food Facts</button>
+      </div>
+      <div class="card stack-sm">
+        <div class="bold small">Поиск в USDA FoodData Central (через сервер)</div>
+        <div class="row-between" style="gap:8px">
+          <input class="input" id="usda-search-input" placeholder="Например: chicken breast, oats..." />
+          <button type="button" class="btn btn-sm btn-secondary" style="flex-shrink:0" data-action="search-usda">Найти</button>
+        </div>
+        ${
+          usdaList.length
+            ? usdaList
+                .map(
+                  (f) => `
+              <div class="list-row" data-action="pick-usda-food" data-id="${escapeHTML(f.id)}">
+                <div>
+                  <div class="small bold">${escapeHTML(f.name)}</div>
+                  <div class="xs muted">${Math.round(f.kcalPer100g)} ккал • Б ${f.proteinPer100g} Ж ${f.fatPer100g} У ${f.carbsPer100g}</div>
+                </div>
+                <span class="badge badge-success">USDA</span>
+              </div>`
+                )
+                .join('')
+            : '<div class="xs muted">Для поиска в USDA укажите URL серверного бэкенда в Настройках.</div>'
+        }
+      </div>
+    `;
+  } else if (modal === 'food-vision') {
+    title = 'Распознать блюдо по фото';
+    const v = ui.vision;
+    const isMinor = Number(state.profile.age) < 18;
+    const mode = state.settings.visionMode || 'offline';
+    const hasBackend = Boolean((state.settings.aiBackendURL || '').trim());
+    const hasConsent = Boolean(state.settings.allowFoodPhotoAI);
+    const eng = v.engineStatus || { primaryCached: false, ensembleCached: false, totalMB: 0, primarySizeMB: 21.8, ensembleExtraMB: 127.1, memoryCount: 0, runtimeBackend: 'WASM SIMD' };
+    const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+    const calc = v.ingredients.length
+      ? calculateWithUncertainty(v.ingredients, { cookingMethod: v.cookingMethod, confidence: v.confidence, profile: state.profile })
+      : null;
+
+    const segPolys = (v.segments || []).map((seg, idx) => {
+      const pts = (seg.polygon || []).map(p => `${p[0]},${p[1]}`).join(' ');
+      const selected = idx === (v.selectedSegIdx ?? 0);
+      const cx = seg.center?.[0] ?? 500;
+      const cy = seg.center?.[1] ?? 500;
+      return `
+        <polygon class="vision-contour-poly" points="${pts}"
+          fill="${seg.color}" fill-opacity="${selected ? 0.34 : 0.16}"
+          stroke="${seg.color}" stroke-width="${selected ? 10 : 5}" stroke-linejoin="round"
+          data-action="vision-select-seg" data-idx="${idx}" />
+        <g class="vision-seg-badge" data-action="vision-select-seg" data-idx="${idx}">
+          <circle cx="${cx}" cy="${cy}" r="${selected ? 46 : 38}" fill="${seg.color}" stroke="#ffffff" stroke-width="6" />
+          <text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="#ffffff" font-size="38" font-weight="900">${idx + 1}</text>
+        </g>
+      `;
+    }).join('');
+
+    const activeSeg = (v.segments && v.segments[v.selectedSegIdx ?? 0]) || null;
+
+    body = `
+      <!-- 3-Mode Selector & Local AI Engine Card -->
+      <div class="card stack-sm">
+        <div class="xs bold muted">Режим распознавания</div>
+        <div class="segmented">
+          <button type="button" class="${mode === 'offline' ? 'active' : ''}" data-action="set-vision-mode" data-mode="offline">Автономный</button>
+          <button type="button" class="${mode === 'hybrid' ? 'active' : ''}" data-action="set-vision-mode" data-mode="hybrid">Гибридный</button>
+          <button type="button" class="${mode === 'maxAccuracy' ? 'active' : ''}" data-action="set-vision-mode" data-mode="maxAccuracy">Макс. точн.</button>
+        </div>
+        <div class="row-between">
+          <div class="xs muted">
+            <span class="status-dot ${eng.primaryCached ? 'ok' : ''}"></span>
+            ${eng.primaryCached ? `Офлайн ИИ кэширован (${eng.totalMB} МБ • ${eng.runtimeBackend})` : `Нужна разовая загрузка ИИ (${eng.primarySizeMB} МБ)`}
+          </div>
+          <span class="xs bold" style="color:var(--accent)">Память: ${eng.memoryCount}</span>
+        </div>
+        ${
+          v.downloadProgress > 0 && v.downloadProgress < 100
+            ? `<div class="stack-sm">
+                 <div class="row-between xs muted"><span>Загрузка нейронной сети в IndexedDB…</span><span class="mono bold">${v.downloadProgress}%</span></div>
+                 <div class="progress-track"><div class="progress-fill" style="width:${v.downloadProgress}%"></div></div>
+               </div>`
+            : `<div class="row-wrap" style="gap:6px">
+                 ${
+                   !eng.primaryCached || (mode === 'maxAccuracy' && !eng.ensembleCached)
+                     ? `<button type="button" class="btn btn-sm btn-secondary" data-action="download-vision-models">⬇️ Скачать ${mode === 'maxAccuracy' ? `ансамбль (+${eng.ensembleExtraMB} МБ)` : `модель (${eng.primarySizeMB} МБ)`}</button>`
+                     : '<span class="badge badge-success">✓ Готово без интернета</span>'
+                 }
+                 ${eng.totalMB > 0 ? '<button type="button" class="btn btn-sm btn-neutral" data-action="clear-vision-models">🗑 Кэш</button>' : ''}
+               </div>`
+        }
+        ${
+          mode !== 'offline'
+            ? `<div class="row-between xs muted" style="padding-top:4px;border-top:1px solid var(--border)">
+                 <span>Разрешить облачную проверку (при низкой уверенности)</span>
+                 <label class="ios-switch"><input type="checkbox" ${hasConsent ? 'checked' : ''} data-action="toggle-setting" data-key="allowFoodPhotoAI" /><span class="ios-switch-track"></span></label>
+               </div>`
+            : ''
+        }
+      </div>
+
+      <!-- Stage with Interactive Segmented SVG Contours -->
+      <div class="vision-stage">
+        ${
+          v.imageDataUrl
+            ? `<img src="${escapeHTML(v.imageDataUrl)}" alt="Фото блюда" />`
+            : `<div class="stack-sm" style="text-align:center;padding:20px;color:#cbd5e1">
+                 <div style="font-size:34px">🍽️</div>
+                 <div class="small bold">Сфотографируйте тарелку или выберите из галереи</div>
+                 <div class="xs" style="color:#94a3b8">Офлайн-нейросеть выделяет продукты, различает готовку и рассчитывает БЖУ на устройстве</div>
+               </div>`
+        }
+        ${
+          v.segments?.length && v.imageDataUrl
+            ? `<svg class="vision-contour-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">${segPolys}</svg>`
+            : '<div class="vision-reticle"></div>'
+        }
+        ${v.loading ? '<div class="vision-scan-beam"></div>' : ''}
+      </div>
+
+      ${
+        v.quality
+          ? `<div class="quality-pill-row">
+               <span class="quality-pill ${v.quality.isBlurry ? 'warn' : 'ok'}">${v.quality.isBlurry ? '⚠️ Смазано' : '✓ Резкость'} (${v.quality.sharpness})</span>
+               <span class="quality-pill ${v.quality.isDark || v.quality.isOverexposed ? 'warn' : 'ok'}">${escapeHTML(v.quality.qualityLabel)}</span>
+               ${v.usedBackend ? `<span class="quality-pill">${escapeHTML(v.usedBackend)} • ${v.latencyMs || 0} мс</span>` : ''}
+             </div>`
+          : ''
+      }
+
+      <div class="grid-2">
+        <label class="lg-pill-btn accent" style="justify-content:center;cursor:pointer">
+          📷 Сделать фото
+          <input type="file" accept="image/*" capture="environment" style="display:none" data-action="vision-photo-file" />
+        </label>
+        <label class="lg-pill-btn" style="justify-content:center;cursor:pointer">
+          🖼 Из галереи
+          <input type="file" accept="image/*" style="display:none" data-action="vision-photo-file" />
+        </label>
+      </div>
+
+      <!-- Optional 2nd Side-Angle Photo for Volume/Height -->
+      <div class="side-photo-strip">
+        ${
+          v.sideImageDataUrl
+            ? `<img class="side-photo-thumb" src="${escapeHTML(v.sideImageDataUrl)}" alt="Вид сбоку" />
+               <div class="xs bold" style="flex:1">Второй ракурс сбоку учтён для оценки высоты</div>
+               <button type="button" class="icon-btn xs" data-action="vision-clear-side-photo">✕</button>`
+            : `<div class="xs muted" style="flex:1">Опционально: 2-е фото сбоку уточнит высоту порции</div>
+               <label class="btn btn-sm btn-neutral" style="cursor:pointer;flex-shrink:0">📐 + Сбоку
+                 <input type="file" accept="image/*" style="display:none" data-action="vision-side-photo-file" />
+               </label>`
+        }
+      </div>
+
+      <div class="card stack-sm">
+        <div class="row-between">
+          <label class="small bold" for="vision-total-grams">Общий вес порции (г) *</label>
+          <span class="xs muted">Вводится пользователем</span>
+        </div>
+        <input class="input mono" type="number" min="15" max="3000" id="vision-total-grams" data-vision-field="totalGrams" value="${v.totalGrams || 300}" />
+        <div class="chips-row">
+          ${[150, 250, 350, 500].map((g) => `<button type="button" class="chip ${Number(v.totalGrams) === g ? 'active' : ''}" data-action="vision-set-grams" data-val="${g}">${g} г</button>`).join('')}
+        </div>
+        <div class="field">
+          <label>Способ приготовления (уточнение)</label>
+          <select class="select" data-vision-field="cookingMethod">
+            ${Object.entries(COOKING_METHOD_LABELS).map(([k, lbl]) => `<option value="${k}" ${v.cookingMethod === k ? 'selected' : ''}>${lbl}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Заметка (соус, марка, без масла…)</label>
+          <input class="input" data-vision-field="notes" value="${escapeHTML(v.notes || '')}" placeholder="Например: курица жареная, соус отдельно" />
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-primary" data-action="run-vision-analyze" ${v.loading ? 'disabled' : ''}>${v.loading ? '⏳ Анализ ИИ…' : '✨ Распознать'}</button>
+          <button type="button" class="btn btn-neutral" data-action="open-modal" data-modal="text-meal">✍️ Текстом (офлайн)</button>
+        </div>
+        ${
+          v.lowConfidenceCloudHint && hasBackend
+            ? `<button type="button" class="btn btn-secondary btn-block" data-action="vision-cloud-verify" ${v.loading ? 'disabled' : ''}>☁️ Уточнить через облачный ИИ (низкая уверенность)</button>`
+            : ''
+        }
+        ${
+          v.isPackagedDetected
+            ? `<button type="button" class="btn btn-neutral btn-block" data-action="open-modal" data-modal="label-scan">🏷 Обнаружена упаковка — открыть OCR этикетки</button>`
+            : ''
+        }
+      </div>
+
+      ${
+        v.error || v.isBlurry
+          ? `<div class="banner banner-warning">
+               <div class="banner-title">${v.isBlurry ? 'Неоднозначное или плохо распознанное фото' : 'Требуется внимание'}</div>
+               <div class="banner-body">${escapeHTML(v.error || v.unreadableReason || 'Попробуйте переснять при лучшем свете, выберите вариант ниже или введите текстом.')}</div>
+             </div>`
+          : ''
+      }
+
+      ${
+        activeSeg
+          ? `<div class="seg-inspector-card">
+               <div class="row-between">
+                 <div class="small bold" style="color:${activeSeg.color}">Область #${activeSeg.idx + 1}: ${escapeHTML(activeSeg.nameRu)}</div>
+                 <span class="badge">${Math.round((activeSeg.confidence || 0.7) * 100)}% • ${activeSeg.grams} г</span>
+               </div>
+               <div class="xs muted">Нажмите на контур на фото или замените похожий продукт:</div>
+               <div class="chips-row">
+                 ${[...(activeSeg.confusable || []), ...(activeSeg.alternatives || [])]
+                   .slice(0, 5)
+                   .map((alt) => `<button type="button" class="chip" data-action="vision-swap-seg-alt" data-idx="${activeSeg.idx}" data-cid="${escapeHTML(alt.classId)}">↻ ${escapeHTML(alt.nameRu)}</button>`)
+                   .join('')}
+               </div>
+             </div>`
+          : ''
+      }
+
+      ${
+        v.ingredients.length
+          ? `<div class="card stack-sm">
+               <div class="field">
+                 <label>Распознанное блюдо (можно переименовать)</label>
+                 <input class="input bold" data-vision-field="dishName" value="${escapeHTML(v.dishName || 'Блюдо')}" />
+               </div>
+               <div class="row-between xs muted">
+                 <span>Уверенность распознавания</span>
+                 <span class="bold">${Math.round((v.confidence || 0.7) * 100)}%</span>
+               </div>
+               <div class="confidence-meter"><span style="width:${Math.round((v.confidence || 0.7) * 100)}%"></span></div>
+               ${
+                 v.alternatives?.length
+                   ? `<div class="stack-sm">
+                        <div class="xs muted">Возможные варианты:</div>
+                        <div class="chips-row">${v.alternatives.map((alt) => `<button type="button" class="chip" data-action="vision-pick-alt" data-val="${escapeHTML(alt)}">${escapeHTML(alt)}</button>`).join('')}</div>
+                      </div>`
+                   : ''
+               }
+               ${
+                 v.clarifyingQuestions?.length
+                   ? `<div class="banner banner-info"><div class="banner-title">Уточнения по составу</div><div class="banner-body">${v.clarifyingQuestions.map((q) => escapeHTML(q)).join('<br/>')}</div></div>`
+                   : ''
+               }
+               <div class="xs muted">Добавить невидимые ингредиенты (масло/соус):</div>
+               <div class="chips-row">
+                 <button type="button" class="chip" data-action="vision-add-extra" data-hint="butter_or_oil">+ Масло 10г</button>
+                 <button type="button" class="chip" data-action="vision-add-extra" data-hint="cream_sauce">+ Сметана/соус 30г</button>
+                 <button type="button" class="chip" data-action="vision-add-extra" data-hint="mayo_dressing">+ Заправка 20г</button>
+                 <button type="button" class="chip" data-action="vision-add-extra" data-hint="sugar_syrup">+ Мёд/сироп 15г</button>
+               </div>
+             </div>
+
+             <div class="card stack-sm">
+               <div class="row-between">
+                 <div class="bold small">Состав (сумма: ${calc.totalGrams} г)</div>
+                 <button type="button" class="btn btn-sm btn-secondary" style="min-height:28px;padding:3px 10px;white-space:nowrap;flex-shrink:0" data-action="vision-reconcile">⚖️ Под ${v.totalGrams} г</button>
+               </div>
+               ${v.ingredients
+                 .map(
+                   (ing, idx) => `
+                 <div class="custom-ing-row">
+                   <div style="min-width:0">
+                     <div class="small bold" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(ing.nameRu)}</div>
+                     <div class="xs muted">${escapeHTML(ing.cookingStateLabel)} • ${ing.isVerifiedMatch ? '✓ БД: ' + escapeHTML(ing.matchedFoodName) : '~ Оценка'}</div>
+                   </div>
+                   <input class="input mono" type="number" min="0" max="2000" data-vision-ing-grams="${idx}" value="${ing.grams}" style="min-height:34px;padding:4px 6px;font-size:13px;text-align:right" />
+                   <button type="button" class="icon-btn xs" data-action="vision-del-ing" data-idx="${idx}" aria-label="Удалить">✕</button>
+                 </div>`
+                 )
+                 .join('')}
+               <div class="row-between" style="gap:6px;margin-top:4px">
+                 <input class="input" id="vision-add-name" list="foods-datalist" placeholder="+ Добавить продукт (например: яйцо)" style="min-height:36px;padding:5px 9px;font-size:13px" />
+                 <input class="input mono" id="vision-add-grams" type="number" value="50" min="1" max="1000" style="width:74px;min-height:36px;padding:5px 7px;font-size:13px" />
+                 <button type="button" class="btn btn-sm btn-secondary" data-action="vision-add-custom-ing">+</button>
+               </div>
+               <datalist id="foods-datalist">
+                 ${allFoods.slice(0, 280).map((f) => `<option value="${escapeHTML(f.name)}"></option>`).join('')}
+               </datalist>
+             </div>
+
+             <div class="card stack-sm">
+               <div class="bold small">Приблизительная пищевая ценность (${calc.totalGrams} г)</div>
+               ${
+                 isMinor || !state.settings.showCaloriesForAdult
+                   ? `<div class="macro-pill-grid" style="grid-template-columns:repeat(3,1fr)">
+                        <div class="macro-pill"><div class="bold">${calc.protein} г</div><div class="xs muted">Белки</div></div>
+                        <div class="macro-pill"><div class="bold">${calc.fat} г</div><div class="xs muted">Жиры</div></div>
+                        <div class="macro-pill"><div class="bold">${calc.carbs} г</div><div class="xs muted">Углеводы</div></div>
+                      </div>
+                      <div class="xs muted">Для пользователей до 18 лет калорийность скрыта — фокус на сбалансированных продуктах для роста и восстановления. Клетчатка: ${calc.fiber} г.</div>`
+                   : `<div class="macro-pill-grid">
+                        <div class="macro-pill"><div class="bold" style="color:var(--accent)">~${calc.kcal}</div><div class="xs muted">ккал</div></div>
+                        <div class="macro-pill"><div class="bold">${calc.protein} г</div><div class="xs muted">Белки</div></div>
+                        <div class="macro-pill"><div class="bold">${calc.fat} г</div><div class="xs muted">Жиры</div></div>
+                        <div class="macro-pill"><div class="bold">${calc.carbs} г</div><div class="xs muted">Углеводы</div></div>
+                      </div>
+                      <div class="range-bar">
+                        <span>Диапазон точности (±${calc.uncertaintyPct}%):</span>
+                        <span class="bold mono">${calc.kcalMin}–${calc.kcalMax} ккал</span>
+                      </div>`
+               }
+               <div class="xs muted">Источники БЖУ: ${escapeHTML(calc.sources.join(', ') || 'Локальная база / оценка')}</div>
+               <div class="field"><label>Приём пищи</label>
+                 <select class="select" data-vision-field="mealSlot">
+                   ${Object.entries(MEAL_SLOTS).map(([k, lbl]) => `<option value="${k}" ${v.mealSlot === k ? 'selected' : ''}>${lbl}</option>`).join('')}
+                 </select>
+               </div>
+               <div class="grid-2">
+                 <button type="button" class="btn btn-neutral" data-action="vision-save-dish">💾 В сохранённые</button>
+                 <button type="button" class="btn btn-success" data-action="vision-log-diary">✓ В дневник</button>
+               </div>
+             </div>`
+          : ''
+      }
+    `;
+  } else if (modal === 'label-scan') {
+    title = 'Пищевая ценность с упаковки';
+    const lo = ui.labelOcr;
+    const hasBackend = Boolean((state.settings.aiBackendURL || '').trim());
+    body = `
+      <div class="card stack-sm">
+        <div class="xs muted">Сфотографируйте таблицу БЖУ на этикетке: встроенный OCR (Рус/Eng) распознаёт цифры локально без сервера.</div>
+        ${
+          lo.imageDataUrl
+            ? `<div class="vision-stage" style="max-height:200px"><img src="${escapeHTML(lo.imageDataUrl)}" alt="Этикетка" />${lo.loading ? '<div class="vision-scan-beam"></div>' : ''}</div>`
+            : ''
+        }
+        <label class="lg-pill-btn accent" style="justify-content:center;cursor:pointer">
+          📷 Фото этикетки
+          <input type="file" accept="image/*" capture="environment" style="display:none" data-action="label-photo-file" />
+        </label>
+        <div class="grid-2">
+          <button type="button" class="btn btn-primary" data-action="run-label-ocr-offline" ${lo.loading || !lo.imageDataUrl ? 'disabled' : ''}>${lo.loading ? `⏳ OCR ${lo.ocrPct || 0}%…` : '⚡ Распознать офлайн'}</button>
+          <button type="button" class="btn btn-secondary" data-action="run-label-ocr" ${lo.loading || !lo.base64 || !hasBackend ? 'disabled' : ''}>☁️ Через сервер</button>
+        </div>
+        ${lo.error ? `<div class="banner banner-warning"><div class="banner-body">${escapeHTML(lo.error)}</div></div>` : ''}
+      </div>
+      <div class="card stack-sm">
+        <div class="field"><label>Название продукта</label><input class="input" id="lbl-name" value="${escapeHTML(lo.name)}" placeholder="Например: Творог зернёный 5%" /></div>
+        <div class="field"><label>Марка (опционально)</label><input class="input" id="lbl-brand" value="${escapeHTML(lo.brand)}" placeholder="Производитель" /></div>
+        <div class="grid-2">
+          <div class="field"><label>Ккал / 100 г</label><input class="input" type="number" id="lbl-kcal" value="${lo.kcal}" /></div>
+          <div class="field"><label>Белки / 100 г</label><input class="input" type="number" step="0.1" id="lbl-p" value="${lo.protein}" /></div>
+          <div class="field"><label>Жиры / 100 г</label><input class="input" type="number" step="0.1" id="lbl-f" value="${lo.fat}" /></div>
+          <div class="field"><label>Углеводы / 100 г</label><input class="input" type="number" step="0.1" id="lbl-c" value="${lo.carbs}" /></div>
+          <div class="field"><label>Клетчатка / 100 г</label><input class="input" type="number" step="0.1" id="lbl-fib" value="${lo.fiber}" /></div>
+          <div class="field"><label>Порция (г)</label><input class="input" type="number" id="lbl-serving" value="${lo.servingGrams}" /></div>
+        </div>
+        <button type="button" class="btn btn-success btn-block" data-action="save-label-product">Сохранить продукт и выбрать порцию</button>
+      </div>
+    `;
+  } else if (modal === 'text-meal') {
+    title = 'Описать блюдо текстом';
+    const tm = ui.textMeal;
+    const hasBackend = Boolean((state.settings.aiBackendURL || '').trim());
+    body = `
+      <div class="card stack-sm">
+        <div class="xs muted">Укажите продукты и примерный вес в граммах, штуках или ложках. Локальный разбор работает полностью без интернета по базе из ${seed.foods.length} продуктов.</div>
+        <div class="field">
+          <label>Что вы съели?</label>
+          <textarea class="textarea" id="text-meal-input" placeholder="Например: Куриная грудка варёная 180г, гречка варёная 150г, масло оливковое 10г">${escapeHTML(tm.text || '')}</textarea>
+        </div>
+        ${tm.error ? `<div class="banner banner-warning"><div class="banner-body">${escapeHTML(tm.error)}</div></div>` : ''}
+        <button type="button" class="btn btn-primary btn-block" data-action="parse-text-meal-local">⚡ Разобрать по локальной базе (офлайн)</button>
+        ${hasBackend ? `<button type="button" class="btn btn-secondary btn-block" data-action="parse-text-meal-ai" ${tm.loading ? 'disabled' : ''}>${tm.loading ? '⏳ Анализ ИИ…' : '✨ Разобрать через ИИ-сервер'}</button>` : ''}
+      </div>
+    `;
+  } else if (modal === 'create-recipe') {
+    title = 'Создать своё блюдо';
+    const draft = ui.customRecipeDraft || { name: '', servings: 2, prepTimeMinutes: 20, categories: ['lunch', 'homeStyle'], ingredients: [], steps: '', dishImage: '' };
+    const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+    const calc = draft.ingredients.length
+      ? calculateWithUncertainty(draft.ingredients, { profile: state.profile })
+      : { kcal: 0, protein: 0, fat: 0, carbs: 0, totalGrams: 0 };
+    const serv = Math.max(1, Number(draft.servings) || 1);
+    body = `
+      <div class="card stack-sm">
+        <div class="field"><label>Название блюда</label><input class="input" id="cr-name" value="${escapeHTML(draft.name)}" placeholder="Например: Боул с индейкой и киноа" /></div>
+        <div class="grid-2">
+          <div class="field"><label>Порций</label><input class="input" id="cr-servings" type="number" min="1" max="12" value="${serv}" /></div>
+          <div class="field"><label>Время (мин)</label><input class="input" id="cr-time" type="number" min="5" max="240" value="${draft.prepTimeMinutes || 20}" /></div>
+        </div>
+        <label class="lg-pill-btn" style="justify-content:center;cursor:pointer">
+          📷 ${draft.dishImage ? 'Фото выбрано (изменить)' : 'Добавить фото блюда (опционально)'}
+          <input type="file" accept="image/*" style="display:none" data-action="custom-recipe-photo" />
+        </label>
+        <div class="xs bold muted">Категории</div>
+        <div class="chips-row">
+          ${FEATURED_RECIPE_CATEGORIES.map((c) => `<button type="button" class="chip ${draft.categories.includes(c) ? 'active' : ''}" data-action="cr-toggle-cat" data-cat="${c}">${RECIPE_CATEGORIES[c] || c}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="card stack-sm">
+        <div class="bold small">Ингредиенты (${draft.ingredients.length})</div>
+        ${
+          draft.ingredients.length
+            ? draft.ingredients
+                .map(
+                  (ing, idx) => `
+              <div class="row-between small" style="padding:5px 8px;background:var(--surface-2);border-radius:10px">
+                <span>${escapeHTML(ing.nameRu)}</span>
+                <div class="row-wrap" style="gap:8px">
+                  <span class="mono bold">${ing.grams} г</span>
+                  <button type="button" class="icon-btn xs" data-action="cr-del-ing" data-idx="${idx}">✕</button>
+                </div>
+              </div>`
+                )
+                .join('')
+            : '<div class="xs muted">Добавьте ингредиенты ниже — БЖУ рассчитаются автоматически.</div>'
+        }
+        <div class="row-between" style="gap:6px">
+          <input class="input" id="cr-ing-name" list="cr-foods-dl" placeholder="Продукт из базы" style="min-height:36px;padding:5px 9px;font-size:13px" />
+          <input class="input mono" id="cr-ing-grams" type="number" value="150" min="1" max="3000" style="width:76px;min-height:36px;padding:5px 7px;font-size:13px" />
+          <button type="button" class="btn btn-sm btn-secondary" data-action="cr-add-ing">+</button>
+        </div>
+        <datalist id="cr-foods-dl">
+          ${allFoods.slice(0, 280).map((f) => `<option value="${escapeHTML(f.name)}"></option>`).join('')}
+        </datalist>
+        ${
+          draft.ingredients.length
+            ? `<div class="xs muted">На порцию: ~${Math.round(calc.kcal / serv)} ккал • Б ${Math.round(calc.protein / serv)} г • Ж ${Math.round(calc.fat / serv)} г • У ${Math.round(calc.carbs / serv)} г</div>`
+            : ''
+        }
+      </div>
+
+      <div class="card stack-sm">
+        <div class="field"><label>Шаги приготовления (по строкам)</label><textarea class="textarea" id="cr-steps" placeholder="1. Подготовьте продукты...">${escapeHTML(draft.steps || '')}</textarea></div>
+        <button type="button" class="btn btn-success btn-block" data-action="save-custom-recipe">Сохранить блюдо</button>
       </div>
     `;
   } else if (modal === 'create-food') {
@@ -1452,34 +2011,52 @@ export function renderActiveModal(ui, state, seed) {
       </div>
     `;
   } else if (modal === 'recipes') {
-    title = `Рецепты (${seed.recipes.length})`;
+    const allRecipes = [...(state.customRecipes || []), ...seed.recipes];
+    title = `Рецепты (${allRecipes.length})`;
     const allergies = new Set(state.profile.allergies || []);
     const showCal = Number(state.profile.age) >= 18 && state.settings.showCaloriesForAdult;
-    const filtered = seed.recipes.filter((r) => {
-      if (ui.recCat && !r.categories.includes(ui.recCat)) return false;
+    const searchQ = (ui.recSearch || '').trim().toLowerCase();
+    const baseFiltered = allRecipes.filter((r) => {
+      if (ui.recOnlyFav && !state.favoriteRecipeIds.includes(r.id)) return false;
+      if (ui.recCat && !(r.categories || []).includes(ui.recCat)) return false;
       if (ui.recSafe && (r.allergens || []).some((a) => allergies.has(a))) return false;
       if (ui.recMaxTime && r.prepTimeMinutes > Number(ui.recMaxTime)) return false;
-      if (ui.recSearch && !r.name.toLowerCase().includes(ui.recSearch.toLowerCase())) return false;
+      if (searchQ) {
+        const inName = (r.name || '').toLowerCase().includes(searchQ);
+        const inIng = (r.ingredients || []).some((i) => (i.foodName || i.name || '').toLowerCase().includes(searchQ));
+        if (!inName && !inIng) return false;
+      }
       return true;
     });
+    const annotated = (ui.recFridge || '').trim()
+      ? PantryRecipeMatcher.sortAndAnnotate(baseFiltered, ui.recFridge)
+      : baseFiltered.map((recipe) => ({ recipe, match: null }));
+    const recShown = annotated.slice(0, ui.recLimit || 36);
+
     body = `
-      <input type="search" class="input" placeholder="Поиск рецепта…" value="${escapeHTML(ui.recSearch)}" data-ui-input="recSearch" />
+      <div class="row-between" style="gap:8px">
+        <input type="search" class="input" placeholder="Поиск по названию или ингредиенту…" value="${escapeHTML(ui.recSearch)}" data-ui-input="recSearch" />
+        <button type="button" class="btn btn-sm btn-secondary" style="flex-shrink:0" data-action="open-create-recipe">+ Своё</button>
+      </div>
+      <input type="search" class="input" placeholder="🧊 Что есть дома? Например: курица, гречка, яйцо" value="${escapeHTML(ui.recFridge || '')}" data-ui-input="recFridge" />
       <div class="chips-row">
         <button type="button" class="chip ${!ui.recCat ? 'active' : ''}" data-action="set-ui" data-key="recCat" data-val="">Все</button>
-        ${Object.entries(RECIPE_CATEGORIES).map(([k, v]) => `<button type="button" class="chip ${ui.recCat === k ? 'active' : ''}" data-action="set-ui" data-key="recCat" data-val="${k}">${v}</button>`).join('')}
+        ${FEATURED_RECIPE_CATEGORIES.map((k) => `<button type="button" class="chip ${ui.recCat === k ? 'active' : ''}" data-action="set-ui" data-key="recCat" data-val="${k}">${RECIPE_CATEGORIES[k] || k}</button>`).join('')}
       </div>
       <div class="chips-row">
+        <button type="button" class="chip ${ui.recOnlyFav ? 'active' : ''}" data-action="toggle-ui" data-key="recOnlyFav">❤️ Избранные</button>
         <button type="button" class="chip ${ui.recSafe ? 'active' : ''}" data-action="toggle-ui" data-key="recSafe">Без моих аллергенов</button>
         ${[15, 30, 60].map((t) => `<button type="button" class="chip ${Number(ui.recMaxTime) === t ? 'active' : ''}" data-action="set-ui" data-key="recMaxTime" data-val="${t}">До ${t} мин</button>`).join('')}
       </div>
-      <div class="xs muted">Найдено рецептов: ${filtered.length}</div>
+      <div class="xs muted">Найдено блюд: ${annotated.length}</div>
       <div class="recipe-grid">
-        ${filtered
+        ${recShown
           .map(
-            (r) => `
+            ({ recipe: r, match }) => `
           <div class="recipe-photo-card" data-action="open-recipe-detail" data-id="${escapeHTML(r.id)}">
             <div class="recipe-photo-wrap img-frame">
-              <img src="${escapeHTML(r.dishImage || './media/recipes/dish_chicken_buckwheat.jpg')}" alt="${escapeHTML(r.name)}" loading="lazy" />
+              <img src="${escapeHTML(r.dishImage || './media/recipes/dish_chicken_buckwheat.jpg')}" alt="${escapeHTML(r.name)}" loading="lazy" decoding="async" />
+              ${match ? `<span class="pantry-match-badge">Совп. ${match.pct}%</span>` : ''}
               <div class="recipe-photo-overlay">
                 <span class="glass-pill">⏱ ${r.prepTimeMinutes}м</span>
                 <span class="glass-pill">${state.favoriteRecipeIds.includes(r.id) ? '❤️' : `Б ${Math.round(r.proteinPerServing)}г`}</span>
@@ -1494,18 +2071,30 @@ export function renderActiveModal(ui, state, seed) {
           )
           .join('')}
       </div>
+      ${
+        annotated.length > recShown.length
+          ? `<button type="button" class="btn btn-secondary btn-block" data-action="load-more-rec" data-auto-more="load-more-rec">Показать ещё (${recShown.length} из ${annotated.length})</button>`
+          : ''
+      }
     `;
   } else if (modal === 'recipe-detail') {
-    const r = seed.recipes.find((x) => x.id === ui.detailId);
+    const allRecipes = [...(state.customRecipes || []), ...seed.recipes];
+    const r = allRecipes.find((x) => x.id === ui.detailId);
     if (r) {
       title = r.name;
       const s = ui.recipeServings || 1;
       const factor = s / Math.max(1, r.servings);
       const isFav = state.favoriteRecipeIds.includes(r.id);
       const showCal = Number(state.profile.age) >= 18 && state.settings.showCaloriesForAdult;
+      const totalWeight = Number(r.totalWeightGrams) || Math.max(1, (r.ingredients || []).reduce((a, i) => a + (i.grams || 0), 0));
+      const p100Kcal = Number(r.kcalPer100g ?? ((r.kcalPerServing * Math.max(1, r.servings)) / totalWeight) * 100);
+      const p100P = Number(r.proteinPer100g ?? ((r.proteinPerServing * Math.max(1, r.servings)) / totalWeight) * 100);
+      const p100F = Number(r.fatPer100g ?? ((r.fatPerServing * Math.max(1, r.servings)) / totalWeight) * 100);
+      const p100C = Number(r.carbsPer100g ?? ((r.carbsPerServing * Math.max(1, r.servings)) / totalWeight) * 100);
+
       body = `
         <div class="recipe-hero img-frame">
-          <img src="${escapeHTML(r.dishImage || './media/recipes/dish_chicken_buckwheat.jpg')}" alt="${escapeHTML(r.name)}" />
+          <img src="${escapeHTML(r.dishImage || './media/recipes/dish_chicken_buckwheat.jpg')}" alt="${escapeHTML(r.name)}" fetchpriority="high" />
           <div class="recipe-photo-overlay" style="padding:12px">
             <span class="glass-pill">⏱ ${r.prepTimeMinutes} мин • ${BUDGET_TIERS[r.budgetTier]?.name || ''}</span>
             <button type="button" class="glass-pill" style="cursor:pointer" data-action="toggle-fav-recipe" data-id="${escapeHTML(r.id)}">${isFav ? '❤️ В избранном' : '🤍 Избранное'}</button>
@@ -1514,7 +2103,7 @@ export function renderActiveModal(ui, state, seed) {
 
         <div class="card stack-sm">
           <div class="row-between">
-            <span class="small bold">Порций: ${s}</span>
+            <span class="small bold">Порций: ${s} (из ${r.servings} • выход ~${Math.round(totalWeight * factor)} г)</span>
             <div class="row-wrap" style="gap:6px">
               <button type="button" class="icon-btn small" data-action="shift-rec-servings" data-delta="-0.5">−</button>
               <button type="button" class="icon-btn small" data-action="shift-rec-servings" data-delta="0.5">+</button>
@@ -1528,6 +2117,14 @@ export function renderActiveModal(ui, state, seed) {
             targetKcal: null,
             isMinor: !showCal
           })}
+          <div class="xs bold muted" style="margin-top:4px">Пищевая ценность на 100 г готового блюда</div>
+          <div class="macro-pill-grid" ${!showCal ? 'style="grid-template-columns:repeat(3,1fr)"' : ''}>
+            ${showCal ? `<div class="macro-pill"><div class="bold">${Math.round(p100Kcal)}</div><div class="xs muted">ккал</div></div>` : ''}
+            <div class="macro-pill"><div class="bold">${p100P.toFixed(1)}</div><div class="xs muted">Белки</div></div>
+            <div class="macro-pill"><div class="bold">${p100F.toFixed(1)}</div><div class="xs muted">Жиры</div></div>
+            <div class="macro-pill"><div class="bold">${p100C.toFixed(1)}</div><div class="xs muted">Углеводы</div></div>
+          </div>
+          <div class="xs muted">Источник данных: ${escapeHTML(r.nutritionSource || 'Справочник Скурихина / USDA FoodData Central')}</div>
         </div>
 
         <div class="card stack-sm">
@@ -1562,7 +2159,7 @@ export function renderActiveModal(ui, state, seed) {
     title = 'Автоматический рацион';
     const mp = ui.mealPlan;
     const isMinor = Number(state.profile.age) < 18;
-    const recById = Object.fromEntries(seed.recipes.map((r) => [r.id, r]));
+    const recById = Object.fromEntries([...(state.customRecipes || []), ...seed.recipes].map((r) => [r.id, r]));
     body = `
       ${isMinor ? '<div class="banner banner-info"><div class="banner-title">Безопасный рацион (&lt;18 лет)</div><div class="banner-body">Подбираются полноценные блюда без ограничения калорий.</div></div>' : ''}
       <div class="card stack-sm">
@@ -1696,10 +2293,10 @@ export function renderActiveModal(ui, state, seed) {
       'Предложи сбалансированный обед после тренировки'
     ];
     body = `
-      <label class="card row-between small">
+      <div class="card row-between small">
         <span>Разрешить анализ моих тренировок</span>
-        <input type="checkbox" ${state.settings.shareTrainingDataWithAI ? 'checked' : ''} data-action="toggle-ai-consent" />
-      </label>
+        <label class="ios-switch"><input type="checkbox" ${state.settings.shareTrainingDataWithAI ? 'checked' : ''} data-action="toggle-ai-consent" /><span class="ios-switch-track"></span></label>
+      </div>
       <div class="chips-row">
         ${quick.map((q) => `<button type="button" class="chip" data-action="ai-quick" data-q="${escapeHTML(q)}">${escapeHTML(q)}</button>`).join('')}
       </div>
@@ -1746,13 +2343,35 @@ export function renderActiveModal(ui, state, seed) {
             ${Object.entries(PROGRESSION_MODES).map(([k, v]) => `<option value="${k}" ${s.progressionMode === k ? 'selected' : ''}>${v}</option>`).join('')}
           </select>
         </div>
-        <label class="row-between small"><span>Звук окончания отдыха</span><input type="checkbox" ${s.enableRestSound ? 'checked' : ''} data-action="toggle-setting" data-key="enableRestSound" /></label>
-        ${Number(state.profile.age) >= 18 ? `<label class="row-between small"><span>Показывать калории (18+)</span><input type="checkbox" ${s.showCaloriesForAdult ? 'checked' : ''} data-action="toggle-setting" data-key="showCaloriesForAdult" /></label>` : ''}
+        <div class="row-between small"><span>Звук окончания отдыха</span><label class="ios-switch"><input type="checkbox" ${s.enableRestSound ? 'checked' : ''} data-action="toggle-setting" data-key="enableRestSound" /><span class="ios-switch-track"></span></label></div>
+        ${Number(state.profile.age) >= 18 ? `<div class="row-between small"><span>Показывать калории (18+)</span><label class="ios-switch"><input type="checkbox" ${s.showCaloriesForAdult ? 'checked' : ''} data-action="toggle-setting" data-key="showCaloriesForAdult" /><span class="ios-switch-track"></span></label></div>` : ''}
       </div>
       <div class="card stack-sm">
-        <div class="bold small">Внешний ИИ-сервер (опционально)</div>
-        <input class="input" id="set-ai-url" placeholder="https://ваш-сервер/chat" value="${escapeHTML(s.aiBackendURL || '')}" />
-        <button type="button" class="btn btn-sm btn-neutral" data-action="save-ai-url">Сохранить URL</button>
+        <div class="bold small">Офлайн-нейросеть распознавания еды (ONNX на устройстве)</div>
+        <div class="xs muted">Модели кэшируются в IndexedDB (MobileCLIP-S0 21.8 МБ, ансамбль +127 МБ) и работают полностью без интернета.</div>
+        <div class="row-between small"><span>Персонализация (память моих блюд)</span><label class="ios-switch"><input type="checkbox" ${s.allowVisionSelfLearning !== false ? 'checked' : ''} data-action="toggle-setting" data-key="allowVisionSelfLearning" /><span class="ios-switch-track"></span></label></div>
+        <div class="xs muted">Сохранено в кэше: ${ui.vision.engineStatus?.totalMB || 0} МБ • Личная память блюд: ${ui.vision.engineStatus?.memoryCount || 0}</div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-sm btn-neutral" data-action="clear-vision-models">Очистить кэш моделей</button>
+          <button type="button" class="btn btn-sm btn-neutral" data-action="clear-vision-memory">Очистить память блюд</button>
+        </div>
+      </div>
+      <div class="card stack-sm">
+        <div class="bold small">Серверный бэкенд ИИ и баз питания (опционально)</div>
+        <div class="xs muted">API-ключи Gemini / OpenAI / USDA хранятся исключительно на сервере (см. <b>server/README.md</b>), никогда не встраиваются в приложение.</div>
+        <input class="input" id="set-ai-url" placeholder="https://ваш-бэкенд.workers.dev" value="${escapeHTML(s.aiBackendURL || '')}" />
+        <input class="input" id="set-ai-token" type="password" placeholder="Токен доступа сервера (опционально)" value="${escapeHTML(s.aiToken || '')}" />
+        <div class="grid-2">
+          <button type="button" class="btn btn-sm btn-neutral" data-action="save-ai-url">Сохранить</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-action="check-ai-health">Проверить</button>
+        </div>
+        ${
+          ui.aiHealth
+            ? `<div class="xs muted"><span class="status-dot ${ui.aiHealth.ok ? 'ok' : 'err'}"></span>${escapeHTML(ui.aiHealth.ok ? `Подключено: ${ui.aiHealth.provider} (${ui.aiHealth.model})` : ui.aiHealth.error || 'Нет соединения')}</div>`
+            : ''
+        }
+        <div class="row-between small"><span>Отправлять фото блюд на сервер ИИ</span><label class="ios-switch"><input type="checkbox" ${s.allowFoodPhotoAI ? 'checked' : ''} data-action="toggle-setting" data-key="allowFoodPhotoAI" /><span class="ios-switch-track"></span></label></div>
+        <div class="row-between small"><span>Поиск продуктов в USDA FDC</span><label class="ios-switch"><input type="checkbox" ${s.usdaEnabled !== false ? 'checked' : ''} data-action="toggle-setting" data-key="usdaEnabled" /><span class="ios-switch-track"></span></label></div>
       </div>
       <div class="card stack-sm">
         <div class="bold small">Резервное копирование</div>
@@ -1763,16 +2382,17 @@ export function renderActiveModal(ui, state, seed) {
         </label>
         <button type="button" class="btn btn-danger btn-block" data-action="reset-all-data">Удалить все данные</button>
       </div>
-      <div class="xs muted">Упражнения: yuhonas/free-exercise-db (Unlicense) • Продукты: Open Food Facts (ODbL) • Данные хранятся локально.</div>
+      <div class="xs muted">Упражнения: yuhonas/free-exercise-db (Unlicense) • Анатомия: react-native-body-highlighter (MIT) • Продукты: Open Food Facts (ODbL) • Данные хранятся локально.</div>
     `;
   }
 
   return `
     <div class="modal-backdrop" data-modal-backdrop="1">
-      <div class="sheet">
+      <div class="sheet${animateModal ? ' anim-enter' : ''}">
+        <div class="sheet-grabber"></div>
         <div class="sheet-header">
           <h3 class="sheet-title">${escapeHTML(title)}</h3>
-          <button type="button" class="btn btn-sm btn-neutral" data-action="close-modal">Закрыть</button>
+          <button type="button" class="sheet-close-btn" data-action="close-modal" aria-label="Закрыть">✕</button>
         </div>
         <div class="sheet-body">${body}</div>
       </div>

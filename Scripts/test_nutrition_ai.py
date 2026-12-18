@@ -1,0 +1,179 @@
+import os
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BACKEND_DIR = os.path.join(ROOT, "server", "python-backend")
+if BACKEND_DIR not in sys.path:
+    sys.path.insert(0, BACKEND_DIR)
+
+import app as backend
+
+
+class NutritionAITests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.foods = backend.load_foods()
+        assert len(cls.foods) >= 250, "Expected >= 250 seeded foods"
+
+    def test_health_config_has_no_secret_leak(self):
+        cfg = backend.get_config()
+        self.assertIn("provider", cfg)
+        self.assertIn("model", cfg)
+        self.assertIn("hasVisionKey", cfg)
+        self.assertNotIn("apiKey", cfg)
+        self.assertNotIn("api_key", cfg)
+
+    def test_reconcile_ingredient_shares_exact_sum(self):
+        ings = [
+            {"nameRu": "Куриная грудка", "estimatedSharePercent": 45, "state": "cooked"},
+            {"nameRu": "Гречка варёная", "estimatedSharePercent": 40, "state": "cooked"},
+            {"nameRu": "Овощи свежие", "estimatedSharePercent": 15, "state": "raw"},
+        ]
+        res = backend.reconcile_ingredient_shares(ings, 357)
+        self.assertEqual(round(sum(x["grams"] for x in res)), 357)
+
+    def test_match_food_raw_vs_cooked(self):
+        cooked = backend.match_food_in_db("Гречка", state="cooked", foods=self.foods)
+        raw = backend.match_food_in_db("Гречка", state="raw", foods=self.foods)
+        self.assertIsNotNone(cooked)
+        self.assertIsNotNone(raw)
+        self.assertEqual(cooked.get("state"), "cooked")
+        self.assertEqual(raw.get("state"), "raw")
+
+    def test_analyze_photo_requires_consent(self):
+        code, payload = backend.analyze_photo_request(
+            {"consentGranted": False, "imageBase64": "abc", "totalGrams": 300},
+            model_caller=lambda *a, **kw: {},
+            foods=self.foods,
+        )
+        self.assertEqual(code, 403)
+        self.assertIn("error", payload)
+
+    def test_analyze_photo_requires_valid_total_grams(self):
+        code, _ = backend.analyze_photo_request(
+            {"consentGranted": True, "imageBase64": "abc", "totalGrams": 0},
+            model_caller=lambda *a, **kw: {},
+            foods=self.foods,
+        )
+        self.assertEqual(code, 400)
+
+    def test_analyze_photo_multi_item_dish_verified(self):
+        def fake_ai(*args, **kwargs):
+            return {
+                "dishName": "Куриная грудка с гречкой и брокколи",
+                "dishCategory": "lunch",
+                "cookingMethod": "boiled",
+                "confidence": 0.88,
+                "isBlurryOrUnreadable": False,
+                "unreadableReason": "",
+                "hasHiddenOilOrSauce": True,
+                "ingredients": [
+                    {"nameRu": "Куриная грудка варёная", "canonicalFoodIdHint": "курица грудка", "estimatedSharePercent": 45, "state": "cooked"},
+                    {"nameRu": "Гречневая каша варёная", "canonicalFoodIdHint": "гречка", "estimatedSharePercent": 40, "state": "cooked"},
+                    {"nameRu": "Брокколи на пару", "canonicalFoodIdHint": "брокколи", "estimatedSharePercent": 15, "state": "cooked"},
+                ],
+                "alternatives": ["Индейка с гречкой", "Куриное филе с рисом"],
+                "clarifyingQuestions": ["Добавлялось ли масло при подаче?"],
+            }
+
+        code, res = backend.analyze_photo_request(
+            {"consentGranted": True, "imageBase64": "ZmFrZQ==", "totalGrams": 420, "cookingMethodHint": "boiled"},
+            model_caller=fake_ai,
+            foods=self.foods,
+        )
+        self.assertEqual(code, 200)
+        self.assertEqual(round(sum(x["grams"] for x in res["ingredients"])), 420)
+        self.assertTrue(all(x.get("matchedFoodId") for x in res["ingredients"]))
+        self.assertEqual(len(res["alternatives"]), 2)
+        self.assertEqual(len(res["clarifyingQuestions"]), 1)
+
+    def test_analyze_photo_blurry_handling(self):
+        def blurry_ai(*args, **kwargs):
+            return {
+                "dishName": "Неизвестное блюдо",
+                "dishCategory": "homeStyle",
+                "cookingMethod": "unknown",
+                "confidence": 0.25,
+                "isBlurryOrUnreadable": True,
+                "unreadableReason": "Изображение смазано, тарелка вне фокуса.",
+                "hasHiddenOilOrSauce": False,
+                "ingredients": [],
+                "alternatives": [],
+                "clarifyingQuestions": ["Сделайте фото при лучшем освещении"],
+            }
+
+        code, res = backend.analyze_photo_request(
+            {"consentGranted": True, "imageBase64": "ZmFrZQ==", "totalGrams": 250},
+            model_caller=blurry_ai,
+            foods=self.foods,
+        )
+        self.assertEqual(code, 200)
+        self.assertTrue(res["isBlurryOrUnreadable"])
+
+    def test_analyze_label_and_text(self):
+        code_l, res_l = backend.analyze_label_request(
+            {"consentGranted": True, "imageBase64": "ZmFrZQ=="},
+            model_caller=lambda *a, **kw: {
+                "name": "Творог 5%",
+                "brand": "Ферма",
+                "kcalPer100g": 121,
+                "proteinPer100g": 17.2,
+                "fatPer100g": 5.0,
+                "carbsPer100g": 1.8,
+                "fiberPer100g": 0.0,
+                "servingGrams": 180,
+                "allergens": ["dairy"],
+                "confidence": 0.94,
+                "isUnreadable": False,
+                "unreadableReason": "",
+            },
+        )
+        self.assertEqual(code_l, 200)
+        self.assertEqual(res_l["kcalPer100g"], 121)
+
+        code_t, res_t = backend.analyze_text_request(
+            {"consentGranted": True, "text": "курица 150г и рис 150г"},
+            model_caller=lambda *a, **kw: {
+                "dishName": "Курица с рисом",
+                "cookingMethod": "boiled",
+                "ingredients": [
+                    {"nameRu": "Куриная грудка", "grams": 150, "state": "cooked"},
+                    {"nameRu": "Рис белый варёный", "grams": 150, "state": "cooked"},
+                ],
+            },
+        )
+        self.assertEqual(code_t, 200)
+        self.assertEqual(len(res_t["ingredients"]), 2)
+
+    def test_offline_taxonomy_and_float16_prototypes(self):
+        import json
+        import numpy as np
+
+        tax_path = os.path.join(ROOT, "docs", "data", "food_taxonomy.json")
+        meta_path = os.path.join(ROOT, "docs", "data", "food_prototypes_meta.json")
+        bin_path = os.path.join(ROOT, "docs", "data", "food_prototypes_f16.bin")
+
+        tax = json.load(open(tax_path, encoding="utf-8"))
+        meta = json.load(open(meta_path, encoding="utf-8"))
+        food_ids = {f["id"] for f in self.foods}
+
+        self.assertGreaterEqual(len(tax["classes"]), 220)
+        self.assertEqual(len({c["id"] for c in tax["classes"]}), len(tax["classes"]))
+        for cl in tax["classes"]:
+            if "foodId" in cl:
+                self.assertIn(cl["foodId"], food_ids)
+            if "components" in cl:
+                for comp in cl["components"]:
+                    self.assertIn(comp["foodId"], food_ids)
+
+        raw_bytes = open(bin_path, "rb").read()
+        arr = np.frombuffer(raw_bytes, dtype=np.float16).astype(np.float32)
+        self.assertEqual(arr.size, meta["rows"] * meta["dim"])
+        mat = arr.reshape(meta["rows"], meta["dim"])
+        norms = np.linalg.norm(mat, axis=1)
+        self.assertTrue(np.all((norms > 0.98) & (norms < 1.02)))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

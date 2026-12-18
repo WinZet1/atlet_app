@@ -13,7 +13,10 @@
     "allergens": [],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "chicken_thigh_skinless",
@@ -29,7 +32,10 @@
     "allergens": [],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "turkey_breast",
@@ -45,7 +51,10 @@
     "allergens": [],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "turkey_mince_lean",
@@ -61,7 +70,10 @@
     "allergens": [],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "beef_lean_sirloin",
@@ -77,7 +89,10 @@
     "allergens": [],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "beef_mince_lean",
@@ -93,7 +108,10 @@
     "allergens": [],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "pork_tenderloin",
@@ -109,7 +127,10 @@
     "allergens": [],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "chicken_liver",
@@ -125,7 +146,10 @@
     "allergens": [],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "beef_liver",
@@ -141,7 +165,10 @@
     "allergens": [],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "chicken_hearts",
@@ -157,7 +184,10 @@
     "allergens": [],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "salmon_atlantic",
@@ -175,7 +205,10 @@
     ],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "pink_salmon",
@@ -193,7 +226,10 @@
     ],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "cod_fillet",
@@ -211,7 +247,10 @@
     ],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "pollock_fillet",
@@ -229,7 +268,10 @@
     ],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "mackerel_raw",
@@ -247,7 +289,10 @@
     ],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "tuna_canned_water",
@@ -265,7 +310,10 @@
     ],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "herring_fillet",
@@ -283,7 +331,10 @@
     ],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "shrimp_boiled",
@@ -301,7 +352,10 @@
     ],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
   },
   {
     "id": "squid_fillet",
@@ -319,7 +373,10 @@
     ],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "trout_fillet",
@@ -337,7 +394,10 @@
     ],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "chicken_egg",
@@ -355,7 +415,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "egg_white",
@@ -373,7 +436,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "tvorog_5",
@@ -391,7 +457,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "tvorog_2",
@@ -409,7 +478,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "tvorog_9",
@@ -427,7 +499,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "greek_yogurt_2",
@@ -445,7 +520,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "kefir_2_5",
@@ -463,7 +541,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "milk_2_5",
@@ -481,7 +562,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "milk_1_5",
@@ -499,7 +583,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "oat_milk",
@@ -517,7 +604,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "soy_milk",
@@ -535,7 +625,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "cheese_russian",
@@ -553,7 +646,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "cheese_mozzarella_light",
@@ -571,7 +667,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "cheese_feta",
@@ -589,7 +688,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "smetana_15",
@@ -607,7 +709,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "ryazhenka_2_5",
@@ -625,7 +730,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "butter_82",
@@ -643,7 +751,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "buckwheat_dry",
@@ -659,7 +770,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "buckwheat_cooked",
@@ -675,7 +789,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
   },
   {
     "id": "oats_rolled_dry",
@@ -693,7 +810,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "white_rice_dry",
@@ -709,7 +829,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "white_rice_cooked",
@@ -725,7 +848,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
   },
   {
     "id": "brown_rice_dry",
@@ -741,7 +867,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "pasta_durum_dry",
@@ -759,7 +888,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "pasta_durum_cooked",
@@ -777,7 +909,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
   },
   {
     "id": "quinoa_dry",
@@ -793,7 +928,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "bulgur_dry",
@@ -811,7 +949,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "pearl_barley_dry",
@@ -829,7 +970,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "millet_dry",
@@ -845,7 +989,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "couscous_dry",
@@ -863,7 +1010,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "potato_raw",
@@ -879,7 +1029,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "sweet_potato_raw",
@@ -895,7 +1048,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "whole_grain_bread",
@@ -913,7 +1069,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "rye_bread",
@@ -931,7 +1090,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "lavash_thin",
@@ -949,7 +1111,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "oat_flour",
@@ -967,7 +1132,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "rice_cakes",
@@ -983,7 +1151,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "lentils_red_dry",
@@ -999,7 +1170,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "chickpeas_cooked",
@@ -1015,7 +1189,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
   },
   {
     "id": "red_beans_cooked",
@@ -1031,7 +1208,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
   },
   {
     "id": "green_peas_frozen",
@@ -1047,7 +1227,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "tofu_firm",
@@ -1065,7 +1248,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "edamame_shelled",
@@ -1083,7 +1269,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "tomato_fresh",
@@ -1099,7 +1288,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "cucumber_fresh",
@@ -1115,7 +1307,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "bell_pepper",
@@ -1131,7 +1326,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "broccoli_fresh",
@@ -1147,7 +1345,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "cauliflower",
@@ -1163,7 +1364,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "white_cabbage",
@@ -1179,7 +1383,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "carrot_fresh",
@@ -1195,7 +1402,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "onion_yellow",
@@ -1211,7 +1421,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "garlic_fresh",
@@ -1227,7 +1440,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "zucchini_fresh",
@@ -1243,7 +1459,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "eggplant_fresh",
@@ -1259,7 +1478,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "spinach_fresh",
@@ -1275,7 +1497,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "iceberg_lettuce",
@@ -1291,7 +1516,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "beetroot_boiled",
@@ -1307,7 +1535,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
   },
   {
     "id": "champignons",
@@ -1323,7 +1554,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "green_beans_frozen",
@@ -1339,7 +1573,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "corn_canned",
@@ -1355,7 +1592,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "avocado_fresh",
@@ -1371,7 +1611,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "banana_peeled",
@@ -1387,7 +1630,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "apple_fresh",
@@ -1403,7 +1649,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "orange_peeled",
@@ -1419,7 +1668,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "kiwi_peeled",
@@ -1435,7 +1687,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "pear_fresh",
@@ -1451,7 +1706,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "blueberries",
@@ -1467,7 +1725,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "strawberries",
@@ -1483,7 +1744,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "raspberries",
@@ -1499,7 +1763,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "cherry_pitted",
@@ -1515,7 +1782,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "dates_dried",
@@ -1531,7 +1801,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "raisins",
@@ -1547,7 +1820,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "walnuts",
@@ -1565,7 +1841,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "almonds",
@@ -1583,7 +1862,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "peanuts_roasted",
@@ -1601,7 +1883,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
   },
   {
     "id": "peanut_butter",
@@ -1619,7 +1904,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "chia_seeds",
@@ -1635,7 +1923,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "flax_seeds",
@@ -1651,7 +1942,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "pumpkin_seeds",
@@ -1667,7 +1961,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "olive_oil",
@@ -1683,7 +1980,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "sunflower_oil",
@@ -1699,7 +1999,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "whey_protein",
@@ -1717,7 +2020,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "casein_protein",
@@ -1735,7 +2041,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "cocoa_powder",
@@ -1751,7 +2060,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "honey",
@@ -1767,7 +2079,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "dark_chocolate_75",
@@ -1783,7 +2098,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "tomato_paste",
@@ -1799,7 +2117,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "soy_sauce",
@@ -1818,7 +2139,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "mustard_russian",
@@ -1834,7 +2158,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "hummus",
@@ -1852,7 +2179,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "olives_canned",
@@ -1868,7 +2198,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "kefir_1",
@@ -1886,7 +2219,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "tvorog_0",
@@ -1904,7 +2240,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "cheese_suluguni",
@@ -1922,7 +2261,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "cheese_ricotta",
@@ -1940,7 +2282,10 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "semolina_dry",
@@ -1958,7 +2303,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "corn_grits_dry",
@@ -1974,7 +2322,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "rice_basmati_dry",
@@ -1990,7 +2341,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "buckwheat_noodles",
@@ -2008,7 +2362,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "rice_noodles_dry",
@@ -2024,7 +2381,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "pita_bread",
@@ -2042,7 +2402,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "oat_bran",
@@ -2060,7 +2423,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "lentils_green_dry",
@@ -2076,7 +2442,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "white_beans_cooked",
@@ -2092,7 +2461,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
   },
   {
     "id": "peas_split_dry",
@@ -2108,7 +2480,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "seitan_cooked",
@@ -2126,7 +2501,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
   },
   {
     "id": "pumpkin_fresh",
@@ -2142,7 +2520,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "radish_fresh",
@@ -2158,7 +2539,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "celery_stalk",
@@ -2174,7 +2558,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "green_onion",
@@ -2190,7 +2577,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "sauerkraut",
@@ -2206,7 +2596,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "pickles_cucumber",
@@ -2222,7 +2615,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "grapefruit",
@@ -2238,7 +2634,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "tangerine",
@@ -2254,7 +2653,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "peach_fresh",
@@ -2270,7 +2672,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "plum_fresh",
@@ -2286,7 +2691,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "mango_fresh",
@@ -2302,7 +2710,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "pineapple_fresh",
@@ -2318,7 +2729,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "cranberries",
@@ -2334,7 +2748,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "currant_black",
@@ -2350,7 +2767,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "cashew_nuts",
@@ -2368,7 +2788,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "hazelnuts",
@@ -2386,7 +2809,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "sunflower_seeds",
@@ -2402,7 +2828,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "sesame_seeds",
@@ -2420,7 +2849,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "coconut_milk_canned",
@@ -2436,7 +2868,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "coconut_flakes",
@@ -2452,7 +2887,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "duck_breast_skinless",
@@ -2468,7 +2906,10 @@
     "allergens": [],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "rabbit_meat",
@@ -2484,7 +2925,10 @@
     "allergens": [],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": false
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "hake_fillet",
@@ -2502,7 +2946,10 @@
     ],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "tilapia_fillet",
@@ -2520,7 +2967,10 @@
     ],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "mussels_boiled",
@@ -2538,7 +2988,10 @@
     ],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
   },
   {
     "id": "soy_protein_isolate",
@@ -2556,7 +3009,10 @@
     ],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "creatine_monohydrate",
@@ -2572,7 +3028,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "lemon_juice",
@@ -2588,7 +3047,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "gelatin_dry",
@@ -2604,7 +3066,10 @@
     "allergens": [],
     "isVegetarian": false,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
   },
   {
     "id": "apple_cider_vinegar",
@@ -2620,7 +3085,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "spices_mix",
@@ -2636,7 +3104,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "water_drinking",
@@ -2652,7 +3123,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "cinnamon_ground",
@@ -2668,7 +3142,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "sour_cherry_frozen",
@@ -2684,7 +3161,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "broccoli_frozen",
@@ -2700,7 +3180,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "spinach_frozen",
@@ -2716,7 +3199,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "pumpkin_puree",
@@ -2732,7 +3218,10 @@
     "allergens": [],
     "isVegetarian": true,
     "isVegan": true,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
   },
   {
     "id": "yogurt_drinking_plain",
@@ -2750,6 +3239,2326 @@
     ],
     "isVegetarian": true,
     "isVegan": false,
-    "isBudgetFriendly": true
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "chicken_breast_cooked",
+    "name": "Куриная грудка отварная / запечённая",
+    "category": "Птица и мясо",
+    "kcalPer100g": 151.0,
+    "proteinPer100g": 30.5,
+    "fatPer100g": 2.5,
+    "carbsPer100g": 0.4,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 120.0,
+    "defaultServingName": "1 порция (120 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "chicken_thigh_cooked",
+    "name": "Куриное бедро запечённое без кожи",
+    "category": "Птица и мясо",
+    "kcalPer100g": 209.0,
+    "proteinPer100g": 25.0,
+    "fatPer100g": 11.4,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 100.0,
+    "defaultServingName": "1 порция (100 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "turkey_breast_cooked",
+    "name": "Индейка (грудка запечённая)",
+    "category": "Птица и мясо",
+    "kcalPer100g": 142.0,
+    "proteinPer100g": 29.8,
+    "fatPer100g": 1.7,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 120.0,
+    "defaultServingName": "1 порция (120 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "beef_cooked",
+    "name": "Говядина тушёная / стейк (готовая)",
+    "category": "Птица и мясо",
+    "kcalPer100g": 218.0,
+    "proteinPer100g": 28.5,
+    "fatPer100g": 10.6,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 120.0,
+    "defaultServingName": "1 порция (120 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "pork_cooked",
+    "name": "Свинина нежирная запечённая (готовая)",
+    "category": "Птица и мясо",
+    "kcalPer100g": 198.0,
+    "proteinPer100g": 27.2,
+    "fatPer100g": 9.2,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 120.0,
+    "defaultServingName": "1 порция (120 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "salmon_cooked",
+    "name": "Лосось запечённый / на гриле",
+    "category": "Рыба и морепродукты",
+    "kcalPer100g": 242.0,
+    "proteinPer100g": 24.5,
+    "fatPer100g": 15.6,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 120.0,
+    "defaultServingName": "1 стейк (120 г)",
+    "allergens": [
+      "fish"
+    ],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "cod_cooked",
+    "name": "Треска отварная / на пару",
+    "category": "Рыба и морепродукты",
+    "kcalPer100g": 98.0,
+    "proteinPer100g": 22.0,
+    "fatPer100g": 0.9,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 130.0,
+    "defaultServingName": "1 порция (130 г)",
+    "allergens": [
+      "fish"
+    ],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "oats_cooked",
+    "name": "Овсяная каша на воде (готовая)",
+    "category": "Крупы и гарниры",
+    "kcalPer100g": 88.0,
+    "proteinPer100g": 3.0,
+    "fatPer100g": 1.6,
+    "carbsPer100g": 15.2,
+    "fiberPer100g": 2.0,
+    "defaultServingGrams": 220.0,
+    "defaultServingName": "1 тарелка (220 г)",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "quinoa_cooked",
+    "name": "Киноа отварная",
+    "category": "Крупы и гарниры",
+    "kcalPer100g": 120.0,
+    "proteinPer100g": 4.4,
+    "fatPer100g": 1.9,
+    "carbsPer100g": 21.3,
+    "fiberPer100g": 2.8,
+    "defaultServingGrams": 180.0,
+    "defaultServingName": "1 порция (180 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": false,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "bulgur_cooked",
+    "name": "Булгур отварной",
+    "category": "Крупы и гарниры",
+    "kcalPer100g": 112.0,
+    "proteinPer100g": 3.9,
+    "fatPer100g": 0.4,
+    "carbsPer100g": 24.5,
+    "fiberPer100g": 4.0,
+    "defaultServingGrams": 180.0,
+    "defaultServingName": "1 порция (180 г)",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "lentils_cooked",
+    "name": "Чечевица отварная",
+    "category": "Бобовые и растительный белок",
+    "kcalPer100g": 116.0,
+    "proteinPer100g": 9.0,
+    "fatPer100g": 0.4,
+    "carbsPer100g": 20.1,
+    "fiberPer100g": 7.9,
+    "defaultServingGrams": 180.0,
+    "defaultServingName": "1 порция (180 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "potato_boiled",
+    "name": "Картофель отварной",
+    "category": "Овощи и корнеплоды",
+    "kcalPer100g": 82.0,
+    "proteinPer100g": 2.0,
+    "fatPer100g": 0.4,
+    "carbsPer100g": 17.0,
+    "fiberPer100g": 1.5,
+    "defaultServingGrams": 180.0,
+    "defaultServingName": "1 порция (180 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "potato_baked",
+    "name": "Картофель запечённый в духовке",
+    "category": "Овощи и корнеплоды",
+    "kcalPer100g": 93.0,
+    "proteinPer100g": 2.5,
+    "fatPer100g": 0.2,
+    "carbsPer100g": 21.2,
+    "fiberPer100g": 2.2,
+    "defaultServingGrams": 180.0,
+    "defaultServingName": "1 порция (180 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "potato_fried",
+    "name": "Картофель жареный / фри",
+    "category": "Фастфуд и готовое",
+    "kcalPer100g": 274.0,
+    "proteinPer100g": 3.5,
+    "fatPer100g": 13.8,
+    "carbsPer100g": 35.0,
+    "fiberPer100g": 3.1,
+    "defaultServingGrams": 130.0,
+    "defaultServingName": "средняя порция (130 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "chicken_egg_boiled",
+    "name": "Яйцо куриное варёное / пашот",
+    "category": "Яйца и молочные продукты",
+    "kcalPer100g": 155.0,
+    "proteinPer100g": 12.6,
+    "fatPer100g": 10.6,
+    "carbsPer100g": 1.1,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 55.0,
+    "defaultServingName": "1 яйцо (55 г)",
+    "allergens": [
+      "eggs"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "scrambled_egg_cooked",
+    "name": "Яичница-болтунья / омлет базовый",
+    "category": "Яйца и молочные продукты",
+    "kcalPer100g": 172.0,
+    "proteinPer100g": 11.8,
+    "fatPer100g": 13.2,
+    "carbsPer100g": 1.5,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 120.0,
+    "defaultServingName": "из 2 яиц (120 г)",
+    "allergens": [
+      "eggs"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "lamb_lean",
+    "name": "Баранина нежирная (мякоть)",
+    "category": "Птица и мясо",
+    "kcalPer100g": 209.0,
+    "proteinPer100g": 20.0,
+    "fatPer100g": 14.0,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 150.0,
+    "defaultServingName": "1 порция (150 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "veal_lean",
+    "name": "Телятина нежирная",
+    "category": "Птица и мясо",
+    "kcalPer100g": 131.0,
+    "proteinPer100g": 20.5,
+    "fatPer100g": 5.2,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 150.0,
+    "defaultServingName": "1 порция (150 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "bacon_pork",
+    "name": "Бекон свиной",
+    "category": "Птица и мясо",
+    "kcalPer100g": 417.0,
+    "proteinPer100g": 13.0,
+    "fatPer100g": 40.0,
+    "carbsPer100g": 1.4,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 30.0,
+    "defaultServingName": "2 полоски (30 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "ham_lean",
+    "name": "Ветчина из индейки / курицы нежирная",
+    "category": "Птица и мясо",
+    "kcalPer100g": 118.0,
+    "proteinPer100g": 16.5,
+    "fatPer100g": 4.5,
+    "carbsPer100g": 2.5,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 50.0,
+    "defaultServingName": "2 ломтика (50 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "chicken_sausage",
+    "name": "Сосиски куриные / филейные",
+    "category": "Птица и мясо",
+    "kcalPer100g": 176.0,
+    "proteinPer100g": 14.0,
+    "fatPer100g": 12.0,
+    "carbsPer100g": 3.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 90.0,
+    "defaultServingName": "2 шт (90 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "chicken_wings",
+    "name": "Крылышки куриные",
+    "category": "Птица и мясо",
+    "kcalPer100g": 203.0,
+    "proteinPer100g": 18.3,
+    "fatPer100g": 14.2,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 180.0,
+    "defaultServingName": "1 порция (180 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "dorado_fillet",
+    "name": "Дорадо / Сибас (филе)",
+    "category": "Рыба и морепродукты",
+    "kcalPer100g": 99.0,
+    "proteinPer100g": 18.6,
+    "fatPer100g": 2.5,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 160.0,
+    "defaultServingName": "1 филе (160 г)",
+    "allergens": [
+      "fish"
+    ],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "perch_pike",
+    "name": "Судак (филе)",
+    "category": "Рыба и морепродукты",
+    "kcalPer100g": 84.0,
+    "proteinPer100g": 18.4,
+    "fatPer100g": 1.1,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 160.0,
+    "defaultServingName": "1 филе (160 г)",
+    "allergens": [
+      "fish"
+    ],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "surimi_crab",
+    "name": "Крабовые палочки (сурими)",
+    "category": "Рыба и морепродукты",
+    "kcalPer100g": 88.0,
+    "proteinPer100g": 7.6,
+    "fatPer100g": 0.5,
+    "carbsPer100g": 13.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 100.0,
+    "defaultServingName": "1 порция (100 г)",
+    "allergens": [
+      "fish"
+    ],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "red_caviar",
+    "name": "Икра лососёвая",
+    "category": "Рыба и морепродукты",
+    "kcalPer100g": 249.0,
+    "proteinPer100g": 31.5,
+    "fatPer100g": 13.2,
+    "carbsPer100g": 1.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 20.0,
+    "defaultServingName": "1 ст. ложка (20 г)",
+    "allergens": [
+      "fish"
+    ],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "cream_cheese",
+    "name": "Творожный сыр (крем-чиз)",
+    "category": "Яйца и молочные продукты",
+    "kcalPer100g": 265.0,
+    "proteinPer100g": 6.2,
+    "fatPer100g": 25.0,
+    "carbsPer100g": 3.2,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 30.0,
+    "defaultServingName": "1 ст. ложка (30 г)",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "parmesan_cheese",
+    "name": "Сыр Пармезан",
+    "category": "Яйца и молочные продукты",
+    "kcalPer100g": 392.0,
+    "proteinPer100g": 35.8,
+    "fatPer100g": 25.8,
+    "carbsPer100g": 3.2,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 15.0,
+    "defaultServingName": "1 ст. ложка (15 г)",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "cheddar_cheese",
+    "name": "Сыр Чеддер",
+    "category": "Яйца и молочные продукты",
+    "kcalPer100g": 403.0,
+    "proteinPer100g": 24.9,
+    "fatPer100g": 33.1,
+    "carbsPer100g": 1.3,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 30.0,
+    "defaultServingName": "1 ломтик (30 г)",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "adyghe_cheese",
+    "name": "Сыр Адыгейский",
+    "category": "Яйца и молочные продукты",
+    "kcalPer100g": 240.0,
+    "proteinPer100g": 19.8,
+    "fatPer100g": 17.5,
+    "carbsPer100g": 1.5,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 60.0,
+    "defaultServingName": "1 порция (60 г)",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "cream_10",
+    "name": "Сливки 10%",
+    "category": "Яйца и молочные продукты",
+    "kcalPer100g": 119.0,
+    "proteinPer100g": 2.7,
+    "fatPer100g": 10.0,
+    "carbsPer100g": 4.5,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 50.0,
+    "defaultServingName": "50 мл",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "cream_20",
+    "name": "Сливки 20%",
+    "category": "Яйца и молочные продукты",
+    "kcalPer100g": 206.0,
+    "proteinPer100g": 2.5,
+    "fatPer100g": 20.0,
+    "carbsPer100g": 3.7,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 50.0,
+    "defaultServingName": "50 мл",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "ice_cream_vanilla",
+    "name": "Пломбир / Мороженое ванильное",
+    "category": "Сладости",
+    "kcalPer100g": 227.0,
+    "proteinPer100g": 3.7,
+    "fatPer100g": 15.0,
+    "carbsPer100g": 20.4,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 70.0,
+    "defaultServingName": "1 шарик (70 г)",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "condensed_milk",
+    "name": "Сгущённое молоко",
+    "category": "Сладости",
+    "kcalPer100g": 321.0,
+    "proteinPer100g": 7.2,
+    "fatPer100g": 8.5,
+    "carbsPer100g": 55.5,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 20.0,
+    "defaultServingName": "1 ст. ложка (20 г)",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "udon_noodles_dry",
+    "name": "Лапша Удон (сухая)",
+    "category": "Крупы и гарниры",
+    "kcalPer100g": 334.0,
+    "proteinPer100g": 9.8,
+    "fatPer100g": 1.0,
+    "carbsPer100g": 71.0,
+    "fiberPer100g": 2.5,
+    "defaultServingGrams": 80.0,
+    "defaultServingName": "1 порция (80 г)",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "ramen_noodles_cooked",
+    "name": "Лапша Рамен / яичная отварная",
+    "category": "Крупы и гарниры",
+    "kcalPer100g": 138.0,
+    "proteinPer100g": 4.5,
+    "fatPer100g": 1.2,
+    "carbsPer100g": 26.8,
+    "fiberPer100g": 1.5,
+    "defaultServingGrams": 180.0,
+    "defaultServingName": "1 порция (180 г)",
+    "allergens": [
+      "gluten",
+      "eggs"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "glass_noodles_dry",
+    "name": "Фунчоза (бобовая лапша, сухая)",
+    "category": "Крупы и гарниры",
+    "kcalPer100g": 320.0,
+    "proteinPer100g": 0.7,
+    "fatPer100g": 0.5,
+    "carbsPer100g": 84.0,
+    "fiberPer100g": 1.0,
+    "defaultServingGrams": 50.0,
+    "defaultServingName": "1 порция (50 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 2.8,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "rice_paper",
+    "name": "Рисовая бумага",
+    "category": "Хлеб и выпечка",
+    "kcalPer100g": 335.0,
+    "proteinPer100g": 3.8,
+    "fatPer100g": 0.6,
+    "carbsPer100g": 80.5,
+    "fiberPer100g": 1.2,
+    "defaultServingGrams": 20.0,
+    "defaultServingName": "2 листа (20 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "nori_sheets",
+    "name": "Листы нори сушёные",
+    "category": "Овощи и корнеплоды",
+    "kcalPer100g": 349.0,
+    "proteinPer100g": 46.1,
+    "fatPer100g": 0.3,
+    "carbsPer100g": 44.3,
+    "fiberPer100g": 35.0,
+    "defaultServingGrams": 5.0,
+    "defaultServingName": "2 листа (5 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "miso_paste",
+    "name": "Паста мисо",
+    "category": "Соусы и приправы",
+    "kcalPer100g": 198.0,
+    "proteinPer100g": 12.8,
+    "fatPer100g": 6.0,
+    "carbsPer100g": 25.4,
+    "fiberPer100g": 5.4,
+    "defaultServingGrams": 15.0,
+    "defaultServingName": "1 ст. ложка (15 г)",
+    "allergens": [
+      "soy"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "teriyaki_sauce",
+    "name": "Соус Терияки",
+    "category": "Соусы и приправы",
+    "kcalPer100g": 89.0,
+    "proteinPer100g": 5.9,
+    "fatPer100g": 0.0,
+    "carbsPer100g": 15.6,
+    "fiberPer100g": 0.1,
+    "defaultServingGrams": 20.0,
+    "defaultServingName": "1 ст. ложка (20 г)",
+    "allergens": [
+      "soy",
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "sweet_chili_sauce",
+    "name": "Соус сладкий чили",
+    "category": "Соусы и приправы",
+    "kcalPer100g": 190.0,
+    "proteinPer100g": 0.4,
+    "fatPer100g": 0.1,
+    "carbsPer100g": 46.0,
+    "fiberPer100g": 0.5,
+    "defaultServingGrams": 20.0,
+    "defaultServingName": "1 ст. ложка (20 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "sriracha_sauce",
+    "name": "Соус Шрирача",
+    "category": "Соусы и приправы",
+    "kcalPer100g": 93.0,
+    "proteinPer100g": 2.0,
+    "fatPer100g": 0.9,
+    "carbsPer100g": 19.2,
+    "fiberPer100g": 2.3,
+    "defaultServingGrams": 10.0,
+    "defaultServingName": "1 ч. ложка (10 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "kimchi",
+    "name": "Кимчи (ферментированная капуста)",
+    "category": "Овощи и корнеплоды",
+    "kcalPer100g": 23.0,
+    "proteinPer100g": 1.6,
+    "fatPer100g": 0.5,
+    "carbsPer100g": 3.2,
+    "fiberPer100g": 2.0,
+    "defaultServingGrams": 80.0,
+    "defaultServingName": "1 порция (80 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "sesame_oil",
+    "name": "Масло кунжутное",
+    "category": "Жиры и масла",
+    "kcalPer100g": 884.0,
+    "proteinPer100g": 0.0,
+    "fatPer100g": 100.0,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 5.0,
+    "defaultServingName": "1 ч. ложка (5 г)",
+    "allergens": [
+      "sesame"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "ghee_butter",
+    "name": "Топлёное масло Гхи",
+    "category": "Жиры и масла",
+    "kcalPer100g": 892.0,
+    "proteinPer100g": 0.0,
+    "fatPer100g": 99.5,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 10.0,
+    "defaultServingName": "1 ч. ложка (10 г)",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "burger_bun",
+    "name": "Булочка для бургера пшеничная",
+    "category": "Хлеб и выпечка",
+    "kcalPer100g": 272.0,
+    "proteinPer100g": 8.8,
+    "fatPer100g": 4.1,
+    "carbsPer100g": 49.5,
+    "fiberPer100g": 2.3,
+    "defaultServingGrams": 60.0,
+    "defaultServingName": "1 булочка (60 г)",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "tortilla_wheat",
+    "name": "Тортилья пшеничная (лепёшка)",
+    "category": "Хлеб и выпечка",
+    "kcalPer100g": 297.0,
+    "proteinPer100g": 8.2,
+    "fatPer100g": 7.1,
+    "carbsPer100g": 49.3,
+    "fiberPer100g": 3.1,
+    "defaultServingGrams": 60.0,
+    "defaultServingName": "1 лепёшка (60 г)",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "pizza_dough",
+    "name": "Тесто для пиццы дрожжевое",
+    "category": "Хлеб и выпечка",
+    "kcalPer100g": 248.0,
+    "proteinPer100g": 7.5,
+    "fatPer100g": 3.2,
+    "carbsPer100g": 47.0,
+    "fiberPer100g": 2.0,
+    "defaultServingGrams": 140.0,
+    "defaultServingName": "1 основа (140 г)",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "puff_pastry",
+    "name": "Тесто слоёное бездрожжевое",
+    "category": "Хлеб и выпечка",
+    "kcalPer100g": 337.0,
+    "proteinPer100g": 5.7,
+    "fatPer100g": 20.3,
+    "carbsPer100g": 33.0,
+    "fiberPer100g": 1.5,
+    "defaultServingGrams": 100.0,
+    "defaultServingName": "100 г",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "wheat_flour",
+    "name": "Мука пшеничная высшего/1 сорта",
+    "category": "Бакалея и специи",
+    "kcalPer100g": 342.0,
+    "proteinPer100g": 10.3,
+    "fatPer100g": 1.1,
+    "carbsPer100g": 70.6,
+    "fiberPer100g": 3.5,
+    "defaultServingGrams": 40.0,
+    "defaultServingName": "2 ст. ложки (40 г)",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "rice_flour",
+    "name": "Мука рисовая",
+    "category": "Бакалея и специи",
+    "kcalPer100g": 366.0,
+    "proteinPer100g": 6.0,
+    "fatPer100g": 1.4,
+    "carbsPer100g": 80.1,
+    "fiberPer100g": 2.4,
+    "defaultServingGrams": 40.0,
+    "defaultServingName": "2 ст. ложки (40 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "sugar_white",
+    "name": "Сахар-песок",
+    "category": "Сладости",
+    "kcalPer100g": 398.0,
+    "proteinPer100g": 0.0,
+    "fatPer100g": 0.0,
+    "carbsPer100g": 99.8,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 10.0,
+    "defaultServingName": "1 ч. ложка с горкой (10 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "fruit_jam",
+    "name": "Варенье / джем ягодный",
+    "category": "Сладости",
+    "kcalPer100g": 250.0,
+    "proteinPer100g": 0.4,
+    "fatPer100g": 0.1,
+    "carbsPer100g": 62.0,
+    "fiberPer100g": 1.0,
+    "defaultServingGrams": 20.0,
+    "defaultServingName": "1 ст. ложка (20 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "mayonnaise_classic",
+    "name": "Майонез классический 67%",
+    "category": "Соусы и приправы",
+    "kcalPer100g": 624.0,
+    "proteinPer100g": 2.8,
+    "fatPer100g": 67.0,
+    "carbsPer100g": 2.6,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 15.0,
+    "defaultServingName": "1 ст. ложка (15 г)",
+    "allergens": [
+      "eggs"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "ketchup_tomato",
+    "name": "Кетчуп томатный",
+    "category": "Соусы и приправы",
+    "kcalPer100g": 101.0,
+    "proteinPer100g": 1.7,
+    "fatPer100g": 0.2,
+    "carbsPer100g": 24.8,
+    "fiberPer100g": 0.3,
+    "defaultServingGrams": 20.0,
+    "defaultServingName": "1 ст. ложка (20 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "pesto_sauce",
+    "name": "Соус Песто",
+    "category": "Соусы и приправы",
+    "kcalPer100g": 420.0,
+    "proteinPer100g": 4.5,
+    "fatPer100g": 42.0,
+    "carbsPer100g": 5.2,
+    "fiberPer100g": 1.5,
+    "defaultServingGrams": 20.0,
+    "defaultServingName": "1 ст. ложка (20 г)",
+    "allergens": [
+      "dairy",
+      "treeNuts"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "white_bread",
+    "name": "Хлеб пшеничный / батон (для тостов)",
+    "category": "Хлеб и выпечка",
+    "kcalPer100g": 262.0,
+    "proteinPer100g": 7.9,
+    "fatPer100g": 2.9,
+    "carbsPer100g": 50.9,
+    "fiberPer100g": 2.4,
+    "defaultServingGrams": 35.0,
+    "defaultServingName": "1 ломтик (35 г)",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "pelmeni_meat",
+    "name": "Пельмени домашние (говядина/свинина)",
+    "category": "Фастфуд и готовое",
+    "kcalPer100g": 275.0,
+    "proteinPer100g": 11.9,
+    "fatPer100g": 13.8,
+    "carbsPer100g": 25.5,
+    "fiberPer100g": 1.2,
+    "defaultServingGrams": 200.0,
+    "defaultServingName": "1 порция (200 г)",
+    "allergens": [
+      "gluten",
+      "eggs"
+    ],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "dumpling_dough",
+    "name": "Тесто для пельменей / вареников",
+    "category": "Хлеб и выпечка",
+    "kcalPer100g": 238.0,
+    "proteinPer100g": 7.6,
+    "fatPer100g": 1.8,
+    "carbsPer100g": 47.6,
+    "fiberPer100g": 2.1,
+    "defaultServingGrams": 100.0,
+    "defaultServingName": "100 г",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "green_dill_parsley",
+    "name": "Укроп и петрушка свежие",
+    "category": "Овощи и корнеплоды",
+    "kcalPer100g": 40.0,
+    "proteinPer100g": 2.8,
+    "fatPer100g": 0.6,
+    "carbsPer100g": 6.2,
+    "fiberPer100g": 3.0,
+    "defaultServingGrams": 15.0,
+    "defaultServingName": "1 пучок (15 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
+  },
+  {
+    "id": "green_pea_canned",
+    "name": "Горошек зелёный консервированный",
+    "category": "Овощи и корнеплоды",
+    "kcalPer100g": 55.0,
+    "proteinPer100g": 3.6,
+    "fatPer100g": 0.2,
+    "carbsPer100g": 9.8,
+    "fiberPer100g": 4.0,
+    "defaultServingGrams": 60.0,
+    "defaultServingName": "2 ст. ложки (60 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "tomatoes_canned",
+    "name": "Томаты в собственном соку (резаные)",
+    "category": "Овощи и корнеплоды",
+    "kcalPer100g": 24.0,
+    "proteinPer100g": 1.1,
+    "fatPer100g": 0.2,
+    "carbsPer100g": 4.5,
+    "fiberPer100g": 1.2,
+    "defaultServingGrams": 150.0,
+    "defaultServingName": "1 порция (150 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "mushrooms_forest_boiled",
+    "name": "Грибы лесные (белые/подберёзовики)",
+    "category": "Овощи и корнеплоды",
+    "kcalPer100g": 34.0,
+    "proteinPer100g": 3.7,
+    "fatPer100g": 1.7,
+    "carbsPer100g": 1.1,
+    "fiberPer100g": 2.0,
+    "defaultServingGrams": 120.0,
+    "defaultServingName": "1 порция (120 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "espresso_coffee",
+    "name": "Кофе эспрессо / американо без сахара",
+    "category": "Напитки",
+    "kcalPer100g": 2.0,
+    "proteinPer100g": 0.1,
+    "fatPer100g": 0.0,
+    "carbsPer100g": 0.3,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 150.0,
+    "defaultServingName": "1 чашка (150 мл)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "black_green_tea",
+    "name": "Чай чёрный / зелёный заваренный",
+    "category": "Напитки",
+    "kcalPer100g": 1.0,
+    "proteinPer100g": 0.1,
+    "fatPer100g": 0.0,
+    "carbsPer100g": 0.2,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 250.0,
+    "defaultServingName": "1 кружка (250 мл)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "matcha_powder",
+    "name": "Чай Матча (порошок)",
+    "category": "Напитки",
+    "kcalPer100g": 324.0,
+    "proteinPer100g": 30.6,
+    "fatPer100g": 5.3,
+    "carbsPer100g": 38.5,
+    "fiberPer100g": 38.5,
+    "defaultServingGrams": 3.0,
+    "defaultServingName": "1 ч. ложка (3 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "orange_juice",
+    "name": "Апельсиновый сок свежевыжатый",
+    "category": "Напитки",
+    "kcalPer100g": 45.0,
+    "proteinPer100g": 0.7,
+    "fatPer100g": 0.2,
+    "carbsPer100g": 10.4,
+    "fiberPer100g": 0.2,
+    "defaultServingGrams": 200.0,
+    "defaultServingName": "1 стакан (200 мл)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 1.0,
+    "nutritionSource": "Справочник химического состава пищевых продуктов (Скурихин И.М.)"
+  },
+  {
+    "id": "kvass_bread",
+    "name": "Квас хлебный",
+    "category": "Напитки",
+    "kcalPer100g": 27.0,
+    "proteinPer100g": 0.2,
+    "fatPer100g": 0.0,
+    "carbsPer100g": 5.2,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 250.0,
+    "defaultServingName": "1 стакан (250 мл)",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "cottage_cheese_pancakes_mix",
+    "name": "Творожная масса / мягкий творог 5%",
+    "category": "Яйца и молочные продукты",
+    "kcalPer100g": 98.0,
+    "proteinPer100g": 10.5,
+    "fatPer100g": 5.0,
+    "carbsPer100g": 2.8,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 125.0,
+    "defaultServingName": "1 баночка (125 г)",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "cornstarch",
+    "name": "Кукурузный крахмал",
+    "category": "Бакалея и специи",
+    "kcalPer100g": 343.0,
+    "proteinPer100g": 0.3,
+    "fatPer100g": 0.1,
+    "carbsPer100g": 85.2,
+    "fiberPer100g": 0.9,
+    "defaultServingGrams": 15.0,
+    "defaultServingName": "1 ст. ложка (15 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "baking_powder_vanillin",
+    "name": "Разрыхлитель / ванилин",
+    "category": "Бакалея и специи",
+    "kcalPer100g": 170.0,
+    "proteinPer100g": 0.1,
+    "fatPer100g": 0.0,
+    "carbsPer100g": 42.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 5.0,
+    "defaultServingName": "1 ч. ложка (5 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "cocoa_butter_spread",
+    "name": "Шоколадно-ореховая паста",
+    "category": "Сладости",
+    "kcalPer100g": 539.0,
+    "proteinPer100g": 6.3,
+    "fatPer100g": 30.9,
+    "carbsPer100g": 57.5,
+    "fiberPer100g": 3.4,
+    "defaultServingGrams": 20.0,
+    "defaultServingName": "1 ст. ложка (20 г)",
+    "allergens": [
+      "dairy",
+      "treeNuts"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "tortilla_corn",
+    "name": "Тако-лепёшка кукурузная",
+    "category": "Хлеб и выпечка",
+    "kcalPer100g": 218.0,
+    "proteinPer100g": 5.7,
+    "fatPer100g": 2.9,
+    "carbsPer100g": 44.6,
+    "fiberPer100g": 6.3,
+    "defaultServingGrams": 35.0,
+    "defaultServingName": "1 шт (35 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "pita_shawarma",
+    "name": "Лаваш / шаверма основа",
+    "category": "Хлеб и выпечка",
+    "kcalPer100g": 252.0,
+    "proteinPer100g": 8.1,
+    "fatPer100g": 1.4,
+    "carbsPer100g": 51.2,
+    "fiberPer100g": 2.2,
+    "defaultServingGrams": 90.0,
+    "defaultServingName": "1 лист (90 г)",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "pickled_ginger",
+    "name": "Имбирь маринованный",
+    "category": "Соусы и приправы",
+    "kcalPer100g": 20.0,
+    "proteinPer100g": 0.2,
+    "fatPer100g": 0.1,
+    "carbsPer100g": 4.5,
+    "fiberPer100g": 1.0,
+    "defaultServingGrams": 20.0,
+    "defaultServingName": "1 порция (20 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "wasabi_paste",
+    "name": "Васаби / хрен",
+    "category": "Соусы и приправы",
+    "kcalPer100g": 109.0,
+    "proteinPer100g": 4.8,
+    "fatPer100g": 0.6,
+    "carbsPer100g": 23.5,
+    "fiberPer100g": 7.8,
+    "defaultServingGrams": 5.0,
+    "defaultServingName": "1 ч. ложка (5 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "walnut_oil",
+    "name": "Масло льняное / ореховое",
+    "category": "Жиры и масла",
+    "kcalPer100g": 884.0,
+    "proteinPer100g": 0.0,
+    "fatPer100g": 100.0,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 10.0,
+    "defaultServingName": "1 ст. ложка (10 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "corn_nacho_chips",
+    "name": "Начос кукурузные",
+    "category": "Фастфуд и готовое",
+    "kcalPer100g": 489.0,
+    "proteinPer100g": 7.0,
+    "fatPer100g": 23.5,
+    "carbsPer100g": 62.0,
+    "fiberPer100g": 5.3,
+    "defaultServingGrams": 50.0,
+    "defaultServingName": "1 порция (50 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "shrimp_raw",
+    "name": "Креветки сырые (очищенные)",
+    "category": "Рыба и морепродукты",
+    "kcalPer100g": 71.0,
+    "proteinPer100g": 13.6,
+    "fatPer100g": 1.0,
+    "carbsPer100g": 0.9,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 150.0,
+    "defaultServingName": "1 порция (150 г)",
+    "allergens": [
+      "shellfish"
+    ],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "salmon_raw",
+    "name": "Сёмга / Форель филе (сырое)",
+    "category": "Рыба и морепродукты",
+    "kcalPer100g": 195.0,
+    "proteinPer100g": 19.8,
+    "fatPer100g": 12.6,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 140.0,
+    "defaultServingName": "1 стейк (140 г)",
+    "allergens": [
+      "fish"
+    ],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "rice_sushi_cooked",
+    "name": "Рис для суши заправленный (готовый)",
+    "category": "Крупы и гарниры",
+    "kcalPer100g": 142.0,
+    "proteinPer100g": 2.5,
+    "fatPer100g": 0.3,
+    "carbsPer100g": 31.8,
+    "fiberPer100g": 0.4,
+    "defaultServingGrams": 180.0,
+    "defaultServingName": "1 порция (180 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "bulgur_tomato",
+    "name": "Кускус отварной",
+    "category": "Крупы и гарниры",
+    "kcalPer100g": 112.0,
+    "proteinPer100g": 3.8,
+    "fatPer100g": 0.2,
+    "carbsPer100g": 23.2,
+    "fiberPer100g": 1.4,
+    "defaultServingGrams": 180.0,
+    "defaultServingName": "1 порция (180 г)",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "kefir_smoothie_base",
+    "name": "Молочная сыворотка / Айран / Тан",
+    "category": "Напитки",
+    "kcalPer100g": 27.0,
+    "proteinPer100g": 1.4,
+    "fatPer100g": 1.2,
+    "carbsPer100g": 2.5,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 250.0,
+    "defaultServingName": "1 стакан (250 мл)",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "banana_frozen",
+    "name": "Банан замороженный",
+    "category": "Фрукты и ягоды",
+    "kcalPer100g": 89.0,
+    "proteinPer100g": 1.1,
+    "fatPer100g": 0.3,
+    "carbsPer100g": 21.8,
+    "fiberPer100g": 2.6,
+    "defaultServingGrams": 100.0,
+    "defaultServingName": "100 г",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "mango_frozen",
+    "name": "Манго замороженное",
+    "category": "Фрукты и ягоды",
+    "kcalPer100g": 60.0,
+    "proteinPer100g": 0.8,
+    "fatPer100g": 0.4,
+    "carbsPer100g": 13.4,
+    "fiberPer100g": 1.6,
+    "defaultServingGrams": 100.0,
+    "defaultServingName": "100 г",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "strawberry_frozen",
+    "name": "Клубника замороженная",
+    "category": "Фрукты и ягоды",
+    "kcalPer100g": 32.0,
+    "proteinPer100g": 0.7,
+    "fatPer100g": 0.3,
+    "carbsPer100g": 5.7,
+    "fiberPer100g": 2.0,
+    "defaultServingGrams": 100.0,
+    "defaultServingName": "100 г",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "cranberry_juice",
+    "name": "Морс клюквенный без избытка сахара",
+    "category": "Напитки",
+    "kcalPer100g": 28.0,
+    "proteinPer100g": 0.1,
+    "fatPer100g": 0.0,
+    "carbsPer100g": 6.8,
+    "fiberPer100g": 0.2,
+    "defaultServingGrams": 250.0,
+    "defaultServingName": "1 стакан (250 мл)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "cocoa_drink_milk",
+    "name": "Какао на молоке без сахара",
+    "category": "Напитки",
+    "kcalPer100g": 68.0,
+    "proteinPer100g": 3.8,
+    "fatPer100g": 3.0,
+    "carbsPer100g": 6.2,
+    "fiberPer100g": 1.3,
+    "defaultServingGrams": 250.0,
+    "defaultServingName": "1 кружка (250 мл)",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "turkey_ham_roll",
+    "name": "Рулет из индейки запечённый",
+    "category": "Птица и мясо",
+    "kcalPer100g": 132.0,
+    "proteinPer100g": 21.5,
+    "fatPer100g": 4.5,
+    "carbsPer100g": 1.2,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 100.0,
+    "defaultServingName": "100 г",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "chicken_kebab_skew",
+    "name": "Шашлык / Люля из курицы",
+    "category": "Птица и мясо",
+    "kcalPer100g": 174.0,
+    "proteinPer100g": 23.0,
+    "fatPer100g": 8.2,
+    "carbsPer100g": 1.2,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 150.0,
+    "defaultServingName": "1 порция (150 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "pork_shashlik",
+    "name": "Шашлык из свиной шеи / корейки",
+    "category": "Птица и мясо",
+    "kcalPer100g": 254.0,
+    "proteinPer100g": 19.5,
+    "fatPer100g": 19.2,
+    "carbsPer100g": 0.5,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 160.0,
+    "defaultServingName": "1 порция (160 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "beef_steak_ribeye",
+    "name": "Стейк из говядины (рибай / стриплойн)",
+    "category": "Птица и мясо",
+    "kcalPer100g": 242.0,
+    "proteinPer100g": 21.0,
+    "fatPer100g": 17.5,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 200.0,
+    "defaultServingName": "1 стейк (200 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "raw",
+    "yieldFactor": 0.74,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "sweet_corn_cob",
+    "name": "Кукуруза отварная в початке",
+    "category": "Овощи и корнеплоды",
+    "kcalPer100g": 96.0,
+    "proteinPer100g": 3.4,
+    "fatPer100g": 1.5,
+    "carbsPer100g": 18.6,
+    "fiberPer100g": 2.4,
+    "defaultServingGrams": 150.0,
+    "defaultServingName": "1 початок (150 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "leek_celery_greens",
+    "name": "Сельдерей корень / репа",
+    "category": "Овощи и корнеплоды",
+    "kcalPer100g": 38.0,
+    "proteinPer100g": 1.4,
+    "fatPer100g": 0.2,
+    "carbsPer100g": 6.5,
+    "fiberPer100g": 2.5,
+    "defaultServingGrams": 120.0,
+    "defaultServingName": "1 порция (120 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "olives_green",
+    "name": "Маслины / каперсы",
+    "category": "Овощи и корнеплоды",
+    "kcalPer100g": 145.0,
+    "proteinPer100g": 1.0,
+    "fatPer100g": 15.3,
+    "carbsPer100g": 1.0,
+    "fiberPer100g": 3.0,
+    "defaultServingGrams": 25.0,
+    "defaultServingName": "8–10 шт (25 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "buckwheat_flour",
+    "name": "Мука гречневая",
+    "category": "Бакалея и специи",
+    "kcalPer100g": 353.0,
+    "proteinPer100g": 12.6,
+    "fatPer100g": 3.1,
+    "carbsPer100g": 69.5,
+    "fiberPer100g": 9.8,
+    "defaultServingGrams": 40.0,
+    "defaultServingName": "2 ст. ложки (40 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "yogurt_greek_5",
+    "name": "Греческий йогурт 5%",
+    "category": "Яйца и молочные продукты",
+    "kcalPer100g": 88.0,
+    "proteinPer100g": 8.5,
+    "fatPer100g": 5.0,
+    "carbsPer100g": 3.4,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 140.0,
+    "defaultServingName": "1 баночка (140 г)",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "rye_croutons",
+    "name": "Сухарики ржаные / гренки",
+    "category": "Хлеб и выпечка",
+    "kcalPer100g": 336.0,
+    "proteinPer100g": 9.5,
+    "fatPer100g": 4.2,
+    "carbsPer100g": 63.0,
+    "fiberPer100g": 7.2,
+    "defaultServingGrams": 30.0,
+    "defaultServingName": "1 горсть (30 г)",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "maple_agave_syrup",
+    "name": "Сироп топинамбура / кленовый",
+    "category": "Сладости",
+    "kcalPer100g": 267.0,
+    "proteinPer100g": 0.1,
+    "fatPer100g": 0.0,
+    "carbsPer100g": 67.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 15.0,
+    "defaultServingName": "1 ст. ложка (15 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "cottage_cheese_casserole_mix",
+    "name": "Рикотта лёгкая 10%",
+    "category": "Яйца и молочные продукты",
+    "kcalPer100g": 148.0,
+    "proteinPer100g": 12.0,
+    "fatPer100g": 10.0,
+    "carbsPer100g": 2.5,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 60.0,
+    "defaultServingName": "2 ст. ложки (60 г)",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "broccoli_cooked",
+    "name": "Брокколи на пару / отварная",
+    "category": "Овощи и корнеплоды",
+    "kcalPer100g": 35.0,
+    "proteinPer100g": 2.4,
+    "fatPer100g": 0.4,
+    "carbsPer100g": 7.2,
+    "fiberPer100g": 3.3,
+    "defaultServingGrams": 150.0,
+    "defaultServingName": "1 порция (150 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "pumpkin_baked",
+    "name": "Тыква запечённая",
+    "category": "Овощи и корнеплоды",
+    "kcalPer100g": 34.0,
+    "proteinPer100g": 1.3,
+    "fatPer100g": 0.2,
+    "carbsPer100g": 7.5,
+    "fiberPer100g": 2.4,
+    "defaultServingGrams": 180.0,
+    "defaultServingName": "1 порция (180 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "pork_ribs_cooked",
+    "name": "Рёбрышки свиные запечённые",
+    "category": "Птица и мясо",
+    "kcalPer100g": 295.0,
+    "proteinPer100g": 21.0,
+    "fatPer100g": 23.2,
+    "carbsPer100g": 1.5,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 180.0,
+    "defaultServingName": "1 порция (180 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "duck_cooked",
+    "name": "Утка запечённая без кожи",
+    "category": "Птица и мясо",
+    "kcalPer100g": 201.0,
+    "proteinPer100g": 23.5,
+    "fatPer100g": 11.2,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 130.0,
+    "defaultServingName": "1 порция (130 г)",
+    "allergens": [],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "chicken_nuggets",
+    "name": "Наггетсы куриные запечённые / жареные",
+    "category": "Фастфуд и готовое",
+    "kcalPer100g": 242.0,
+    "proteinPer100g": 15.2,
+    "fatPer100g": 13.0,
+    "carbsPer100g": 16.0,
+    "fiberPer100g": 0.9,
+    "defaultServingGrams": 120.0,
+    "defaultServingName": "6 шт (120 г)",
+    "allergens": [
+      "gluten"
+    ],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "cheese_parmesan_grated",
+    "name": "Сыр твёрдый (Гауда / Эдам)",
+    "category": "Яйца и молочные продукты",
+    "kcalPer100g": 356.0,
+    "proteinPer100g": 25.0,
+    "fatPer100g": 27.4,
+    "carbsPer100g": 2.2,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 30.0,
+    "defaultServingName": "1 ломтик (30 г)",
+    "allergens": [
+      "dairy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "corn_flour",
+    "name": "Кукурузная мука",
+    "category": "Бакалея и специи",
+    "kcalPer100g": 331.0,
+    "proteinPer100g": 7.2,
+    "fatPer100g": 1.5,
+    "carbsPer100g": 72.1,
+    "fiberPer100g": 4.4,
+    "defaultServingGrams": 40.0,
+    "defaultServingName": "40 г",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "strawberry_jam_light",
+    "name": "Джем без добавленного сахара (стевия)",
+    "category": "Сладости",
+    "kcalPer100g": 75.0,
+    "proteinPer100g": 0.4,
+    "fatPer100g": 0.1,
+    "carbsPer100g": 18.0,
+    "fiberPer100g": 1.5,
+    "defaultServingGrams": 20.0,
+    "defaultServingName": "1 ст. ложка (20 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "green_peas_cooked",
+    "name": "Горох отварной (пюре)",
+    "category": "Бобовые и растительный белок",
+    "kcalPer100g": 98.0,
+    "proteinPer100g": 6.8,
+    "fatPer100g": 0.5,
+    "carbsPer100g": 16.5,
+    "fiberPer100g": 4.5,
+    "defaultServingGrams": 200.0,
+    "defaultServingName": "1 порция (200 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
+  },
+  {
+    "id": "salmon_salted",
+    "name": "Сёмга / Форель слабосолёная",
+    "category": "Рыба и морепродукты",
+    "kcalPer100g": 202.0,
+    "proteinPer100g": 21.0,
+    "fatPer100g": 13.0,
+    "carbsPer100g": 0.0,
+    "fiberPer100g": 0.0,
+    "defaultServingGrams": 60.0,
+    "defaultServingName": "3–4 ломтика (60 г)",
+    "allergens": [
+      "fish"
+    ],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "beef_jerky",
+    "name": "Джерки говяжьи (сушёное мясо)",
+    "category": "Птица и мясо",
+    "kcalPer100g": 296.0,
+    "proteinPer100g": 48.0,
+    "fatPer100g": 6.5,
+    "carbsPer100g": 11.0,
+    "fiberPer100g": 1.8,
+    "defaultServingGrams": 40.0,
+    "defaultServingName": "1 пачка (40 г)",
+    "allergens": [
+      "soy"
+    ],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "soy_protein_bar",
+    "name": "Протеиновый батончик (без сахара)",
+    "category": "Спортивное питание",
+    "kcalPer100g": 330.0,
+    "proteinPer100g": 33.0,
+    "fatPer100g": 11.0,
+    "carbsPer100g": 14.0,
+    "fiberPer100g": 18.0,
+    "defaultServingGrams": 60.0,
+    "defaultServingName": "1 батончик (60 г)",
+    "allergens": [
+      "dairy",
+      "soy"
+    ],
+    "isVegetarian": true,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "coconut_yogurt",
+    "name": "Кокосовый йогурт без сахара",
+    "category": "Яйца и молочные продукты",
+    "kcalPer100g": 95.0,
+    "proteinPer100g": 1.5,
+    "fatPer100g": 8.2,
+    "carbsPer100g": 3.8,
+    "fiberPer100g": 0.5,
+    "defaultServingGrams": 125.0,
+    "defaultServingName": "1 баночка (125 г)",
+    "allergens": [],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": false,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "almond_milk",
+    "name": "Миндальный напиток без сахара",
+    "category": "Яйца и молочные продукты",
+    "kcalPer100g": 19.0,
+    "proteinPer100g": 0.6,
+    "fatPer100g": 1.5,
+    "carbsPer100g": 0.6,
+    "fiberPer100g": 0.3,
+    "defaultServingGrams": 250.0,
+    "defaultServingName": "1 стакан (250 мл)",
+    "allergens": [
+      "treeNuts"
+    ],
+    "isVegetarian": true,
+    "isVegan": true,
+    "isBudgetFriendly": true,
+    "state": "ready",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central / Справочник Скурихина"
+  },
+  {
+    "id": "turkey_cutlet_cooked",
+    "name": "Котлета из индейки / курицы (паровая/запеч.)",
+    "category": "Птица и мясо",
+    "kcalPer100g": 158.0,
+    "proteinPer100g": 19.5,
+    "fatPer100g": 6.8,
+    "carbsPer100g": 4.5,
+    "fiberPer100g": 0.5,
+    "defaultServingGrams": 110.0,
+    "defaultServingName": "1 котлета (110 г)",
+    "allergens": [
+      "eggs",
+      "gluten"
+    ],
+    "isVegetarian": false,
+    "isVegan": false,
+    "isBudgetFriendly": true,
+    "state": "cooked",
+    "yieldFactor": 1.0,
+    "nutritionSource": "USDA FoodData Central (SR Legacy)"
   }
 ]

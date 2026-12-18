@@ -45,10 +45,10 @@ def verify_seed_data():
         err(f"exercises.json has {len(exercises)} items; expected >= 200")
     if len(programs) < 20:
         err(f"programs.json has {len(programs)} items; expected >= 20")
-    if len(foods) < 150:
-        err(f"foods_ru.json has {len(foods)} items; expected >= 150")
-    if len(recipes) < 100:
-        err(f"recipes.json has {len(recipes)} items; expected >= 100")
+    if len(foods) < 250:
+        err(f"foods_ru.json has {len(foods)} items; expected >= 250")
+    if len(recipes) < 500:
+        err(f"recipes.json has {len(recipes)} items; expected >= 500")
     if len(articles) < 15:
         err(f"articles.json has {len(articles)} items; expected >= 15")
 
@@ -107,13 +107,32 @@ def verify_seed_data():
             err(f"Duplicate food id: {food['id']}")
         food_map[food["id"]] = food
 
-    expected_categories = {
-        "breakfast", "lunch", "dinner", "snack", "highProtein",
-        "simple", "budget", "mealPrep", "meatless", "dessert", "smoothie",
+    required_featured_categories = {
+        "breakfast", "lunch", "dinner", "snack", "meat", "fishSeafood",
+        "salad", "soup", "pasta", "sideDish", "bakery", "dessert",
+        "asian", "european", "russian", "highProtein", "homeStyle",
+        "fastFood", "drinks", "quickBudget",
     }
     found_categories = set()
+    seen_recipe_ids = set()
+    seen_recipe_names = set()
 
     for rec in recipes:
+        rid = rec["id"]
+        norm_name = " ".join(rec["name"].lower().split())
+        if rid in seen_recipe_ids:
+            err(f"Duplicate recipe id: {rid}")
+        seen_recipe_ids.add(rid)
+        if norm_name in seen_recipe_names:
+            err(f"Duplicate recipe name: {rec['name']}")
+        seen_recipe_names.add(norm_name)
+        if not rec.get("nutritionSource"):
+            err(f"Recipe {rid} missing nutritionSource")
+        if (rec.get("totalWeightGrams") or 0) <= 0:
+            err(f"Recipe {rid} missing positive totalWeightGrams")
+        for key in ("kcalPer100g", "proteinPer100g", "fatPer100g", "carbsPer100g"):
+            if key not in rec:
+                err(f"Recipe {rid} missing {key}")
         for cat in rec["categories"]:
             found_categories.add(cat)
         servings = max(1, rec["servings"])
@@ -142,8 +161,8 @@ def verify_seed_data():
         if abs(rec["carbsPerServing"] - calc_c / servings) > 0.2:
             err(f"Recipe {rec['id']} carbs mismatch")
 
-    if found_categories != expected_categories:
-        err(f"Missing recipe categories: {expected_categories - found_categories}")
+    if not required_featured_categories.issubset(found_categories):
+        err(f"Missing recipe categories: {required_featured_categories - found_categories}")
 
     # 5. Articles
     for art in articles:
@@ -313,14 +332,40 @@ def verify_pwa_docs():
         "js/constants.js",
         "js/storage.js",
         "js/engines.js",
+        "js/foodVision.js",
+        "js/visionStorage.js",
+        "js/visionSegmentation.js",
+        "js/localVisionEngine.js",
+        "js/anatomyData.js",
         "js/charts.js",
         "js/activeWorkout.js",
         "js/views.js",
         "js/app.js",
+        "data/food_taxonomy.json",
+        "data/food_prototypes_meta.json",
+        "data/food_prototypes_f16.bin",
     ]
     for rel in required_files:
         if not os.path.isfile(os.path.join(docs_dir, rel)):
             err(f"Missing PWA file: docs/{rel}")
+
+    # Check no hardcoded API secrets in docs/ or server/
+    secret_pats = [
+        re.compile(r"sk-[A-Za-z0-9]{20,}"),
+        re.compile(r"AIza[0-9A-Za-z\-_]{25,}"),
+    ]
+    for scan_root in (docs_dir, os.path.join(ROOT, "server")):
+        if not os.path.isdir(scan_root):
+            continue
+        for root, _, files in os.walk(scan_root):
+            for fn in files:
+                if os.path.splitext(fn)[1].lower() in (".js", ".py", ".toml", ".md", ".html", ".json"):
+                    fp = os.path.join(root, fn)
+                    with open(fp, "r", encoding="utf-8", errors="ignore") as f:
+                        txt = f.read()
+                    for pat in secret_pats:
+                        if pat.search(txt):
+                            err(f"Potential hardcoded API secret found in {os.path.relpath(fp, ROOT)}")
 
     # Verify manifest JSON
     manifest_path = os.path.join(docs_dir, "manifest.webmanifest")

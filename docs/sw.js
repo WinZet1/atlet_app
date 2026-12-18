@@ -1,5 +1,6 @@
-const CACHE_NAME = 'atlet-pwa-v2';
+const CACHE_NAME = 'atlet-pwa-v7';
 const MEDIA_CACHE = 'atlet-media-v2';
+const ML_CACHE = 'atlet-ml-runtime-v1';
 
 const PRECACHE_ASSETS = [
   './',
@@ -9,6 +10,11 @@ const PRECACHE_ASSETS = [
   './js/constants.js',
   './js/storage.js',
   './js/engines.js',
+  './js/foodVision.js',
+  './js/visionStorage.js',
+  './js/visionSegmentation.js',
+  './js/localVisionEngine.js',
+  './js/anatomyData.js',
   './js/charts.js',
   './js/activeWorkout.js',
   './js/views.js',
@@ -21,6 +27,9 @@ const PRECACHE_ASSETS = [
   './data/foods_ru.json',
   './data/recipes.json',
   './data/articles.json',
+  './data/food_taxonomy.json',
+  './data/food_prototypes_meta.json',
+  './data/food_prototypes_f16.bin',
   './media/programs/cover_fullbody.jpg',
   './media/programs/cover_upper_lower.jpg',
   './media/programs/cover_ppl.jpg',
@@ -51,7 +60,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((k) => k !== CACHE_NAME && k !== MEDIA_CACHE)
+          .filter((k) => k !== CACHE_NAME && k !== MEDIA_CACHE && k !== ML_CACHE)
           .map((k) => caches.delete(k))
       )
     )
@@ -64,6 +73,20 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+  if (url.origin === 'https://cdn.jsdelivr.net' && (url.pathname.includes('onnxruntime-web') || url.pathname.includes('tesseract'))) {
+    event.respondWith(
+      caches.open(ML_CACHE).then((cache) =>
+        cache.match(req).then((cached) => {
+          if (cached) return cached;
+          return fetch(req).then((res) => {
+            if (res && res.ok) cache.put(req, res.clone());
+            return res;
+          });
+        })
+      )
+    );
+    return;
+  }
   if (url.origin !== self.location.origin) return;
 
   // Cache-first for media assets (exercise start/end photos & dish photos)
@@ -78,6 +101,27 @@ self.addEventListener('fetch', (event) => {
           });
         })
       )
+    );
+    return;
+  }
+
+  // Network-first for HTML/CSS/JS so updates apply immediately online (with offline cache fallback)
+  if (
+    req.mode === 'navigate' ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.html')
+  ) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
     );
     return;
   }

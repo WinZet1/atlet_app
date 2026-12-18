@@ -466,12 +466,26 @@ enum RecipeCategory: String, Codable, CaseIterable, Identifiable {
     case lunch
     case dinner
     case snack
+    case meat
+    case fishSeafood
+    case salad
+    case soup
+    case pasta
+    case sideDish
+    case bakery
+    case dessert
+    case asian
+    case european
+    case russian
     case highProtein
+    case homeStyle
+    case fastFood
+    case drinks
+    case quickBudget
     case simple
     case budget
     case mealPrep
     case meatless
-    case dessert
     case smoothie
 
     var id: String { rawValue }
@@ -482,12 +496,26 @@ enum RecipeCategory: String, Codable, CaseIterable, Identifiable {
         case .lunch: return "Обеды"
         case .dinner: return "Ужины"
         case .snack: return "Перекусы"
+        case .meat: return "Мясные блюда"
+        case .fishSeafood: return "Рыба и морепродукты"
+        case .salad: return "Салаты"
+        case .soup: return "Супы"
+        case .pasta: return "Паста"
+        case .sideDish: return "Гарниры"
+        case .bakery: return "Выпечка"
+        case .dessert: return "Десерты"
+        case .asian: return "Азиатская кухня"
+        case .european: return "Европейская кухня"
+        case .russian: return "Русская кухня"
         case .highProtein: return "Высокий белок"
+        case .homeStyle: return "Домашняя еда"
+        case .fastFood: return "Фастфуд"
+        case .drinks: return "Напитки и коктейли"
+        case .quickBudget: return "Быстрые и бюджетные"
         case .simple: return "Простые"
         case .budget: return "Бюджетные"
         case .mealPrep: return "Заранее (Meal Prep)"
         case .meatless: return "Без мяса"
-        case .dessert: return "Десерты"
         case .smoothie: return "Смузи и коктейли"
         }
     }

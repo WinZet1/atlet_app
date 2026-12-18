@@ -67,6 +67,9 @@ struct SeedFoodDTO: Codable, Identifiable {
     let isVegetarian: Bool
     let isVegan: Bool
     let isBudgetFriendly: Bool
+    let state: String?
+    let yieldFactor: Double?
+    let nutritionSource: String?
 }
 
 struct RecipeIngredientItem: Codable, Hashable, Identifiable {
@@ -94,6 +97,14 @@ struct SeedRecipeDTO: Codable, Identifiable {
     let carbsPerServing: Double
     let fiberPerServing: Double
     let isMealPrepFriendly: Bool
+    let totalWeightGrams: Double?
+    let kcalPer100g: Double?
+    let proteinPer100g: Double?
+    let fatPer100g: Double?
+    let carbsPer100g: Double?
+    let fiberPer100g: Double?
+    let nutritionSource: String?
+    let dishImage: String?
 }
 
 struct ArticleSectionDTO: Codable, Hashable, Identifiable {

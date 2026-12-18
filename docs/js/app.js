@@ -10,15 +10,44 @@ import {
 } from './engines.js';
 import {
   applyTheme,
+  debouncedSaveUserState,
   defaultProfile,
   defaultUserState,
   downloadTextFile,
   exportFullBackupJSON,
+  flushPendingSave,
   importFullBackupJSON,
   loadUserState,
   saveUserState
 } from './storage.js';
-import { renderActiveModal, renderMainApp, renderOnboarding } from './views.js';
+import {
+  getMainHeaderMeta,
+  renderActiveModal,
+  renderMainApp,
+  renderMainTabContent,
+  renderOnboarding
+} from './views.js';
+import {
+  FoodVisionClient,
+  LocalTextMealParser,
+  VerifiedNutritionResolver,
+  buildExtraIngredientFromHint,
+  calculateWithUncertainty,
+  compressImageFile,
+  reconcileWeightsToTotal
+} from './foodVision.js';
+import {
+  analyzeFoodPhotoLocal,
+  clearAllCachedVisionModels,
+  getEngineStatus,
+  preloadVisionModels,
+  resolveTaxonomySwap,
+  runOfflineLabelOCR
+} from './localVisionEngine.js';
+import {
+  clearPersonalMemory,
+  saveConfirmedMealEmbedding
+} from './visionStorage.js';
 
 const seed = {
   exercises: [],
@@ -42,6 +71,7 @@ const ui = {
   exEquip: '',
   exDiff: '',
   exOnlyFav: false,
+  exLimit: 36,
   showExBodyMap: true,
   progLevel: '',
   progDays: '',
@@ -56,9 +86,66 @@ const ui = {
   offResults: [],
   recSearch: '',
   recCat: '',
+  recFridge: '',
+  recOnlyFav: false,
   recSafe: true,
   recMaxTime: '',
+  recLimit: 36,
   recipeServings: 1,
+  usdaResults: [],
+  aiHealth: null,
+  vision: {
+    imageDataUrl: '',
+    base64: '',
+    mimeType: 'image/jpeg',
+    sideImageDataUrl: '',
+    sideBase64: '',
+    totalGrams: 300,
+    cookingMethod: 'unknown',
+    notes: '',
+    mealSlot: 'lunch',
+    loading: false,
+    error: '',
+    dishName: '',
+    confidence: 0,
+    isBlurry: false,
+    unreadableReason: '',
+    quality: null,
+    segments: [],
+    selectedSegIdx: 0,
+    fullEmbedding: null,
+    engineStatus: null,
+    downloadProgress: 0,
+    usedBackend: '',
+    latencyMs: 0,
+    lowConfidenceCloudHint: false,
+    isPackagedDetected: false,
+    alternatives: [],
+    clarifyingQuestions: [],
+    ingredients: []
+  },
+  labelOcr: {
+    imageDataUrl: '',
+    base64: '',
+    mimeType: 'image/jpeg',
+    loading: false,
+    ocrPct: 0,
+    error: '',
+    name: '',
+    brand: '',
+    kcal: 0,
+    protein: 0,
+    fat: 0,
+    carbs: 0,
+    fiber: 0,
+    servingGrams: 100
+  },
+  textMeal: {
+    text: '',
+    loading: false,
+    error: ''
+  },
+  customRecipeDraft: null,
   kbSearch: '',
   calYear: now.getFullYear(),
   calMonth: now.getMonth(),
@@ -95,6 +182,10 @@ const ui = {
 };
 
 let cameraStream = null;
+let prevTab = null;
+let prevModal = null;
+let loadMoreObserver = null;
+let searchInputTimer = null;
 
 function toast(msg) {
   const root = document.getElementById('toast-root');
@@ -113,12 +204,73 @@ function save() {
   saveUserState(state);
 }
 
+function scheduleSave() {
+  debouncedSaveUserState(state, 250);
+}
+
+function markLoadedImages(root) {
+  if (!root) return;
+  root.querySelectorAll('img').forEach((img) => {
+    if (img.complete) {
+      img.closest('.img-frame')?.classList.add('is-loaded');
+    }
+  });
+}
+
+document.addEventListener(
+  'load',
+  (e) => {
+    const f = e.target?.closest?.('.img-frame');
+    if (f) f.classList.add('is-loaded');
+  },
+  true
+);
+document.addEventListener(
+  'error',
+  (e) => {
+    const f = e.target?.closest?.('.img-frame');
+    if (f) f.classList.add('is-loaded');
+  },
+  true
+);
+
+function attachLoadMoreObserver() {
+  if (loadMoreObserver) {
+    loadMoreObserver.disconnect();
+    loadMoreObserver = null;
+  }
+  const modalRoot = document.getElementById('modal-root');
+  const sentinel = modalRoot?.querySelector('[data-auto-more]');
+  const scroller = modalRoot?.querySelector('.sheet-body');
+  if (!sentinel || !scroller || typeof IntersectionObserver !== 'function') return;
+
+  loadMoreObserver = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      const act = sentinel.dataset.autoMore;
+      loadMoreObserver?.disconnect();
+      loadMoreObserver = null;
+      if (act === 'load-more-ex') {
+        ui.exLimit = (ui.exLimit || 36) + 48;
+        rerender({ scope: 'modal' });
+      } else if (act === 'load-more-rec') {
+        ui.recLimit = (ui.recLimit || 36) + 48;
+        rerender({ scope: 'modal' });
+      }
+    },
+    { root: scroller, rootMargin: '220px' }
+  );
+  loadMoreObserver.observe(sentinel);
+}
+
 const activeWorkout = new ActiveWorkoutController({
   getState: () => state,
   getSeed: () => seed,
   save,
+  scheduleSave,
   rerender,
-  toast
+  toast,
+  onOverlayRendered: (root) => markLoadedImages(root)
 });
 
 function stopCamera() {
@@ -128,7 +280,12 @@ function stopCamera() {
   }
 }
 
-function rerender() {
+function syncHeaderScrolled() {
+  const hdr = document.getElementById('top-header');
+  if (hdr) hdr.classList.toggle('is-scrolled', window.scrollY > 10);
+}
+
+function rerender({ scope = 'all' } = {}) {
   applyTheme(state.settings.themeMode);
   const appEl = document.getElementById('app');
   const modalRoot = document.getElementById('modal-root');
@@ -137,11 +294,61 @@ function rerender() {
   if (!state.profile.hasCompletedOnboarding) {
     appEl.innerHTML = renderOnboarding(ui, state);
     modalRoot.innerHTML = '';
+    prevTab = null;
+    prevModal = null;
   } else {
-    appEl.innerHTML = renderMainApp(ui, state, seed, activeWorkout);
-    modalRoot.innerHTML = renderActiveModal(ui, state, seed);
+    if (scope === 'all' || scope === 'main') {
+      const tabChanged = ui.tab !== prevTab;
+      const savedWinY = !tabChanged ? window.scrollY : 0;
+      const tabBarEl = document.getElementById('tab-bar');
+      const mainEl = document.getElementById('main-content');
+      if (tabBarEl && mainEl) {
+        const meta = getMainHeaderMeta(ui.tab);
+        const miniBar = activeWorkout.renderMiniBar();
+        const hdrTitle = document.getElementById('top-header-title');
+        const hdrActions = document.getElementById('top-header-actions');
+        const miniSlot = document.getElementById('mini-bar-slot');
+        if (hdrTitle) hdrTitle.textContent = meta.title;
+        if (hdrActions) hdrActions.innerHTML = meta.actionHTML;
+        tabBarEl.style.setProperty('--tab-idx', String(meta.tabIdx));
+        tabBarEl.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tab === ui.tab);
+        });
+        mainEl.className = `main-scroll${miniBar ? ' has-mini-bar' : ''}`;
+        if (tabChanged) {
+          void mainEl.offsetWidth;
+          mainEl.classList.add('anim-enter');
+        }
+        mainEl.innerHTML = renderMainTabContent(ui, state, seed, activeWorkout);
+        if (miniSlot) miniSlot.innerHTML = miniBar;
+        markLoadedImages(mainEl);
+      } else {
+        appEl.innerHTML = renderMainApp(ui, state, seed, activeWorkout, { animateMain: tabChanged });
+        markLoadedImages(appEl);
+      }
+      if (tabChanged) window.scrollTo(0, 0);
+      else if (savedWinY > 0) window.scrollTo(0, savedWinY);
+      syncHeaderScrolled();
+      prevTab = ui.tab;
+    }
+    if (scope === 'all' || scope === 'modal') {
+      const modalChanged = ui.modal !== prevModal;
+      const prevBody = !modalChanged ? modalRoot.querySelector('.sheet-body') : null;
+      const savedSheetScroll = prevBody ? prevBody.scrollTop : 0;
+      modalRoot.innerHTML = renderActiveModal(ui, state, seed, { animateModal: modalChanged });
+      markLoadedImages(modalRoot);
+      if (!modalChanged && savedSheetScroll > 0) {
+        const nextBody = modalRoot.querySelector('.sheet-body');
+        if (nextBody) nextBody.scrollTop = savedSheetScroll;
+      }
+      prevModal = ui.modal;
+      attachLoadMoreObserver();
+    }
   }
-  activeWorkout.renderOnlyActiveOverlay();
+  document.body.classList.toggle('modal-open', Boolean(ui.modal || activeWorkout.isOpen));
+  if (scope === 'all') {
+    activeWorkout.renderOnlyActiveOverlay();
+  }
 }
 
 async function bootstrap() {
@@ -200,7 +407,7 @@ document.addEventListener('click', async (e) => {
   if (backdrop && e.target === backdrop) {
     stopCamera();
     ui.modal = null;
-    rerender();
+    rerender({ scope: 'modal' });
     return;
   }
 
@@ -279,25 +486,46 @@ document.addEventListener('click', async (e) => {
   }
 
   // Navigation & Modals
-  if (act === 'switch-tab') { ui.tab = el.dataset.tab; rerender(); return; }
-  if (act === 'hide-install-banner') { state.settings.hideInstallBanner = true; save(); rerender(); return; }
+  if (act === 'switch-tab') { ui.tab = el.dataset.tab; rerender({ scope: 'main' }); return; }
+  if (act === 'hide-install-banner') { state.settings.hideInstallBanner = true; save(); rerender({ scope: 'main' }); return; }
   if (act === 'open-modal') {
     ui.modal = el.dataset.modal;
     ui.offResults = [];
-    rerender();
+    ui.exLimit = 36;
+    ui.recLimit = 36;
+    rerender({ scope: 'modal' });
+    if (ui.modal === 'settings' || ui.modal === 'food-vision') {
+      getEngineStatus().then((st) => { ui.vision.engineStatus = st; if (ui.modal === 'settings' || ui.modal === 'food-vision') rerender({ scope: 'modal' }); }).catch(() => {});
+    }
     return;
   }
   if (act === 'close-modal') {
     stopCamera();
     ui.modal = null;
-    rerender();
+    rerender({ scope: 'modal' });
     return;
   }
-  if (act === 'set-ui') { ui[el.dataset.key] = el.dataset.key === 'progDetailDayIdx' ? Number(el.dataset.val) : el.dataset.val; rerender(); return; }
-  if (act === 'toggle-ui') { ui[el.dataset.key] = !ui[el.dataset.key]; rerender(); return; }
-  if (act === 'set-map-side') { ui.mapSide = el.dataset.side; rerender(); return; }
-  if (act === 'select-muscle') { ui.selectedMuscle = ui.selectedMuscle === el.dataset.muscle ? null : el.dataset.muscle; rerender(); return; }
-  if (act === 'explore-muscle') { const m = el.dataset.muscle; ui.exMuscle = ui.exMuscle === m ? '' : m; rerender(); return; }
+  if (act === 'load-more-ex') { ui.exLimit = (ui.exLimit || 36) + 48; rerender({ scope: 'modal' }); return; }
+  if (act === 'load-more-rec') { ui.recLimit = (ui.recLimit || 36) + 48; rerender({ scope: 'modal' }); return; }
+  if (act === 'set-ui') {
+    const k = el.dataset.key;
+    ui[k] = k === 'progDetailDayIdx' ? Number(el.dataset.val) : el.dataset.val;
+    if (k.startsWith('ex')) ui.exLimit = 36;
+    if (k.startsWith('rec')) ui.recLimit = 36;
+    rerender({ scope: ui.modal ? 'modal' : 'main' });
+    return;
+  }
+  if (act === 'toggle-ui') {
+    const k = el.dataset.key;
+    ui[k] = !ui[k];
+    if (k.startsWith('ex')) ui.exLimit = 36;
+    if (k.startsWith('rec')) ui.recLimit = 36;
+    rerender({ scope: ui.modal ? 'modal' : 'main' });
+    return;
+  }
+  if (act === 'set-map-side') { ui.mapSide = el.dataset.side; rerender({ scope: ui.modal ? 'modal' : 'main' }); return; }
+  if (act === 'select-muscle') { ui.selectedMuscle = ui.selectedMuscle === el.dataset.muscle ? null : el.dataset.muscle; rerender({ scope: ui.modal ? 'modal' : 'main' }); return; }
+  if (act === 'explore-muscle') { const m = el.dataset.muscle; ui.exMuscle = ui.exMuscle === m ? '' : m; ui.exLimit = 36; rerender({ scope: 'modal' }); return; }
 
   // Workouts & Programs
   if (act === 'start-free') { activeWorkout.startQuickFree(); return; }
@@ -322,9 +550,9 @@ document.addEventListener('click', async (e) => {
     }
     return;
   }
-  if (act === 'open-ex-detail') { ui.detailId = el.dataset.id; ui.detailDemoFrame = 0; ui.detailDemoPlaying = true; ui.modal = 'exercise-detail'; rerender(); return; }
-  if (act === 'toggle-detail-demo') { ui.detailDemoPlaying = !ui.detailDemoPlaying; rerender(); return; }
-  if (act === 'step-detail-demo') { ui.detailDemoPlaying = false; ui.detailDemoFrame = ui.detailDemoFrame === 0 ? 1 : 0; rerender(); return; }
+  if (act === 'open-ex-detail') { ui.detailId = el.dataset.id; ui.detailDemoFrame = 0; ui.detailDemoPlaying = true; ui.modal = 'exercise-detail'; rerender({ scope: 'modal' }); return; }
+  if (act === 'toggle-detail-demo') { ui.detailDemoPlaying = !ui.detailDemoPlaying; rerender({ scope: 'modal' }); return; }
+  if (act === 'step-detail-demo') { ui.detailDemoPlaying = false; ui.detailDemoFrame = ui.detailDemoFrame === 0 ? 1 : 0; rerender({ scope: 'modal' }); return; }
   if (act === 'toggle-fav-ex') {
     const id = el.dataset.id;
     const idx = state.favoriteExerciseIds.indexOf(id);
@@ -361,7 +589,7 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
-  if (act === 'open-program') { ui.detailId = el.dataset.id; ui.progDetailDayIdx = 0; ui.modal = 'program-detail'; rerender(); return; }
+  if (act === 'open-program') { ui.detailId = el.dataset.id; ui.progDetailDayIdx = 0; ui.modal = 'program-detail'; rerender({ scope: 'modal' }); return; }
   if (act === 'activate-program') { state.activeProgramId = el.dataset.id; save(); toast('Программа активирована'); rerender(); return; }
   if (act === 'shift-cycle-week') {
     const allPrograms = [...state.customPrograms, ...seed.programs];
@@ -370,7 +598,7 @@ document.addEventListener('click', async (e) => {
       const cur = state.cycleWeeksByProgram[prog.id] || 1;
       state.cycleWeeksByProgram[prog.id] = Math.min(prog.durationWeeks, Math.max(1, cur + Number(el.dataset.delta)));
       save();
-      rerender();
+      rerender({ scope: ui.modal ? 'modal' : 'main' });
     }
     return;
   }
@@ -517,16 +745,16 @@ document.addEventListener('click', async (e) => {
     let y = ui.calYear;
     if (m < 0) { m = 11; y--; } else if (m > 11) { m = 0; y++; }
     ui.calMonth = m; ui.calYear = y;
-    rerender();
+    rerender({ scope: 'modal' });
     return;
   }
   if (act === 'pick-cal-date') {
     ui.selectedCalDate = ui.selectedCalDate === el.dataset.date ? null : el.dataset.date;
-    rerender();
+    rerender({ scope: 'modal' });
     return;
   }
-  if (act === 'clear-cal-date') { ui.selectedCalDate = null; rerender(); return; }
-  if (act === 'open-session') { ui.detailId = el.dataset.id; ui.modal = 'session-detail'; rerender(); return; }
+  if (act === 'clear-cal-date') { ui.selectedCalDate = null; rerender({ scope: 'modal' }); return; }
+  if (act === 'open-session') { ui.detailId = el.dataset.id; ui.modal = 'session-detail'; rerender({ scope: 'modal' }); return; }
   if (act === 'del-session') {
     state.sessions = state.sessions.filter((s) => s.id !== el.dataset.id);
     save();
@@ -716,20 +944,655 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
+  // Recipes, Food Vision, Label OCR, Text Meal & Custom Dishes
+  if (act === 'open-food-vision') {
+    ui.modal = 'food-vision';
+    rerender({ scope: 'modal' });
+    getEngineStatus().then((st) => { ui.vision.engineStatus = st; if (ui.modal === 'food-vision') rerender({ scope: 'modal' }); }).catch(() => {});
+    return;
+  }
+  if (act === 'set-vision-mode') {
+    state.settings.visionMode = el.dataset.mode || 'offline';
+    save();
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'download-vision-models') {
+    const mode = state.settings.visionMode || 'offline';
+    const includeEnsemble = mode === 'maxAccuracy';
+    ui.vision.loading = true;
+    ui.vision.downloadProgress = 1;
+    ui.vision.error = '';
+    rerender({ scope: 'modal' });
+    try {
+      const st = await preloadVisionModels({
+        includeEnsemble,
+        onProgress: ({ pct }) => {
+          ui.vision.downloadProgress = Math.max(1, pct);
+          if (ui.modal === 'food-vision') rerender({ scope: 'modal' });
+        }
+      });
+      ui.vision.engineStatus = st;
+      toast('Офлайн-модели загружены и готовы к работе без интернета');
+    } catch (err) {
+      ui.vision.error = err?.message || 'Не удалось загрузить модели в IndexedDB';
+    } finally {
+      ui.vision.loading = false;
+      ui.vision.downloadProgress = 0;
+      rerender({ scope: 'modal' });
+    }
+    return;
+  }
+  if (act === 'clear-vision-models') {
+    await clearAllCachedVisionModels();
+    ui.vision.engineStatus = await getEngineStatus().catch(() => null);
+    toast('Кэш офлайн-моделей очищен');
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'clear-vision-memory') {
+    await clearPersonalMemory();
+    ui.vision.engineStatus = await getEngineStatus().catch(() => null);
+    toast('Личная память блюд очищена');
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'vision-clear-side-photo') {
+    ui.vision.sideImageDataUrl = '';
+    ui.vision.sideBase64 = '';
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'vision-select-seg') {
+    ui.vision.selectedSegIdx = Number(el.dataset.idx) || 0;
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'vision-swap-seg-alt') {
+    const segIdx = Number(el.dataset.idx);
+    const cid = el.dataset.cid;
+    const seg = ui.vision.segments?.[segIdx];
+    if (!seg || !cid) return;
+    const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+    const sw = await resolveTaxonomySwap({ classId: cid, grams: seg.grams, segIdx, allFoods });
+    if (!sw) return;
+    seg.classId = cid;
+    seg.nameRu = sw.tax.nameRu;
+    seg.cookingState = sw.tax.cookingState;
+    const ingIdx = ui.vision.ingredients.findIndex((i) => i.segIdx === segIdx);
+    if (ingIdx >= 0) ui.vision.ingredients[ingIdx] = sw.ingredient;
+    else ui.vision.ingredients.push(sw.ingredient);
+    if (ui.vision.segments.length === 1) ui.vision.dishName = sw.tax.nameRu;
+    toast(`Область #${segIdx + 1}: ${sw.tax.nameRu}`);
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'open-fridge-recipes') {
+    ui.recCat = '';
+    ui.recSearch = '';
+    ui.recLimit = 36;
+    ui.modal = 'recipes';
+    rerender({ scope: 'modal' });
+    setTimeout(() => document.querySelector('[data-ui-input="recFridge"]')?.focus(), 60);
+    return;
+  }
+  if (act === 'open-recipe-cat') {
+    ui.recCat = el.dataset.cat || '';
+    ui.recLimit = 36;
+    ui.modal = 'recipes';
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'open-create-recipe') {
+    ui.customRecipeDraft = {
+      name: '',
+      servings: 2,
+      prepTimeMinutes: 20,
+      categories: ['lunch', 'homeStyle'],
+      ingredients: [],
+      steps: '',
+      dishImage: ''
+    };
+    ui.modal = 'create-recipe';
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'quick-log-popular') {
+    const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+    const key = el.dataset.key;
+    const food = allFoods.find((f) => f.id === key || f.name === key);
+    if (food) {
+      ui.detailId = food.id;
+      ui.foodGrams = food.defaultServingGrams || 150;
+      ui.modal = 'food-portion';
+      rerender({ scope: 'modal' });
+      return;
+    }
+    const prev = state.nutritionEntries.slice().reverse().find((e) => (e.foodId || e.itemName) === key);
+    if (prev) {
+      state.nutritionEntries.push({
+        id: uid('ne'),
+        dateDayKey: ui.diaryDateKey,
+        loggedAt: new Date().toISOString(),
+        mealSlot: ui.foodSlot || 'lunch',
+        itemName: prev.itemName,
+        foodId: prev.foodId || null,
+        grams: prev.grams,
+        kcal: prev.kcal,
+        protein: prev.protein,
+        fat: prev.fat,
+        carbs: prev.carbs,
+        fiber: prev.fiber || 0
+      });
+      save();
+      toast(`Добавлено: ${prev.itemName}`);
+      rerender({ scope: 'main' });
+    }
+    return;
+  }
+  if (act === 'open-saved-vision') {
+    const saved = (state.savedRecognizedDishes || []).find((d) => d.id === el.dataset.id);
+    if (!saved) return;
+    ui.vision = {
+      ...ui.vision,
+      dishName: saved.dishName,
+      totalGrams: saved.totalGrams,
+      cookingMethod: saved.cookingMethod || 'unknown',
+      confidence: saved.confidence || 0.85,
+      ingredients: (saved.ingredients || []).map((x) => ({ ...x })),
+      alternatives: [],
+      clarifyingQuestions: [],
+      isBlurry: false,
+      error: ''
+    };
+    ui.modal = 'food-vision';
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'vision-set-grams') {
+    ui.vision.totalGrams = Number(el.dataset.val) || 300;
+    if (ui.vision.ingredients.length) {
+      ui.vision.ingredients = reconcileWeightsToTotal(ui.vision.ingredients, ui.vision.totalGrams);
+    }
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'run-vision-analyze') {
+    const v = ui.vision;
+    if (!v.imageDataUrl) {
+      toast('Сначала выберите или сделайте фотографию блюда');
+      return;
+    }
+    const mode = state.settings.visionMode || 'offline';
+    const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+    v.loading = true;
+    v.error = '';
+    v.isBlurry = false;
+    v.lowConfidenceCloudHint = false;
+    v.isPackagedDetected = false;
+    v.downloadProgress = 1;
+    rerender({ scope: 'modal' });
+    try {
+      const resp = await analyzeFoodPhotoLocal({
+        imageDataUrl: v.imageDataUrl,
+        sideImageDataUrl: v.sideImageDataUrl,
+        totalGrams: v.totalGrams,
+        cookingMethodHint: v.cookingMethod,
+        allFoods,
+        mode,
+        allowSelfLearning: state.settings.allowVisionSelfLearning !== false,
+        onProgress: ({ pct }) => {
+          v.downloadProgress = pct;
+          if (ui.modal === 'food-vision') rerender({ scope: 'modal' });
+        }
+      });
+      v.dishName = resp.dishName || 'Распознанное блюдо';
+      v.confidence = Number(resp.confidence) || 0.7;
+      v.quality = resp.quality || null;
+      v.isBlurry = Boolean(resp.isBlurryOrUnreadable);
+      v.unreadableReason = resp.unreadableReason || '';
+      v.isPackagedDetected = Boolean(resp.isPackagedDetected);
+      v.segments = resp.segments || [];
+      v.selectedSegIdx = 0;
+      v.fullEmbedding = resp.fullEmbedding || null;
+      v.usedBackend = resp.runtimeBackend || 'WASM';
+      v.latencyMs = resp.latencyMs || 0;
+      v.alternatives = Array.isArray(resp.alternatives) ? resp.alternatives : [];
+      v.clarifyingQuestions = Array.isArray(resp.clarifyingQuestions) ? resp.clarifyingQuestions : [];
+      if (resp.cookingMethod && v.cookingMethod === 'unknown') v.cookingMethod = resp.cookingMethod;
+      v.ingredients = resp.ingredients || [];
+      v.lowConfidenceCloudHint = mode !== 'offline' && v.confidence < 0.62;
+      v.engineStatus = await getEngineStatus().catch(() => v.engineStatus);
+    } catch (err) {
+      v.error = err?.message || 'Ошибка локального ИИ распознавания';
+    } finally {
+      v.loading = false;
+      v.downloadProgress = 0;
+      rerender({ scope: 'modal' });
+    }
+    return;
+  }
+  if (act === 'vision-cloud-verify') {
+    const v = ui.vision;
+    if (!v.base64) { toast('Сначала выберите фото'); return; }
+    v.loading = true;
+    v.error = '';
+    rerender({ scope: 'modal' });
+    try {
+      const resp = await FoodVisionClient.analyzePhoto(
+        {
+          base64: v.base64,
+          mimeType: v.mimeType,
+          totalGrams: v.totalGrams,
+          cookingMethodHint: v.cookingMethod,
+          notes: v.notes,
+          isMinor: Number(state.profile.age) < 18
+        },
+        state.settings
+      );
+      const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+      v.dishName = resp.dishName || v.dishName;
+      v.confidence = Number(resp.confidence) || 0.78;
+      v.isBlurry = Boolean(resp.isBlurryOrUnreadable);
+      v.unreadableReason = resp.unreadableReason || '';
+      v.alternatives = Array.isArray(resp.alternatives) ? resp.alternatives : v.alternatives;
+      v.clarifyingQuestions = Array.isArray(resp.clarifyingQuestions) ? resp.clarifyingQuestions : [];
+      if (resp.cookingMethod && v.cookingMethod === 'unknown') v.cookingMethod = resp.cookingMethod;
+      v.ingredients = VerifiedNutritionResolver.resolveAll(resp.ingredients || [], v.totalGrams, allFoods);
+      v.lowConfidenceCloudHint = false;
+      v.usedBackend = 'Cloud Hybrid';
+      toast('Уточнено через облачный ИИ');
+    } catch (err) {
+      v.error = err?.message || 'Ошибка облачной проверки';
+    } finally {
+      v.loading = false;
+      rerender({ scope: 'modal' });
+    }
+    return;
+  }
+  if (act === 'vision-pick-alt') {
+    ui.vision.dishName = el.dataset.val || ui.vision.dishName;
+    toast(`Выбран вариант: ${ui.vision.dishName}`);
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'vision-add-extra') {
+    const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+    const extra = buildExtraIngredientFromHint(el.dataset.hint, allFoods);
+    if (extra) {
+      ui.vision.ingredients.push(extra);
+      ui.vision.totalGrams = ui.vision.ingredients.reduce((s, x) => s + (Number(x.grams) || 0), 0);
+      rerender({ scope: 'modal' });
+    }
+    return;
+  }
+  if (act === 'vision-add-custom-ing') {
+    const name = document.getElementById('vision-add-name')?.value.trim();
+    const grams = Math.max(1, Math.round(Number(document.getElementById('vision-add-grams')?.value) || 50));
+    if (!name) {
+      toast('Введите название продукта');
+      return;
+    }
+    const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+    const resolved = VerifiedNutritionResolver.resolveIngredient(
+      { nameRu: name, canonicalName: name, grams, cookingState: 'cooked' },
+      allFoods
+    );
+    resolved.grams = grams;
+    ui.vision.ingredients.push(resolved);
+    ui.vision.totalGrams = ui.vision.ingredients.reduce((s, x) => s + (Number(x.grams) || 0), 0);
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'vision-del-ing') {
+    const idx = Number(el.dataset.idx);
+    ui.vision.ingredients.splice(idx, 1);
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'vision-reconcile') {
+    ui.vision.ingredients = reconcileWeightsToTotal(ui.vision.ingredients, ui.vision.totalGrams);
+    toast(`Веса подогнаны под ${ui.vision.totalGrams} г`);
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'vision-save-dish') {
+    const v = ui.vision;
+    if (!v.ingredients.length) return;
+    const calc = calculateWithUncertainty(v.ingredients, { cookingMethod: v.cookingMethod, confidence: v.confidence, profile: state.profile });
+    state.savedRecognizedDishes.unshift({
+      id: uid('svdish'),
+      dishName: v.dishName || 'Сохранённое блюдо',
+      totalGrams: calc.totalGrams,
+      cookingMethod: v.cookingMethod,
+      confidence: v.confidence,
+      ingredients: v.ingredients.map((x) => ({ ...x })),
+      totals: { kcal: calc.kcal, protein: calc.protein, fat: calc.fat, carbs: calc.carbs, fiber: calc.fiber },
+      savedAt: new Date().toISOString()
+    });
+    if (state.savedRecognizedDishes.length > 30) state.savedRecognizedDishes.length = 30;
+    save();
+    toast('Блюдо сохранено для быстрого добавления');
+    rerender({ scope: 'main' });
+    return;
+  }
+  if (act === 'vision-log-diary') {
+    const v = ui.vision;
+    if (!v.ingredients.length) return;
+    const calc = calculateWithUncertainty(v.ingredients, { cookingMethod: v.cookingMethod, confidence: v.confidence, profile: state.profile });
+    state.nutritionEntries.push({
+      id: uid('ne'),
+      dateDayKey: ui.diaryDateKey,
+      loggedAt: new Date().toISOString(),
+      mealSlot: v.mealSlot || 'lunch',
+      itemName: `${v.dishName || 'Блюдо'} (оценка)`,
+      grams: calc.totalGrams,
+      kcal: calc.kcal,
+      protein: calc.protein,
+      fat: calc.fat,
+      carbs: calc.carbs,
+      fiber: calc.fiber
+    });
+    if (state.settings.allowVisionSelfLearning !== false && v.fullEmbedding) {
+      saveConfirmedMealEmbedding({
+        embedding: v.fullEmbedding,
+        dishName: v.dishName || 'Блюдо',
+        ingredients: v.ingredients,
+        segments: v.segments,
+        cookingMethod: v.cookingMethod,
+        totalGrams: calc.totalGrams,
+        sharpness: v.quality?.sharpness ?? 20
+      })
+        .then(async () => {
+          ui.vision.engineStatus = await getEngineStatus().catch(() => ui.vision.engineStatus);
+        })
+        .catch(() => {});
+    }
+    save();
+    toast('Блюдо добавлено в дневник');
+    ui.modal = null;
+    rerender();
+    return;
+  }
+  if (act === 'run-label-ocr-offline') {
+    const lo = ui.labelOcr;
+    if (!lo.imageDataUrl) { toast('Сначала выберите фото этикетки'); return; }
+    lo.loading = true;
+    lo.ocrPct = 5;
+    lo.error = '';
+    rerender({ scope: 'modal' });
+    try {
+      const res = await runOfflineLabelOCR(lo.imageDataUrl, ({ pct }) => {
+        lo.ocrPct = Math.max(5, pct);
+        if (ui.modal === 'label-scan') rerender({ scope: 'modal' });
+      });
+      lo.rawOcrSnippet = String(res.text || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+      if (res.isUnreadable) {
+        lo.error = lo.rawOcrSnippet
+          ? `Не удалось разобрать таблицу БЖУ на фото (OCR увидел: «${lo.rawOcrSnippet}»). Проверьте чёткость или введите цифры вручную.`
+          : 'Не удалось разобрать таблицу БЖУ на фото — проверьте освещение или введите цифры вручную.';
+      } else {
+        if (res.nameGuess && !lo.name) lo.name = res.nameGuess;
+        lo.kcal = res.kcal || lo.kcal;
+        lo.protein = res.protein || lo.protein;
+        lo.fat = res.fat || lo.fat;
+        lo.carbs = res.carbs || lo.carbs;
+        lo.fiber = res.fiber || lo.fiber;
+        lo.servingGrams = res.servingGrams || lo.servingGrams || 100;
+        toast('Этикетка распознана офлайн — проверьте значения');
+      }
+    } catch (err) {
+      lo.error = err?.message || 'Ошибка офлайн-OCR';
+    } finally {
+      lo.loading = false;
+      lo.ocrPct = 0;
+      rerender({ scope: 'modal' });
+    }
+    return;
+  }
+  if (act === 'run-label-ocr') {
+    const lo = ui.labelOcr;
+    if (!lo.base64) { toast('Сначала выберите фото этикетки'); return; }
+    lo.loading = true;
+    lo.error = '';
+    rerender({ scope: 'modal' });
+    try {
+      const data = await FoodVisionClient.analyzeLabel({ base64: lo.base64, mimeType: lo.mimeType }, state.settings);
+      if (data.isUnreadable) {
+        lo.error = data.unreadableReason || 'Этикетка плохо читается — введите цифры вручную ниже.';
+      } else {
+        lo.name = data.name || lo.name;
+        lo.brand = data.brand || lo.brand;
+        lo.kcal = Number(data.kcalPer100g) || 0;
+        lo.protein = Number(data.proteinPer100g) || 0;
+        lo.fat = Number(data.fatPer100g) || 0;
+        lo.carbs = Number(data.carbsPer100g) || 0;
+        lo.fiber = Number(data.fiberPer100g) || 0;
+        lo.servingGrams = Number(data.servingGrams) || 100;
+        toast('Значения распознаны — проверьте перед сохранением');
+      }
+    } catch (err) {
+      lo.error = err?.message || 'Ошибка распознавания этикетки';
+    } finally {
+      lo.loading = false;
+      rerender({ scope: 'modal' });
+    }
+    return;
+  }
+  if (act === 'save-label-product') {
+    const name = document.getElementById('lbl-name')?.value.trim();
+    if (!name) { toast('Укажите название продукта'); return; }
+    const brand = document.getElementById('lbl-brand')?.value.trim();
+    const servingGrams = Math.max(1, Number(document.getElementById('lbl-serving')?.value) || 100);
+    const food = {
+      id: uid('lblfood'),
+      name: brand ? `${name} (${brand})` : name,
+      category: 'С упаковки',
+      kcalPer100g: Number(document.getElementById('lbl-kcal')?.value) || 0,
+      proteinPer100g: Number(document.getElementById('lbl-p')?.value) || 0,
+      fatPer100g: Number(document.getElementById('lbl-f')?.value) || 0,
+      carbsPer100g: Number(document.getElementById('lbl-c')?.value) || 0,
+      fiberPer100g: Number(document.getElementById('lbl-fib')?.value) || 0,
+      defaultServingGrams: servingGrams,
+      defaultServingName: `${servingGrams} г`,
+      allergens: [],
+      state: 'ready',
+      nutritionSource: 'Упаковка продукта (OCR / ручной ввод)',
+      isCustom: true
+    };
+    state.customFoods.unshift(food);
+    save();
+    ui.detailId = food.id;
+    ui.foodGrams = servingGrams;
+    ui.modal = 'food-portion';
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'parse-text-meal-local') {
+    const txt = document.getElementById('text-meal-input')?.value.trim() || '';
+    ui.textMeal.text = txt;
+    ui.textMeal.error = '';
+    if (!txt) { toast('Опишите приём пищи'); return; }
+    const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+    const parsed = LocalTextMealParser.parse(txt, allFoods);
+    if (!parsed.items.length) {
+      ui.textMeal.error = 'Не удалось разобрать продукты. Пример: Курица варёная 180г, гречка варёная 150г.';
+      rerender({ scope: 'modal' });
+      return;
+    }
+    ui.vision = {
+      ...ui.vision,
+      dishName: parsed.dishName,
+      totalGrams: parsed.totalGrams || 250,
+      cookingMethod: 'mixed',
+      confidence: 0.84,
+      isBlurry: false,
+      error: '',
+      alternatives: [],
+      clarifyingQuestions: [],
+      ingredients: parsed.items
+    };
+    ui.modal = 'food-vision';
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'parse-text-meal-ai') {
+    const txt = document.getElementById('text-meal-input')?.value.trim() || '';
+    ui.textMeal.text = txt;
+    ui.textMeal.error = '';
+    if (!txt) { toast('Опишите приём пищи'); return; }
+    ui.textMeal.loading = true;
+    rerender({ scope: 'modal' });
+    try {
+      const resp = await FoodVisionClient.analyzeText({ description: txt }, state.settings);
+      const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+      const rawItems = resp.ingredients || [];
+      const totalG = rawItems.reduce((s, i) => s + (Number(i.grams) || 100), 0) || 250;
+      ui.vision = {
+        ...ui.vision,
+        dishName: resp.dishName || 'Блюдо из описания',
+        totalGrams: totalG,
+        cookingMethod: resp.cookingMethod || 'mixed',
+        confidence: 0.86,
+        isBlurry: false,
+        error: '',
+        alternatives: [],
+        clarifyingQuestions: [],
+        ingredients: rawItems.map((i) => {
+          const res = VerifiedNutritionResolver.resolveIngredient(i, allFoods);
+          res.grams = Math.max(1, Math.round(Number(i.grams) || 100));
+          return res;
+        })
+      };
+      ui.modal = 'food-vision';
+    } catch (err) {
+      ui.textMeal.error = err?.message || 'Ошибка ИИ-сервера — попробуйте локальный разбор.';
+    } finally {
+      ui.textMeal.loading = false;
+      rerender({ scope: 'modal' });
+    }
+    return;
+  }
+  if (act === 'cr-toggle-cat' && ui.customRecipeDraft) {
+    const c = el.dataset.cat;
+    const cats = ui.customRecipeDraft.categories;
+    const idx = cats.indexOf(c);
+    if (idx >= 0) cats.splice(idx, 1);
+    else cats.push(c);
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'cr-add-ing' && ui.customRecipeDraft) {
+    ui.customRecipeDraft.name = document.getElementById('cr-name')?.value ?? ui.customRecipeDraft.name;
+    ui.customRecipeDraft.servings = Number(document.getElementById('cr-servings')?.value) || ui.customRecipeDraft.servings;
+    ui.customRecipeDraft.prepTimeMinutes = Number(document.getElementById('cr-time')?.value) || ui.customRecipeDraft.prepTimeMinutes;
+    ui.customRecipeDraft.steps = document.getElementById('cr-steps')?.value ?? ui.customRecipeDraft.steps;
+    const name = document.getElementById('cr-ing-name')?.value.trim();
+    const grams = Math.max(1, Math.round(Number(document.getElementById('cr-ing-grams')?.value) || 100));
+    if (!name) { toast('Укажите ингредиент'); return; }
+    const allFoods = [...state.customFoods, ...state.cachedRemoteFoods, ...seed.foods];
+    const resolved = VerifiedNutritionResolver.resolveIngredient({ nameRu: name, canonicalName: name, grams }, allFoods);
+    resolved.grams = grams;
+    ui.customRecipeDraft.ingredients.push(resolved);
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'cr-del-ing' && ui.customRecipeDraft) {
+    ui.customRecipeDraft.ingredients.splice(Number(el.dataset.idx), 1);
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'save-custom-recipe' && ui.customRecipeDraft) {
+    const d = ui.customRecipeDraft;
+    const name = document.getElementById('cr-name')?.value.trim() || d.name;
+    if (!name) { toast('Введите название блюда'); return; }
+    if (!d.ingredients.length) { toast('Добавьте хотя бы один ингредиент'); return; }
+    const servings = Math.max(1, Number(document.getElementById('cr-servings')?.value) || d.servings || 1);
+    const prepTime = Math.max(5, Number(document.getElementById('cr-time')?.value) || d.prepTimeMinutes || 20);
+    const stepsText = document.getElementById('cr-steps')?.value || d.steps || '';
+    const steps = stepsText.split('\n').map((s) => s.trim()).filter(Boolean);
+    const calc = calculateWithUncertainty(d.ingredients, { profile: state.profile });
+    const w = Math.max(1, calc.totalGrams);
+    const recipe = {
+      id: uid('crec'),
+      name,
+      categories: d.categories.length ? [...d.categories] : ['homeStyle'],
+      servings,
+      prepTimeMinutes: prepTime,
+      budgetTier: 'standard',
+      ingredients: d.ingredients.map((i) => ({ foodId: i.matchedFoodId || i.id, foodName: i.nameRu, grams: i.grams })),
+      steps: steps.length ? steps : ['Подготовьте ингредиенты и соедините в готовом блюде.'],
+      substitutions: [],
+      allergens: [],
+      dietaryTags: [],
+      totalWeightGrams: w,
+      kcalPerServing: Number((calc.kcal / servings).toFixed(1)),
+      proteinPerServing: Number((calc.protein / servings).toFixed(1)),
+      fatPerServing: Number((calc.fat / servings).toFixed(1)),
+      carbsPerServing: Number((calc.carbs / servings).toFixed(1)),
+      fiberPerServing: Number((calc.fiber / servings).toFixed(1)),
+      kcalPer100g: Number(((calc.kcal / w) * 100).toFixed(1)),
+      proteinPer100g: Number(((calc.protein / w) * 100).toFixed(1)),
+      fatPer100g: Number(((calc.fat / w) * 100).toFixed(1)),
+      carbsPer100g: Number(((calc.carbs / w) * 100).toFixed(1)),
+      fiberPer100g: Number(((calc.fiber / w) * 100).toFixed(1)),
+      nutritionSource: 'Пользовательский рецепт (расчёт по базе БД)',
+      isMealPrepFriendly: servings >= 2,
+      dishImage: d.dishImage || './media/recipes/dish_chicken_buckwheat.jpg'
+    };
+    state.customRecipes.unshift(recipe);
+    save();
+    ui.customRecipeDraft = null;
+    ui.detailId = recipe.id;
+    ui.recipeServings = 1;
+    ui.modal = 'recipe-detail';
+    toast(`Блюдо «${recipe.name}» сохранено`);
+    rerender();
+    return;
+  }
+  if (act === 'search-usda') {
+    const q = document.getElementById('usda-search-input')?.value.trim();
+    if (!q) { toast('Введите запрос (например: chicken breast)'); return; }
+    if (!(state.settings.aiBackendURL || '').trim()) {
+      toast('Укажите URL серверного бэкенда в Настройках для поиска в USDA');
+      return;
+    }
+    toast('Поиск в USDA FoodData Central…');
+    ui.usdaResults = await FoodVisionClient.searchUSDA(q, state.settings);
+    if (!ui.usdaResults.length) toast('В USDA ничего не найдено или сервер недоступен');
+    rerender({ scope: 'modal' });
+    return;
+  }
+  if (act === 'pick-usda-food') {
+    const item = (ui.usdaResults || []).find((x) => x.id === el.dataset.id);
+    if (item) {
+      if (!state.cachedRemoteFoods.some((c) => c.id === item.id)) {
+        state.cachedRemoteFoods.unshift(item);
+        save();
+      }
+      ui.detailId = item.id;
+      ui.foodGrams = 100;
+      ui.modal = 'food-portion';
+      rerender({ scope: 'modal' });
+    }
+    return;
+  }
+
   // Recipes
-  if (act === 'open-recipe-detail') { ui.detailId = el.dataset.id; ui.recipeServings = 1; ui.modal = 'recipe-detail'; rerender(); return; }
-  if (act === 'shift-rec-servings') { ui.recipeServings = Math.max(0.5, Math.min(6, (ui.recipeServings || 1) + Number(el.dataset.delta))); rerender(); return; }
+  if (act === 'open-recipe-detail') { ui.detailId = el.dataset.id; ui.recipeServings = 1; ui.modal = 'recipe-detail'; rerender({ scope: 'modal' }); return; }
+  if (act === 'shift-rec-servings') { ui.recipeServings = Math.max(0.5, Math.min(6, (ui.recipeServings || 1) + Number(el.dataset.delta))); rerender({ scope: 'modal' }); return; }
   if (act === 'toggle-fav-recipe') {
     const id = el.dataset.id;
     const idx = state.favoriteRecipeIds.indexOf(id);
     if (idx >= 0) state.favoriteRecipeIds.splice(idx, 1);
     else state.favoriteRecipeIds.push(id);
     save();
-    rerender();
+    rerender({ scope: 'modal' });
     return;
   }
   if (act === 'log-recipe-diary') {
-    const r = seed.recipes.find((x) => x.id === el.dataset.id);
+    const allRecipes = [...(state.customRecipes || []), ...seed.recipes];
+    const r = allRecipes.find((x) => x.id === el.dataset.id);
     if (!r) return;
     const s = ui.recipeServings || 1;
     const slot = document.getElementById('rec-diary-slot')?.value || 'lunch';
@@ -762,9 +1625,10 @@ document.addEventListener('click', async (e) => {
     ui.mealPlan.leftovers = leftText;
     const prefs = leftText.split(',').map((s) => s.trim()).filter(Boolean);
     const favSet = new Set(state.favoriteRecipeIds);
+    const allRecipes = [...(state.customRecipes || []), ...seed.recipes];
     ui.mealPlan.days = ui.mealPlan.weekly
-      ? MealPlanGenerator.generateWeek({ profile: state.profile, recipes: seed.recipes, preferredIngredients: prefs, favoriteIds: favSet })
-      : [MealPlanGenerator.generateDay({ profile: state.profile, recipes: seed.recipes, preferredIngredients: prefs, favoriteIds: favSet })];
+      ? MealPlanGenerator.generateWeek({ profile: state.profile, recipes: allRecipes, preferredIngredients: prefs, favoriteIds: favSet })
+      : [MealPlanGenerator.generateDay({ profile: state.profile, recipes: allRecipes, preferredIngredients: prefs, favoriteIds: favSet })];
     rerender();
     return;
   }
@@ -773,9 +1637,10 @@ document.addEventListener('click', async (e) => {
     const eIdx = Number(el.dataset.entry);
     const cur = ui.mealPlan.days[dIdx]?.entries[eIdx];
     if (!cur) return;
-    const pool = MealPlanGenerator.filterRecipes(seed.recipes, state.profile, 60);
-    const candidates = (pool.length ? pool : seed.recipes).filter((r) => r.id !== cur.recipeId && r.categories.includes(cur.slot));
-    const pickPool = candidates.length ? candidates : seed.recipes.filter((r) => r.id !== cur.recipeId);
+    const allRecipes = [...(state.customRecipes || []), ...seed.recipes];
+    const pool = MealPlanGenerator.filterRecipes(allRecipes, state.profile, 60);
+    const candidates = (pool.length ? pool : allRecipes).filter((r) => r.id !== cur.recipeId && r.categories.includes(cur.slot));
+    const pickPool = candidates.length ? candidates : allRecipes.filter((r) => r.id !== cur.recipeId);
     const next = pickPool[Math.floor(Math.random() * pickPool.length)];
     if (!next) return;
     const s = Number(state.profile.age) < 18 ? 1 : cur.servings;
@@ -879,8 +1744,19 @@ document.addEventListener('click', async (e) => {
   }
   if (act === 'save-ai-url') {
     state.settings.aiBackendURL = document.getElementById('set-ai-url')?.value.trim() || '';
+    state.settings.aiToken = document.getElementById('set-ai-token')?.value.trim() || '';
+    ui.aiHealth = null;
     save();
-    toast('Адрес сохранён');
+    toast('Настройки сервера ИИ сохранены');
+    return;
+  }
+  if (act === 'check-ai-health') {
+    state.settings.aiBackendURL = document.getElementById('set-ai-url')?.value.trim() || state.settings.aiBackendURL;
+    state.settings.aiToken = document.getElementById('set-ai-token')?.value.trim() || state.settings.aiToken;
+    save();
+    toast('Проверка подключения…');
+    ui.aiHealth = await FoodVisionClient.checkHealth(state.settings);
+    rerender({ scope: 'modal' });
     return;
   }
   if (act === 'export-backup') {
@@ -909,6 +1785,71 @@ document.addEventListener('change', async (e) => {
   if (el.dataset.agField) { ui.autogen[el.dataset.agField] = el.value; return; }
   if (el.dataset.bField && ui.builder) { ui.builder[el.dataset.bField] = el.value; return; }
   if (el.dataset.obField) { ui.onboarding[el.dataset.obField] = el.dataset.obField === 'age' || el.dataset.obField === 'heightCm' || el.dataset.obField === 'weightKg' ? Number(el.value) : el.value; if (el.dataset.obField === 'age') rerender(); return; }
+
+  if (el.dataset.visionField) {
+    const k = el.dataset.visionField;
+    ui.vision[k] = k === 'totalGrams' ? Math.max(1, Number(el.value) || 300) : el.value;
+    if (k === 'cookingMethod' && ui.vision.ingredients.length) rerender({ scope: 'modal' });
+    return;
+  }
+  if (el.dataset.visionIngGrams !== undefined) {
+    const idx = Number(el.dataset.visionIngGrams);
+    if (ui.vision.ingredients[idx]) {
+      ui.vision.ingredients[idx].grams = Math.max(0, Math.round(Number(el.value) || 0));
+      ui.vision.totalGrams = ui.vision.ingredients.reduce((s, x) => s + (Number(x.grams) || 0), 0);
+      rerender({ scope: 'modal' });
+    }
+    return;
+  }
+  if (el.dataset.action === 'vision-photo-file' && el.files?.[0]) {
+    try {
+      const comp = await compressImageFile(el.files[0], { maxSide: 1024, quality: 0.82 });
+      ui.vision.imageDataUrl = comp.dataUrl;
+      ui.vision.base64 = comp.base64;
+      ui.vision.mimeType = comp.mimeType;
+      ui.vision.segments = [];
+      ui.vision.quality = null;
+      ui.vision.error = '';
+      rerender({ scope: 'modal' });
+    } catch (err) {
+      toast(err.message || 'Не удалось обработать фото');
+    }
+    return;
+  }
+  if (el.dataset.action === 'vision-side-photo-file' && el.files?.[0]) {
+    try {
+      const comp = await compressImageFile(el.files[0], { maxSide: 640, quality: 0.80 });
+      ui.vision.sideImageDataUrl = comp.dataUrl;
+      ui.vision.sideBase64 = comp.base64;
+      rerender({ scope: 'modal' });
+    } catch (err) {
+      toast(err.message || 'Не удалось обработать 2-е фото');
+    }
+    return;
+  }
+  if (el.dataset.action === 'label-photo-file' && el.files?.[0]) {
+    try {
+      const comp = await compressImageFile(el.files[0], { maxSide: 1024, quality: 0.84 });
+      ui.labelOcr.imageDataUrl = comp.dataUrl;
+      ui.labelOcr.base64 = comp.base64;
+      ui.labelOcr.mimeType = comp.mimeType;
+      ui.labelOcr.error = '';
+      rerender({ scope: 'modal' });
+    } catch (err) {
+      toast(err.message || 'Ошибка чтения фото');
+    }
+    return;
+  }
+  if (el.dataset.action === 'custom-recipe-photo' && el.files?.[0] && ui.customRecipeDraft) {
+    try {
+      const comp = await compressImageFile(el.files[0], { maxSide: 640, quality: 0.80 });
+      ui.customRecipeDraft.dishImage = comp.dataUrl;
+      rerender({ scope: 'modal' });
+    } catch (err) {
+      toast(err.message || 'Ошибка фото');
+    }
+    return;
+  }
 
   if (el.dataset.action === 'import-backup-file' && el.files?.[0]) {
     try {
@@ -963,33 +1904,63 @@ document.addEventListener('input', (e) => {
     return;
   }
 
+  if (el.dataset.visionField) {
+    const k = el.dataset.visionField;
+    ui.vision[k] = k === 'totalGrams' ? Number(el.value) || 0 : el.value;
+    return;
+  }
   if (el.dataset.uiInput) {
     const key = el.dataset.uiInput;
     ui[key] = key === 'foodGrams' ? Number(el.value) : el.value;
-    const caret = el.selectionStart;
-    rerender();
-    const restored = document.querySelector(`[data-ui-input="${key}"]`);
-    if (restored && typeof restored.focus === 'function') {
-      restored.focus();
-      if (typeof caret === 'number' && restored.type !== 'number') {
-        try { restored.setSelectionRange(caret, caret); } catch {}
+    if (key === 'exSearch') ui.exLimit = 36;
+    if (key === 'recSearch' || key === 'recFridge') ui.recLimit = 36;
+    const applyInputRender = () => {
+      const curEl = document.querySelector(`[data-ui-input="${key}"]`);
+      const caret = curEl?.selectionStart;
+      rerender({ scope: ui.modal ? 'modal' : 'main' });
+      const restored = document.querySelector(`[data-ui-input="${key}"]`);
+      if (restored && typeof restored.focus === 'function') {
+        restored.focus();
+        if (typeof caret === 'number' && restored.type !== 'number') {
+          try { restored.setSelectionRange(caret, caret); } catch {}
+        }
       }
+    };
+    if (key === 'exSearch' || key === 'recSearch' || key === 'recFridge' || key === 'foodSearch' || key === 'kbSearch') {
+      clearTimeout(searchInputTimer);
+      searchInputTimer = setTimeout(applyInputRender, 110);
+    } else {
+      applyInputRender();
     }
   }
+});
+
+window.addEventListener('scroll', syncHeaderScrolled, { passive: true });
+window.addEventListener('pagehide', flushPendingSave);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) flushPendingSave();
+  else activeWorkout.syncWakeLockOnVisibility();
+});
+window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => {
+  if (state.settings.themeMode === 'system') applyTheme('system');
 });
 
 async function sendAIChat(text) {
   state.aiMessages.push({ isUser: true, text });
   let reply = null;
 
-  const endpoint = (state.settings.aiBackendURL || '').trim();
-  if (endpoint.toLowerCase().startsWith('https://')) {
+  const base = (state.settings.aiBackendURL || '').trim().replace(/\/+$/, '');
+  if (base.toLowerCase().startsWith('https://') || base.toLowerCase().startsWith('http://127.0.0.1') || base.toLowerCase().startsWith('http://localhost')) {
     try {
-      const res = await fetch(endpoint, {
+      const chatUrl = base.endsWith('/chat') || base.endsWith('/api/ai/chat') ? base : `${base}/api/ai/chat`;
+      const headers = { 'Content-Type': 'application/json' };
+      if (state.settings.aiToken) headers.Authorization = `Bearer ${state.settings.aiToken}`;
+      const res = await fetch(chatUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           message: text,
+          consentGranted: Boolean(state.settings.shareTrainingDataWithAI),
           userContext: state.settings.shareTrainingDataWithAI
             ? `Тренировок: ${state.sessions.length}, цель: ${state.profile.primaryGoal}`
             : null
@@ -1010,7 +1981,7 @@ async function sendAIChat(text) {
       activeProgram,
       sessions: state.sessions,
       exercises: [...seed.exercises, ...state.customExercises],
-      recipes: seed.recipes,
+      recipes: [...(state.customRecipes || []), ...seed.recipes],
       allowPersonalData: state.settings.shareTrainingDataWithAI
     });
   }

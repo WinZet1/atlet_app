@@ -28,6 +28,49 @@ export class ActiveWorkoutController {
     this.addSearch = '';
     this.finishRPE = 7.5;
     this.finishNotes = '';
+    this.wakeLock = null;
+    this._wasOpen = false;
+    this._lastRenderedExIdx = -1;
+    this._preloadedUrls = new Set();
+  }
+
+  async _acquireWakeLock() {
+    if (this.wakeLock || !navigator.wakeLock?.request) return;
+    try {
+      this.wakeLock = await navigator.wakeLock.request('screen');
+      this.wakeLock.addEventListener?.('release', () => {
+        this.wakeLock = null;
+      });
+    } catch {}
+  }
+
+  async _releaseWakeLock() {
+    if (!this.wakeLock) return;
+    try {
+      await this.wakeLock.release();
+    } catch {}
+    this.wakeLock = null;
+  }
+
+  syncWakeLockOnVisibility() {
+    if (this.isOpen && !document.hidden) this._acquireWakeLock();
+  }
+
+  _preloadAdjacentExercises(d, exById) {
+    if (!d?.exercises?.length) return;
+    for (const offset of [1, -1, 2]) {
+      const candidate = d.exercises[this.activeExerciseIdx + offset];
+      if (!candidate) continue;
+      const cat = exById[candidate.exerciseId];
+      for (const src of [candidate.startImage || cat?.startImage, candidate.endImage || cat?.endImage]) {
+        if (src && !this._preloadedUrls.has(src)) {
+          this._preloadedUrls.add(src);
+          const img = new Image();
+          img.decoding = 'async';
+          img.src = src;
+        }
+      }
+    }
   }
 
   initFromSavedDraft() {
@@ -188,10 +231,29 @@ export class ActiveWorkoutController {
       this.restRemaining = 0;
       this._playRestChime();
       this.ctx.toast('Отдых завершён — следующий подход!');
-    } else {
-      this.restRemaining = diff;
+      this.renderOnlyActiveOverlay();
+      return;
     }
-    this.renderOnlyActiveOverlay();
+    this.restRemaining = diff;
+    const timeEl = document.getElementById('aw-rest-time');
+    const ringEl = document.getElementById('aw-rest-ring-circle');
+    const linearEl = document.getElementById('aw-rest-linear-fill');
+    const miniEl = document.getElementById('mini-workout-elapsed');
+    const frac = Math.min(1, Math.max(0, diff / Math.max(1, this.restTotal)));
+    if (timeEl) timeEl.textContent = this.formatDuration(diff);
+    if (ringEl) {
+      const circ = Number(ringEl.dataset.circ) || 106.8;
+      ringEl.setAttribute('stroke-dashoffset', (circ * (1 - frac)).toFixed(1));
+    }
+    if (linearEl) {
+      linearEl.style.width = `${Math.round(frac * 100)}%`;
+    }
+    if (miniEl) {
+      miniEl.textContent = `Отдых: ${this.formatDuration(diff)}`;
+    }
+    if (!timeEl && this.isOpen) {
+      this.renderOnlyActiveOverlay();
+    }
   }
 
   _startDemoTicker() {
@@ -263,7 +325,7 @@ export class ActiveWorkoutController {
     const d = this.ctx.getState().activeDraft;
     if (!d?.exercises[exIdx]?.sets[setIdx]) return;
     d.exercises[exIdx].sets[setIdx][field] = Math.max(0, Number(value) || 0);
-    this.ctx.save();
+    (this.ctx.scheduleSave || this.ctx.save)();
   }
 
   cycleSetType(exIdx, setIdx) {
@@ -478,6 +540,7 @@ export class ActiveWorkoutController {
     clearInterval(this.demoInterval);
     this.isOpen = false;
     this.subModal = null;
+    this._releaseWakeLock();
     this.ctx.rerender();
   }
 
@@ -566,6 +629,7 @@ export class ActiveWorkoutController {
     clearInterval(this.demoInterval);
     this.isOpen = false;
     this.subModal = null;
+    this._releaseWakeLock();
     this.ctx.toast(`Тренировка сохранена! Тоннаж: ${Math.round(tonnage)} кг`);
     this.ctx.rerender();
   }
@@ -594,8 +658,18 @@ export class ActiveWorkoutController {
     const d = this.ctx.getState().activeDraft;
     if (!d || !this.isOpen) {
       root.innerHTML = '';
+      this._wasOpen = false;
+      this._lastRenderedExIdx = -1;
+      this._releaseWakeLock();
       return;
     }
+
+    const justOpened = !this._wasOpen;
+    this._wasOpen = true;
+    this._acquireWakeLock();
+
+    const prevBody = document.getElementById('aw-sheet-body');
+    const savedScrollTop = prevBody && this._lastRenderedExIdx === this.activeExerciseIdx ? prevBody.scrollTop : 0;
 
     const state = this.ctx.getState();
     const seed = this.ctx.getSeed();
@@ -606,6 +680,8 @@ export class ActiveWorkoutController {
     if (this.activeExerciseIdx >= d.exercises.length) {
       this.activeExerciseIdx = Math.max(0, d.exercises.length - 1);
     }
+    this._lastRenderedExIdx = this.activeExerciseIdx;
+    this._preloadAdjacentExercises(d, exById);
 
     const totalSets = d.exercises.filter((e) => !e.isSkipped).reduce((acc, e) => acc + e.sets.length, 0);
     const doneSets = d.exercises.filter((e) => !e.isSkipped).reduce((acc, e) => acc + e.sets.filter((s) => s.isCompleted).length, 0);
@@ -638,12 +714,12 @@ export class ActiveWorkoutController {
           <div style="display:flex;align-items:center;gap:10px">
             <svg width="42" height="42" viewBox="0 0 42 42">
               <circle cx="21" cy="21" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="4" />
-              <circle cx="21" cy="21" r="${r}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"
+              <circle id="aw-rest-ring-circle" data-circ="${circ.toFixed(1)}" cx="21" cy="21" r="${r}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"
                 stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 21 21)" />
             </svg>
             <div>
               <div class="xs muted bold">Отдых</div>
-              <div class="mono bold" style="font-size:18px;color:var(--accent)">${this.formatDuration(this.restRemaining)}</div>
+              <div id="aw-rest-time" class="mono bold" style="font-size:18px;color:var(--accent)">${this.formatDuration(this.restRemaining)}</div>
             </div>
           </div>
           <div class="row-wrap" style="gap:6px">
@@ -651,6 +727,7 @@ export class ActiveWorkoutController {
             <button type="button" class="btn btn-sm btn-neutral" data-aw-action="rest-adj" data-delta="15">+15с</button>
             <button type="button" class="btn btn-sm btn-secondary" data-aw-action="rest-stop">Сброс</button>
           </div>
+          <div class="rest-linear-track"><div id="aw-rest-linear-fill" class="rest-linear-fill" style="width:${Math.round(frac * 100)}%"></div></div>
         </div>
       `;
     }
@@ -688,9 +765,9 @@ export class ActiveWorkoutController {
 
       const demoHTML = startImg && endImg
         ? `
-          <div class="demo-stage">
-            <img id="aw-demo-img-0" src="${escapeHTML(startImg)}" alt="Исходное положение" style="opacity:${this.demoFrame === 0 ? 1 : 0}" />
-            <img id="aw-demo-img-1" src="${escapeHTML(endImg)}" alt="Конечное положение" style="opacity:${this.demoFrame === 1 ? 1 : 0}" />
+          <div class="demo-stage img-frame">
+            <img id="aw-demo-img-0" src="${escapeHTML(startImg)}" alt="Исходное положение" fetchpriority="high" style="opacity:${this.demoFrame === 0 ? 1 : 0}" />
+            <img id="aw-demo-img-1" src="${escapeHTML(endImg)}" alt="Конечное положение" fetchpriority="high" style="opacity:${this.demoFrame === 1 ? 1 : 0}" />
             <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.08) 45%, rgba(0,0,0,0.72) 100%);pointer-events:none"></div>
             <div class="demo-controls-bar">
               <span class="glass-pill" id="aw-demo-phase">${this.demoFrame === 0 ? 'Исходное' : 'Конечное'}</span>
@@ -784,7 +861,7 @@ export class ActiveWorkoutController {
         ${
           nextEx
             ? `<div class="exercise-rich-card" data-aw-action="focus-ex" data-ex="${exIdx + 1}">
-                 ${nextThumb ? `<div class="ex-thumb-box img-frame"><img src="${escapeHTML(nextThumb)}" alt="" loading="lazy" /></div>` : ''}
+                 ${nextThumb ? `<div class="ex-thumb-box img-frame"><img src="${escapeHTML(nextThumb)}" alt="" loading="lazy" decoding="async" /></div>` : ''}
                  <div style="flex:1;min-width:0">
                    <div class="xs bold" style="color:var(--accent)">СЛЕДУЮЩЕЕ УПРАЖНЕНИЕ</div>
                    <div class="bold small">${escapeHTML(nextEx.exerciseName)}</div>
@@ -810,16 +887,17 @@ export class ActiveWorkoutController {
       );
       subModalHTML = `
         <div class="modal-backdrop">
-          <div class="sheet">
+          <div class="sheet anim-enter">
+            <div class="sheet-grabber"></div>
             <div class="sheet-header">
               <h3 class="sheet-title">Замена: ${escapeHTML(curEx.name || curEx.exerciseName)}</h3>
-              <button type="button" class="btn btn-sm btn-neutral" data-aw-action="close-sub">Закрыть</button>
+              <button type="button" class="sheet-close-btn" data-aw-action="close-sub" aria-label="Закрыть">✕</button>
             </div>
             <div class="sheet-body">
-              <label class="row-between small card">
+              <div class="row-between small card">
                 <span>Фильтр по моему оборудованию</span>
-                <input type="checkbox" ${this.swapStrict ? 'checked' : ''} data-aw-action="toggle-swap-strict" />
-              </label>
+                <label class="ios-switch"><input type="checkbox" ${this.swapStrict ? 'checked' : ''} data-aw-action="toggle-swap-strict" /><span class="ios-switch-track"></span></label>
+              </div>
               <div class="banner banner-info">
                 <div class="banner-title">Умная замена</div>
                 <div class="banner-body">При смене оборудования или механики рабочий вес не переносится автоматически.</div>
@@ -831,7 +909,7 @@ export class ActiveWorkoutController {
                       .map(
                         (a) => `
                     <div class="exercise-rich-card" data-aw-action="pick-swap" data-exid="${escapeHTML(a.exercise.id)}" data-reset="${a.shouldResetWeight ? '1' : '0'}">
-                      ${a.exercise.startImage ? `<div class="ex-thumb-box img-frame"><img src="${escapeHTML(a.exercise.startImage)}" alt="" loading="lazy" /></div>` : ''}
+                      ${a.exercise.startImage ? `<div class="ex-thumb-box img-frame"><img src="${escapeHTML(a.exercise.startImage)}" alt="" loading="lazy" decoding="async" /></div>` : ''}
                       <div style="flex:1;min-width:0">
                         <div class="row-between"><span class="bold small">${escapeHTML(a.exercise.name)}</span><span class="badge badge-success">${a.compatibilityScore}%</span></div>
                         <div class="xs muted">${escapeHTML(EQUIPMENT_LIST[a.exercise.equipment]?.name || '')} • ${escapeHTML(a.reason)}</div>
@@ -851,10 +929,11 @@ export class ActiveWorkoutController {
       const filtered = catalog.filter((e) => !q || e.name.toLowerCase().includes(q)).slice(0, 50);
       subModalHTML = `
         <div class="modal-backdrop">
-          <div class="sheet">
+          <div class="sheet anim-enter">
+            <div class="sheet-grabber"></div>
             <div class="sheet-header">
               <h3 class="sheet-title">Добавить упражнение</h3>
-              <button type="button" class="btn btn-sm btn-neutral" data-aw-action="close-sub">Закрыть</button>
+              <button type="button" class="sheet-close-btn" data-aw-action="close-sub" aria-label="Закрыть">✕</button>
             </div>
             <div class="sheet-body">
               <input type="search" class="input" placeholder="Поиск упражнения…" value="${escapeHTML(this.addSearch)}" data-aw-input="add-search" />
@@ -862,7 +941,7 @@ export class ActiveWorkoutController {
                 .map(
                   (e) => `
                 <div class="exercise-rich-card" data-aw-action="pick-add" data-exid="${escapeHTML(e.id)}">
-                  ${e.startImage ? `<div class="ex-thumb-box img-frame"><img src="${escapeHTML(e.startImage)}" alt="" loading="lazy" /></div>` : ''}
+                  ${e.startImage ? `<div class="ex-thumb-box img-frame"><img src="${escapeHTML(e.startImage)}" alt="" loading="lazy" decoding="async" /></div>` : ''}
                   <div style="flex:1;min-width:0">
                     <div class="bold small">${escapeHTML(e.name)}</div>
                     <div class="xs muted">${escapeHTML(MUSCLE_GROUPS[e.primaryMuscle]?.name || '')} • ${escapeHTML(EQUIPMENT_LIST[e.equipment]?.name || '')}</div>
@@ -881,10 +960,11 @@ export class ActiveWorkoutController {
       if (cur) {
         subModalHTML = `
           <div class="modal-backdrop">
-            <div class="sheet">
+            <div class="sheet anim-enter">
+              <div class="sheet-grabber"></div>
               <div class="sheet-header">
                 <h3 class="sheet-title">${escapeHTML(cur.name)}</h3>
-                <button type="button" class="btn btn-sm btn-neutral" data-aw-action="close-sub">Закрыть</button>
+                <button type="button" class="sheet-close-btn" data-aw-action="close-sub" aria-label="Закрыть">✕</button>
               </div>
               <div class="sheet-body">
                 <div class="card stack-sm">
@@ -933,21 +1013,21 @@ export class ActiveWorkoutController {
 
     root.innerHTML = `
       <div class="modal-backdrop">
-        <div class="sheet fullscreen">
+        <div class="sheet fullscreen${justOpened ? ' anim-enter' : ''}">
           <div class="sheet-header">
-            <button type="button" class="btn btn-sm btn-neutral" data-aw-action="minimize">Свернуть</button>
-            <div style="text-align:center">
-              <div class="bold small">${escapeHTML(d.dayName)}</div>
+            <button type="button" class="btn btn-sm btn-neutral" style="flex-shrink:0" data-aw-action="minimize">Свернуть</button>
+            <div style="text-align:center;min-width:0;flex:1">
+              <div class="bold small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(d.dayName)}</div>
               <div class="xs mono muted"><span id="aw-elapsed">${this.formatDuration(this.getElapsedSeconds())}</span> • Упр. ${doneExCount}/${d.exercises.length}</div>
             </div>
-            <button type="button" class="btn btn-sm btn-success" data-aw-action="open-finish">Готово</button>
+            <button type="button" class="btn btn-sm btn-success" style="flex-shrink:0" data-aw-action="open-finish">Готово</button>
           </div>
           <div style="padding:5px 16px;background:var(--surface)">
             <div class="progress-track"><div class="progress-fill green" style="width:${pct}%"></div></div>
           </div>
           ${stepperHTML}
           ${restBarHTML}
-          <div class="sheet-body">
+          <div class="sheet-body" id="aw-sheet-body">
             <div class="row-between">
               <button type="button" class="btn btn-sm btn-neutral" data-aw-action="toggle-pause">${d.isPaused ? '▶ Возобновить' : '⏸ Пауза'}</button>
               <span class="xs muted mono">Общий прогресс: ${pct}%</span>
@@ -962,6 +1042,11 @@ export class ActiveWorkoutController {
       </div>
       ${subModalHTML}
     `;
+    if (savedScrollTop > 0) {
+      const nextBody = document.getElementById('aw-sheet-body');
+      if (nextBody) nextBody.scrollTop = savedScrollTop;
+    }
+    this.ctx.onOverlayRendered?.(root);
   }
 
   handleDOMEvent(e) {
@@ -1024,13 +1109,13 @@ export class ActiveWorkoutController {
         const d = this.ctx.getState().activeDraft;
         if (d?.exercises[Number(inp.dataset.awExnote)]) {
           d.exercises[Number(inp.dataset.awExnote)].notes = inp.value;
-          this.ctx.save();
+          (this.ctx.scheduleSave || this.ctx.save)();
         }
         return true;
       }
       if (inp.dataset.awInput === 'session-notes') {
         const d = this.ctx.getState().activeDraft;
-        if (d) { d.notes = inp.value; this.ctx.save(); }
+        if (d) { d.notes = inp.value; (this.ctx.scheduleSave || this.ctx.save)(); }
         return true;
       }
       if (inp.dataset.awInput === 'add-search') {

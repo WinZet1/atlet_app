@@ -1449,24 +1449,124 @@ for eid, ename, ecats, eserv, eprep, ebudget, eing in EXTRA_COMBOS:
     )
 
 
+def _enrich_categories(raw_cats, name, ing_ids):
+    cats = list(raw_cats)
+    cat_set = set(cats)
+    low = name.lower()
+
+    def add(c):
+        if c not in cat_set:
+            cat_set.add(c)
+            cats.append(c)
+
+    if "smoothie" in cat_set:
+        add("drinks")
+    if ("simple" in cat_set or "budget" in cat_set) and "quickBudget" not in cat_set:
+        add("quickBudget")
+    if any(w in low for w in ("суп", "борщ", "щи", "уха", "рамен", "фо ", "харчо", "окрошк", "свекольник", "солянк", "гаспачо")):
+        add("soup")
+    if any(w in low for w in ("салат", "винегрет", "мимоза", "оливье", "цезарь")):
+        add("salad")
+    if any(w in low for w in ("паста", "спагетти", "макарон", "феттучини", "пенне", "лапш", "удон", "соба", "фунчоза", "лазанья")):
+        add("pasta")
+    if any(fid in ing_ids for fid in ("salmon_atlantic", "salmon_raw", "salmon_salted", "pink_salmon", "trout_fillet", "cod_fillet", "pollock_fillet", "hake_fillet", "tilapia_fillet", "tuna_canned_water", "mackerel_raw", "herring_fillet", "shrimp_boiled", "shrimp_raw", "squid_fillet", "dorado_fillet", "perch_pike", "mussels_boiled")):
+        add("fishSeafood")
+    elif any(fid in ing_ids for fid in ("chicken_breast_raw", "chicken_breast_cooked", "chicken_thigh_skinless", "turkey_breast", "turkey_breast_cooked", "turkey_mince_lean", "beef_lean_sirloin", "beef_cooked", "beef_mince_lean", "pork_tenderloin", "pork_cooked", "lamb_lean", "veal_lean", "duck_breast_skinless", "rabbit_meat", "chicken_liver", "beef_liver")):
+        if not ("soup" in cat_set and len(ing_ids) >= 6):
+            add("meat")
+    if any(w in low for w in ("сырник", "запеканка", "блин", "оладь", "панкейк", "вафл", "пирог", "пицц", "маффин", "кекс", "булочк", "хачапури", "слоек", "слойк")):
+        add("bakery")
+    if any(w in low for w in ("смузи", "шейк", "коктейль", "ласси", "кофе", "латте", "капучино", "матча", "морс", "чай", "какао")):
+        add("drinks")
+    if any(w in low for w in ("гречк", "творог", "овсянк", "сырник", "борщ", "щи", "окрошк", "котлет", "тефтел", "запекан")):
+        add("homeStyle")
+    if "russian" not in cat_set and any(w in low for w in ("борщ", "щи", "окрошк", "сырник", "гречк", "творог", "пельмен", "вареник", "голубц")):
+        add("russian")
+    if not (cat_set & {"breakfast", "lunch", "dinner", "snack"}):
+        add("lunch")
+    return cats
+
+
+def _default_yield_factor(cats, ing_ids):
+    if "soup" in cats:
+        return 0.94
+    if "drinks" in cats or "salad" in cats:
+        return 1.0
+    dry_grains = {"buckwheat_dry", "white_rice_dry", "brown_rice_dry", "rice_basmati_dry", "oats_rolled_dry", "quinoa_dry", "bulgur_dry", "pearl_barley_dry", "millet_dry", "couscous_dry", "pasta_durum_dry", "lentils_red_dry", "lentils_green_dry"}
+    if ing_ids & dry_grains:
+        return 1.35
+    if "meat" in cats or "bakery" in cats:
+        return 0.90
+    return 0.96
+
+
+def _convert_tuple_dish(row):
+    rid, name, categories, servings, prep_min, budget, ingredients, steps, subs, yield_factor = row
+    return {
+        "id": rid,
+        "name": name,
+        "categories": categories,
+        "servings": servings,
+        "prepTimeMinutes": prep_min,
+        "budgetTier": budget,
+        "ingredients": ingredients,
+        "steps": steps,
+        "substitutions": subs,
+        "yieldFactor": yield_factor,
+        "isMealPrepFriendly": "mealPrep" in categories,
+    }
+
+
 def build_recipes(food_map):
+    from dishes import (
+        dishes_russian_home,
+        dishes_european_pasta_meat,
+        dishes_asian_world,
+        dishes_bakery_fastfood_drinks,
+    )
+
+    all_raw = list(RAW_RECIPES)
+    for mod in (
+        dishes_russian_home,
+        dishes_european_pasta_meat,
+        dishes_asian_world,
+        dishes_bakery_fastfood_drinks,
+    ):
+        all_raw.extend(_convert_tuple_dish(row) for row in mod.DISHES)
+
     recipes = []
-    for raw in RAW_RECIPES:
-        servings = raw["servings"]
+    seen_ids = set()
+    seen_names = set()
+
+    for raw in all_raw:
+        rid = raw["id"]
+        norm_name = " ".join(raw["name"].lower().split())
+        if rid in seen_ids:
+            raise ValueError(f"Duplicate recipe id: {rid}")
+        if norm_name in seen_names:
+            raise ValueError(f"Duplicate recipe name: {raw['name']}")
+        seen_ids.add(rid)
+        seen_names.add(norm_name)
+
+        servings = max(1, int(raw["servings"]))
         total_kcal = 0.0
         total_p = 0.0
         total_f = 0.0
         total_c = 0.0
         total_fiber = 0.0
+        raw_grams_sum = 0.0
         allergens = set()
         all_veg = True
         all_vegan = True
+        ing_ids = set()
 
         ing_list = []
         for food_id, grams in raw["ingredients"]:
             if food_id not in food_map:
-                raise KeyError(f"Unknown foodId '{food_id}' in recipe '{raw['id']}'")
+                raise KeyError(f"Unknown foodId '{food_id}' in recipe '{rid}'")
             food = food_map[food_id]
+            ing_ids.add(food_id)
+            raw_grams_sum += float(grams)
             factor = grams / 100.0
             total_kcal += food["kcalPer100g"] * factor
             total_p += food["proteinPer100g"] * factor
@@ -1487,6 +1587,14 @@ def build_recipes(food_map):
                 }
             )
 
+        categories = _enrich_categories(raw["categories"], raw["name"], ing_ids)
+        if total_p / servings >= 25.0 and "highProtein" not in categories:
+            categories.append("highProtein")
+
+        y_factor = raw.get("yieldFactor") or _default_yield_factor(categories, ing_ids)
+        total_weight_g = max(30.0, round(raw_grams_sum * y_factor, 1))
+        per100 = 100.0 / total_weight_g
+
         dietary_tags = []
         if all_veg:
             dietary_tags.append("vegetarian")
@@ -1501,9 +1609,9 @@ def build_recipes(food_map):
 
         recipes.append(
             {
-                "id": raw["id"],
+                "id": rid,
                 "name": raw["name"],
-                "categories": raw["categories"],
+                "categories": categories,
                 "servings": servings,
                 "prepTimeMinutes": raw["prepTimeMinutes"],
                 "budgetTier": raw["budgetTier"],
@@ -1512,11 +1620,18 @@ def build_recipes(food_map):
                 "substitutions": raw["substitutions"],
                 "allergens": sorted(allergens),
                 "dietaryTags": dietary_tags,
+                "totalWeightGrams": total_weight_g,
                 "kcalPerServing": round(total_kcal / servings, 1),
                 "proteinPerServing": round(total_p / servings, 1),
                 "fatPerServing": round(total_f / servings, 1),
                 "carbsPerServing": round(total_c / servings, 1),
                 "fiberPerServing": round(total_fiber / servings, 1),
+                "kcalPer100g": round(total_kcal * per100, 1),
+                "proteinPer100g": round(total_p * per100, 1),
+                "fatPer100g": round(total_f * per100, 1),
+                "carbsPer100g": round(total_c * per100, 1),
+                "fiberPer100g": round(total_fiber * per100, 1),
+                "nutritionSource": "Расчёт по ингредиентам (USDA FoodData Central / Справочник Скурихина)",
                 "isMealPrepFriendly": raw["isMealPrepFriendly"],
             }
         )

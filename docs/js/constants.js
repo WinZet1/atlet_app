@@ -138,14 +138,37 @@ export const RECIPE_CATEGORIES = {
   lunch: 'Обеды',
   dinner: 'Ужины',
   snack: 'Перекусы',
+  meat: 'Мясные блюда',
+  fishSeafood: 'Рыба и морепродукты',
+  salad: 'Салаты',
+  soup: 'Супы',
+  pasta: 'Паста',
+  sideDish: 'Гарниры',
+  bakery: 'Выпечка',
+  dessert: 'Десерты',
+  asian: 'Азиатская кухня',
+  european: 'Европейская кухня',
+  russian: 'Русская кухня',
   highProtein: 'Высокий белок',
+  homeStyle: 'Домашняя еда',
+  fastFood: 'Фастфуд',
+  drinks: 'Напитки и коктейли',
+  quickBudget: 'Быстрые и бюджетные',
+  // Legacy filter aliases kept for existing presets/saved states
   simple: 'Простые',
   budget: 'Бюджетные',
   mealPrep: 'Заранее (Meal Prep)',
   meatless: 'Без мяса',
-  dessert: 'Десерты',
   smoothie: 'Смузи и коктейли'
 };
+
+export const FEATURED_RECIPE_CATEGORIES = [
+  'breakfast', 'lunch', 'dinner', 'snack',
+  'meat', 'fishSeafood', 'salad', 'soup',
+  'pasta', 'sideDish', 'bakery', 'dessert',
+  'asian', 'european', 'russian', 'highProtein',
+  'homeStyle', 'fastFood', 'drinks', 'quickBudget'
+];
 
 export const ALLERGENS = {
   dairy: 'Молочные продукты',

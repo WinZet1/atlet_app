@@ -35,6 +35,11 @@ export function defaultSettings() {
     customWeightStepKg: 2.5,
     showCaloriesForAdult: true,
     shareTrainingDataWithAI: false,
+    allowFoodPhotoAI: false,
+    visionMode: 'offline',
+    allowVisionSelfLearning: true,
+    useEnsembleModel: true,
+    usdaEnabled: true,
     aiBackendURL: '',
     aiToken: '',
     enableWorkoutReminders: true,
@@ -62,6 +67,8 @@ export function defaultUserState() {
     nutritionEntries: [],
     waterByDay: {},
     favoriteRecipeIds: [],
+    customRecipes: [],
+    savedRecognizedDishes: [],
     savedMealPlans: [],
     shoppingList: [],
     bodyMeasurements: [],
@@ -91,7 +98,13 @@ export function loadUserState() {
   }
 }
 
+let pendingSaveTimer = null;
+let pendingSaveState = null;
+
 export function saveUserState(state) {
+  clearTimeout(pendingSaveTimer);
+  pendingSaveTimer = null;
+  pendingSaveState = null;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (err) {
@@ -99,8 +112,29 @@ export function saveUserState(state) {
   }
 }
 
+export function debouncedSaveUserState(state, delayMs = 250) {
+  pendingSaveState = state;
+  clearTimeout(pendingSaveTimer);
+  pendingSaveTimer = setTimeout(() => {
+    if (pendingSaveState) saveUserState(pendingSaveState);
+  }, delayMs);
+}
+
+export function flushPendingSave() {
+  if (pendingSaveState) {
+    saveUserState(pendingSaveState);
+  }
+}
+
 export function applyTheme(themeMode) {
-  document.documentElement.setAttribute('data-theme', themeMode || 'system');
+  const mode = themeMode || 'system';
+  document.documentElement.setAttribute('data-theme', mode);
+  const prefersDark = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+  const meta = document.getElementById('meta-theme-color');
+  if (meta) {
+    meta.setAttribute('content', isDark ? '#050608' : '#F2F3F7');
+  }
 }
 
 export function exportFullBackupJSON(state) {

@@ -1,0 +1,2 @@
+# Optional SDK if extending to native python google-genai; app.py runs on pure Python 3.10+ stdlib.
+google-genai>=3.8.0
