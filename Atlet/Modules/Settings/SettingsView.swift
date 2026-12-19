@@ -55,7 +55,7 @@ struct SettingsView: View {
                 ))
             }
 
-            Section("Распознавание еды и ИИ-зрение") {
+            Section("Фото еды") {
                 Picker("Режим анализа фото", selection: Binding(
                     get: { prefs.foodVisionMode },
                     set: { prefs.foodVisionMode = $0 }
@@ -68,10 +68,18 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(Color.atletTextSecondary)
 
-                Toggle("Разрешить отправку фото в облако (при гибриде)", isOn: Binding(
-                    get: { prefs.foodVisionCloudConsent },
-                    set: { prefs.foodVisionCloudConsent = $0 }
-                ))
+                if prefs.foodVisionMode != .offline {
+                    if let host = FoodCloudClient.endpoint(settings.aiBackendURL)?.host {
+                        Toggle("Разрешить отправку фото на " + host, isOn: Binding(
+                            get: { prefs.foodVisionCloudConsent },
+                            set: { prefs.foodVisionCloudConsent = $0 }
+                        ))
+                    } else {
+                        Text("Анализ работает на iPhone. Для уточнения через сервер введите его HTTPS-адрес ниже.")
+                            .font(.caption)
+                            .foregroundStyle(Color.atletTextSecondary)
+                    }
+                }
 
                 if !prefs.personalFoodMemory.isEmpty {
                     LabeledContent("Запомненных блюд", value: "\(prefs.personalFoodMemory.count)")
@@ -182,6 +190,7 @@ struct SettingsView: View {
                 TextField("HTTPS-адрес внешнего ИИ-сервера (опц.)", text: Binding(
                     get: { settings.aiBackendURL },
                     set: {
+                        if settings.aiBackendURL != $0 { prefs.foodVisionCloudConsent = false }
                         settings.aiBackendURL = $0
                         try? modelContext.save()
                     }

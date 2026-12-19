@@ -265,6 +265,7 @@ struct PersonalFoodMemoryComponent: Codable, Identifiable, Hashable, Sendable {
     var foodKey: String?
     var proportion: Double
     var cookingMethod: String = "cooked"
+    var taxonomyId: String? = nil
 }
 
 struct PersonalFoodMemoryItem: Codable, Identifiable, Hashable, Sendable {

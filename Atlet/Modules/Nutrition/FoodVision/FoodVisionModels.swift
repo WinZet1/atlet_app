@@ -26,13 +26,6 @@ enum CookingMethod: String, Codable, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    var kcalMultiplier: Double {
-        switch self {
-        case .fried: return 1.18
-        case .baked, .grilled, .stewed: return 1.05
-        default: return 1.0
-        }
-    }
 }
 
 struct FoodTaxonomyComponent: Codable, Hashable, Sendable {
@@ -51,6 +44,7 @@ struct FoodTaxonomyClass: Codable, Identifiable, Hashable, Sendable {
     let typicalHeightCm: Double
     let shapeFactor: Double
     let cookingState: String?
+    let foodId: String?
     let components: [FoodTaxonomyComponent]?
     let confusableWith: [String]?
     let clarifyHidden: [String]?
@@ -85,9 +79,10 @@ struct RecognizedFoodComponent: Identifiable, Hashable, Sendable {
     var confusableWith: [String]
     var isOilOrSauce: Bool = false
 
-    var kcal: Double { (kcalPer100g * cookingMethod.kcalMultiplier * grams / 100.0 * 10).rounded() / 10 }
+    // Composition already refers to the prepared food. Oil is a separate, editable item.
+    var kcal: Double { (kcalPer100g * grams / 100.0 * 10).rounded() / 10 }
     var protein: Double { (proteinPer100g * grams / 100.0 * 10).rounded() / 10 }
-    var fat: Double { (fatPer100g * (cookingMethod == .fried ? 1.15 : 1.0) * grams / 100.0 * 10).rounded() / 10 }
+    var fat: Double { (fatPer100g * grams / 100.0 * 10).rounded() / 10 }
     var carbs: Double { (carbsPer100g * grams / 100.0 * 10).rounded() / 10 }
     var fiber: Double { (fiberPer100g * grams / 100.0 * 10).rounded() / 10 }
 }
@@ -103,6 +98,14 @@ struct FoodAnalysisResult: Sendable {
     var matchedFromPersonalMemory: Bool
     var featurePrintData: Data?
     var colorSignature: [Float]
+    var suggestedIDs: [String] = []
+    var isPackage = false
+    var totalWeight: Double { components.reduce(0) { $0 + $1.grams } }
+    var canLog: Bool {
+        !components.isEmpty && components.allSatisfy {
+            ($0.foodKey != nil || $0.taxonomyId != nil) && $0.grams.isFinite && (0.1...10000).contains($0.grams)
+        }
+    }
 
     var totalKcal: Double { components.reduce(0) { $0 + $1.kcal } }
     var totalProtein: Double { components.reduce(0) { $0 + $1.protein } }
@@ -120,6 +123,7 @@ struct LabelOCRResult: Equatable, Sendable {
     var netWeightGrams: Double? = nil
     var productTitleGuess: String
     var rawText: String
+    var referenceGrams: Double? = nil
 
     var hasMacros: Bool {
         kcalPer100g != nil || proteinPer100g != nil || fatPer100g != nil || carbsPer100g != nil

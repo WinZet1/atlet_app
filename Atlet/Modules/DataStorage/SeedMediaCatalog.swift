@@ -97,13 +97,13 @@ final class SeedMediaCatalog {
         case .pushPullLegs: return "./media/programs/cover_ppl.jpg"
         case .strengthFocus: return "./media/programs/cover_strength.jpg"
         case .hypertrophyFocus: return "./media/programs/cover_hypertrophy.jpg"
-        case .broSplit: return "./media/programs/cover_split_3d.jpg"
+        case .broSplit: return "./media/programs/cover_classic_split.jpg"
         case .combined, .custom:
             if program.goal == .returnAfterBreak {
-                return "./media/programs/cover_return_after_break.jpg"
+                return "./media/programs/cover_return.jpg"
             }
             if program.requiredEquipment == [.dumbbell] {
-                return "./media/programs/cover_dumbbell_only.jpg"
+                return "./media/programs/cover_dumbbells.jpg"
             }
             return "./media/programs/cover_fullbody.jpg"
         }

@@ -10,27 +10,27 @@ enum FoodVisionMode: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var displayName: String {
         switch self {
-        case .offline: return "Автономный (офлайн)"
-        case .hybrid: return "Гибридный (офлайн + облако)"
-        case .maxAccuracy: return "Максимальная точность"
+        case .offline: return "На iPhone"
+        case .hybrid: return "Если есть сомнения"
+        case .maxAccuracy: return "Подробный анализ"
         }
     }
 
     var shortDescription: String {
         switch self {
         case .offline:
-            return "Распознавание на устройстве через Apple Vision и Neural Engine без передачи фото."
+            return "Модель встроена в приложение. Фото остаётся на вашем устройстве."
         case .hybrid:
-            return "Локальный анализ на iPhone + уточнение сложных блюд на сервере при согласии."
+            return "iPhone проверяет снимок первым. С вашего разрешения неоднозначные снимки отправляются на указанный ниже сервер."
         case .maxAccuracy:
-            return "Комбинация локального зрения, персональной памяти и серверной мультимодальной модели."
+            return "Дополнительный анализ центра снимка. Если разрешено, сервер также проверяет новые блюда."
         }
     }
 }
 
 private struct PersistedAppPreferences: Codable {
     var enableHaptics: Bool = true
-    var foodVisionModeRaw: String = FoodVisionMode.hybrid.rawValue
+    var foodVisionModeRaw: String = FoodVisionMode.offline.rawValue
     var foodVisionCloudConsent: Bool = false
     var fridgeItems: [FridgeIngredientItem] = []
     var personalFoodMemory: [PersonalFoodMemoryItem] = []
@@ -49,7 +49,7 @@ final class AppPreferencesStore {
             save()
         }
     }
-    var foodVisionMode: FoodVisionMode = .hybrid {
+    var foodVisionMode: FoodVisionMode = .offline {
         didSet { save() }
     }
     var foodVisionCloudConsent: Bool = false {
@@ -137,7 +137,7 @@ final class AppPreferencesStore {
         BackupAppPreferences(
             enableHaptics: enableHaptics,
             foodVisionModeRaw: foodVisionMode.rawValue,
-            foodVisionCloudConsent: foodVisionCloudConsent,
+            foodVisionCloudConsent: false,
             fridgeItems: fridgeItems,
             personalFoodMemory: personalFoodMemory,
             recentlyCookedRecipeKeys: recentlyCookedRecipeKeys
@@ -147,8 +147,9 @@ final class AppPreferencesStore {
     func restore(from backup: BackupAppPreferences) {
         isBootstrapping = true
         enableHaptics = backup.enableHaptics
-        foodVisionMode = FoodVisionMode(rawValue: backup.foodVisionModeRaw) ?? .hybrid
-        foodVisionCloudConsent = backup.foodVisionCloudConsent
+        foodVisionMode = FoodVisionMode(rawValue: backup.foodVisionModeRaw) ?? .offline
+        // A transferred profile must not authorize a new device or a different endpoint.
+        foodVisionCloudConsent = false
         fridgeItems = backup.fridgeItems
         personalFoodMemory = backup.personalFoodMemory
         recentlyCookedRecipeKeys = backup.recentlyCookedRecipeKeys
