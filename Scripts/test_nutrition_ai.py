@@ -148,7 +148,8 @@ class NutritionAITests(unittest.TestCase):
 
     def test_offline_taxonomy_and_float16_prototypes(self):
         import json
-        import numpy as np
+        import math
+        import struct
 
         tax_path = os.path.join(ROOT, "docs", "data", "food_taxonomy.json")
         meta_path = os.path.join(ROOT, "docs", "data", "food_prototypes_meta.json")
@@ -173,13 +174,19 @@ class NutritionAITests(unittest.TestCase):
                 for comp in cl["components"]:
                     self.assertIn(comp["foodId"], food_ids)
 
-        with open(bin_path, "rb") as bf:
-            raw_bytes = bf.read()
-        arr = np.frombuffer(raw_bytes, dtype=np.float16).astype(np.float32)
-        self.assertEqual(arr.size, meta["rows"] * meta["dim"])
-        mat = arr.reshape(meta["rows"], meta["dim"])
-        norms = np.linalg.norm(mat, axis=1)
-        self.assertTrue(np.all((norms > 0.98) & (norms < 1.02)))
+        with open(os.path.join(ROOT, "Atlet", "Resources", "SeedData", "food_taxonomy.json"), encoding="utf-8") as native:
+            self.assertEqual(json.load(native)["classes"], tax["classes"])
+        self.assertEqual(meta["classIds"], [item["id"] for item in tax["classes"]])
+        self.assertEqual(meta["specialProbeIds"], ["__packaged__", "__non_food__"])
+        for path, dim in [
+            (bin_path, meta["dim"]),
+            (os.path.join(ROOT, "docs", "data", "food_prototypes_siglip2_f16.bin"), meta["secondaryEncoder"]["dim"]),
+        ]:
+            with open(path, "rb") as bf:
+                raw_bytes = bf.read()
+            self.assertEqual(len(raw_bytes), meta["rows"] * dim * 2)
+            for row in struct.iter_unpack(f"<{dim}e", raw_bytes):
+                self.assertAlmostEqual(math.sqrt(sum(x * x for x in row)), 1, delta=0.02)
 
         # Test hybrid cloud endpoint accepting localHypothesis
         captured_prompts = []
