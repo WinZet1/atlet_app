@@ -17,6 +17,7 @@ xcuserdata/
 # SwiftPM / Build
 .build/
 .swiftpm/
+Atlet/Resources/FoodEncoder.mlpackage/
 
 # Python
 __pycache__/
