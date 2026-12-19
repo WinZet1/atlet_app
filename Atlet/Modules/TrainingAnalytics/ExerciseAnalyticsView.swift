@@ -4,7 +4,7 @@ import SwiftUI
 
 struct ExerciseAnalyticsView: View {
     @Query private var exercisesCatalog: [ExerciseRecord]
-    @Query(sort: \WorkoutSessionRecord.finishedAt, order: .ascending) private var sessions: [WorkoutSessionRecord]
+    @Query(sort: \WorkoutSessionRecord.finishedAt, order: .forward) private var sessions: [WorkoutSessionRecord]
 
     @State private var selectedExerciseKey: String = ""
 

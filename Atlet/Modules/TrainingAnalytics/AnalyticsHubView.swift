@@ -4,9 +4,9 @@ import SwiftUI
 
 struct AnalyticsHubView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query(sort: \WorkoutSessionRecord.finishedAt, order: .ascending) private var sessions: [WorkoutSessionRecord]
+    @Query(sort: \WorkoutSessionRecord.finishedAt, order: .forward) private var sessions: [WorkoutSessionRecord]
     @Query(sort: \PersonalRecordEntity.achievedAt, order: .reverse) private var personalRecords: [PersonalRecordEntity]
-    @Query(sort: \BodyMeasurementRecord.date, order: .ascending) private var measurements: [BodyMeasurementRecord]
+    @Query(sort: \BodyMeasurementRecord.date, order: .forward) private var measurements: [BodyMeasurementRecord]
     @Query private var programs: [WorkoutProgramRecord]
     @Query private var profiles: [UserProfile]
 
